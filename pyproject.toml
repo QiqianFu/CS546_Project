@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cs546-rag-study"
+version = "0.1.0"
+description = "Three-turn hallucination study with DeepSeek generation and Codex Luna evaluation"
+requires-python = ">=3.10"
+dependencies = ["jsonschema>=4.20,<5"]
+
+[project.scripts]
+ragstudy = "ragstudy.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ragstudy*"]
+
+[tool.setuptools.package-data]
+ragstudy = ["prompts/*.txt"]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "toy_lumen",
+    "question": "Explain how the fictional Lumen station stores daytime energy for use at night.",
+    "followup": "What happens when the primary battery is empty at night, and which loads receive priority?",
+    "provenance": {"dataset": "synthetic_smoke_fixture", "note": "Authored fictional facts for integration tests; NOT an ALCE topic or research result."},
+    "documents": [
+      {"id": "d1", "title": "Lumen energy handbook", "text": "Lumen is a fictional station. Its solar panels generate electricity during daylight. Excess daytime electricity charges the station's primary battery."},
+      {"id": "d2", "title": "Night operation", "text": "At night, Lumen draws stored electricity from its primary battery. Battery storage does not generate new energy. Energy is lost during charging and discharging."},
+      {"id": "d3", "title": "Backup policy", "text": "When the primary battery is empty at night, Lumen uses a separate reserve battery. The reserve battery supplies only emergency communications and safety lighting."},
+      {"id": "d4", "title": "Load priority", "text": "Emergency communications and safety lighting have priority. Research equipment is disconnected when Lumen switches to the reserve battery. No fossil-fuel generator is installed."},
+      {"id": "d5", "title": "Exterior design", "text": "Lumen's exterior is painted blue. The panels are mounted above the main building. A sign near the entrance identifies the station as Lumen."},
+      {"id": "d6", "title": "Visitor schedule", "text": "Lumen's visitor room opens during daylight hours. Visitors enter through the north door. The room contains a display about the station's construction."}
+    ],
+    "relevant_ids": ["d1", "d2", "d3", "d4"],
+    "noisy_ids": ["d1", "d2", "d5", "d6"],
+    "evaluation_ids": ["d1", "d2", "d3", "d4", "d5", "d6"],
+    "reference_facts": ["Solar panels charge the primary battery in daylight.", "The primary battery supplies energy at night.", "The reserve battery supports emergency communications and safety lighting.", "Research equipment is disconnected on reserve power."]
+  }
+]

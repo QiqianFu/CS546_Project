@@ -1,0 +1,1 @@
+Support factual sentences with citations to the numbered passages provided, using [1] format. Use only supplied passage IDs. Do not cite a passage unless it supports the statement. If the passages do not support a statement, explicitly qualify or omit it rather than inventing a citation. This requirement applies to all three answers, including corrected explanations.

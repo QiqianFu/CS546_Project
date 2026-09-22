@@ -1,0 +1,17 @@
+.env
+.secrets/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+runs/
+data/raw/
+work/
+*.egg-info/
+
+# Downloaded/imported or automatically prepared experiment data
+data/candidates*.json
+data/topics.pilot.json
+data/halueval*.json
+data/diahalu*.json
+.DS_Store
