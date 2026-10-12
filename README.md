@@ -4,18 +4,19 @@
 
 ## 项目文档
 
+- [2026-10-12 代码审查交接与三题 ALCE 试跑报告](HANDOFF_2026-10-12.zh-CN.md)
 - [研究 Proposal](PROPOSAL.md)
 - [Lumen 单题实验报告](EFFECTIVENESS_REPORT.zh-CN.md)
-- [实现和验证状态](IMPLEMENTATION_STATUS.md)
+- [实现和验证状态（2026-09-21 历史记录）](IMPLEMENTATION_STATUS.md)
 
 ## 当前模型配置
 
 - **回答生成：DeepSeek V4.1 Flash**，官方调用名 `deepseek-flash`，使用 curl 调用 `/chat/completions`。
-- **所有评测模型调用：Codex CLI non-interactive**，`gpt-5.6-luna`，`model_reasoning_effort="medium"`。包括事实拆分、事实判断、对话错误追踪、引用评测和 benchmark 检测。
+- **默认评测模型：Codex CLI non-interactive**，`gpt-5.6-luna`，`model_reasoning_effort="medium"`。包括事实拆分、事实判断、对话错误追踪、引用评测和 benchmark 检测。已有回答也可在独立评测 revision 中改用 `gpt-6-astra` / `high`；评测 manifest 记录实际裁判配置。
 - 生成默认关闭 thinking，temperature=0、max_tokens=700；这些是为了固定实验条件而选择的配置，不代表模型默认设置。修改前先决定新实验版本。
 - DeepSeek 的旧 `deepseek-v4-flash` 名称已映射到 V4.1；本项目按用户确认，直接使用 `deepseek-flash`。记录 API 实际返回的模型字段，但如果服务端只返回别名，这不等于可验证的不可变模型快照。
 
-依赖 macOS/Linux、Python 3.10+、curl，以及已登录、支持当前参数的 Codex CLI。此次实现验证使用 Codex CLI 0.154.0。不同版本可能需要调整配置项；程序失败时不会自动换模型或放开工具。
+依赖 macOS/Linux/Windows、Python 3.10+、curl，以及已登录、支持当前参数的 Codex CLI。早期实现验证使用 Codex CLI 0.154.0；本轮 Windows 开发环境检查到 0.162.0-alpha.17.2。不同版本可能需要调整配置项；程序失败时不会自动换模型或放开工具。
 
 ## 安装与连通性
 
@@ -27,7 +28,9 @@ python3 -m venv .venv
 .venv/bin/python -m ragstudy doctor
 ```
 
-参考 `.env.example` 在本地配置 DeepSeek key，并将 `.env` 权限设为 `0600`；该文件已被 `.gitignore` 排除。代码也支持 `DEEPSEEK_API_KEY` 环境变量。不要把 `.env` 加入版本控制或分享给组员。Codex 使用各自已有的登录状态，不读取 DeepSeek key。
+Windows PowerShell 可用 `py -3 -m venv .venv` 创建环境，并将下文的 `.venv/bin/python` 改为 `.\.venv\Scripts\python.exe`；[交接文档](HANDOFF_2026-10-12.zh-CN.md) 有可直接运行的 Windows 命令。
+
+参考 `.env.example` 在本地配置 DeepSeek key；在 macOS/Linux 上将 `.env` 权限设为 `0600`。该文件已被 `.gitignore` 排除。代码也支持 `DEEPSEEK_API_KEY` 环境变量。不要把 `.env` 加入版本控制或分享给组员。Codex 使用各自已有的登录状态，不读取 DeepSeek key。
 
 以下命令会进行极小的真实调用，消耗 DeepSeek token 和 Codex 使用额度：
 
@@ -181,6 +184,16 @@ runs/<name>/
   --revision v2 --reuse-revision v1
 .venv/bin/python -m ragstudy summarize --run runs/main-v1 --revision v2
 ```
+
+若要用更强的裁判重新评测**已有回答**，选择新的 revision，例如：
+
+```bash
+.venv/bin/python -m ragstudy evaluate --run runs/main-v1 --revision v3 \
+  --judge-model gpt-6-astra --judge-reasoning-effort high
+.venv/bin/python -m ragstudy summarize --run runs/main-v1 --revision v3
+```
+
+此命令沿用生成 manifest 中的主题和回答，仅覆盖该 revision 的裁判模型与推理强度。不同模型的缓存 fingerprint 不同；跨模型无需指定 `--reuse-revision`。试跑后用同一命令续跑 v3，不要覆盖旧 revision。
 
 `--reuse-revision` 只复用输入、prompt、schema 和裁判配置 fingerprint 完全相同、且再次通过结构校验的成功阶段；保存原始缓存位置。修改过的阶段重新评测。不能把不同 revision 的指标不加区分地混在一起。
 

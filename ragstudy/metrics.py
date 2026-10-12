@@ -133,30 +133,45 @@ def write_csv(path, rows):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     if not rows:
-        path.write_text("")
+        path.write_text("", encoding="utf-8")
         return
-    with path.open("w", newline="") as f:
+    with path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
 
 
 def paired_difference(rows, first, second, metric, seed=546):
-    # Each topic contributes one average, never one vote per atom or dialogue turn.
-    data = defaultdict(lambda: defaultdict(list))
+    # Match valid rates within each topic and turn before averaging by topic.
+    per_turn = defaultdict(dict)
     for row in rows:
         if row["condition"] in (first, second) and row[metric] is not None:
-            data[row["topic_id"]][row["condition"]].append(row[metric])
-    values = [mean(v[first]) - mean(v[second]) for v in data.values() if first in v and second in v]
+            key = (row["topic_id"], row["turn"])
+            if row["condition"] in per_turn[key]:
+                raise ValueError(f"Duplicate rate for {key}, {row['condition']}, {metric}")
+            per_turn[key][row["condition"]] = row[metric]
+    differences = defaultdict(list)
+    matched_turns = defaultdict(list)
+    for (topic_id, turn), rates in per_turn.items():
+        if first in rates and second in rates:
+            differences[topic_id].append(rates[first] - rates[second])
+            matched_turns[topic_id].append(turn)
+    values = [mean(differences[topic_id]) for topic_id in sorted(differences)]
+    paired_turns_by_topic = [
+        {"topic_id": topic_id, "turns": sorted(turns)}
+        for topic_id, turns in sorted(matched_turns.items())
+    ]
     ci = None
     if len(values) >= 2:
         rng = random.Random(seed)
         boot = sorted(mean(rng.choices(values, k=len(values))) for _ in range(2000))
         ci = [boot[49], boot[1949]]
     return {"comparison": first + " minus " + second, "metric": metric,
-            "paired_topics": len(values), "mean_difference": mean(values) if values else None,
+            "paired_topics": len(values), "paired_turns": sum(len(turns) for turns in matched_turns.values()),
+            "paired_turns_by_topic": paired_turns_by_topic,
+            "mean_difference": mean(values) if values else None,
             "topic_bootstrap_95_interval": ci,
-            "note": "Exploratory topic-level interval; few topics and automated labels limit inference."}
+            "note": "Only same-topic, same-turn non-null rates are paired; topic means are the bootstrap units. Few topics and automated labels limit inference."}
 
 
 def summarize(directory, revision="v1"):
@@ -166,6 +181,9 @@ def summarize(directory, revision="v1"):
     evaluation_root = directory / "evaluations" / identifier(revision)
     if not (evaluation_root / "manifest.json").exists():
         raise ValueError("Evaluation revision not found; run evaluate first")
+    evaluation_manifest = read_json(evaluation_root / "manifest.json")
+    if evaluation_manifest["generation_fingerprint"] != manifest["fingerprint"]:
+        raise ValueError("Evaluation revision belongs to another generation run")
     rows, trajectories = [], []
     missing = []
     partial = []
@@ -178,7 +196,7 @@ def summarize(directory, revision="v1"):
                 continue
             record = read_json(record_path)
             if not p.exists():
-                result = partial_evaluation(p.parent, topic, condition, record, manifest["config"]["judge"])
+                result = partial_evaluation(p.parent, topic, condition, record, evaluation_manifest["judge"])
                 if result is None:
                     missing.append({"topic_id": topic["id"], "condition": condition})
                     continue
@@ -222,9 +240,17 @@ def summarize(directory, revision="v1"):
         return "N/A" if value is None else f"{value:.1%}"
     for g in groups:
         lines.append(f"| {g['condition']} | {g['turn']} | {g['scored_responses']} | {fmt(g['support_rate'])} | {fmt(g['contradiction_rate'])} | {fmt(g['unverified_rate'])} |")
+    lines += ["", "## Paired comparisons", "",
+              "Only turns with non-null rates in both conditions are paired. Each topic contributes one average difference.", "",
+              "| Comparison | Metric | Topics | Paired turns | Mean difference |",
+              "|---|---|---:|---:|---:|"]
+    for comparison in comparisons:
+        lines.append(f"| {comparison['comparison']} | {comparison['metric']} | "
+                     f"{comparison['paired_topics']} | {comparison['paired_turns']} | "
+                     f"{fmt(comparison['mean_difference'])} |")
     lines += ["", "Missing/partial evaluations are listed in report.json, never assigned perfect scores.",
               "A failed trajectory does not discard independently validated claim scores; its correction metrics remain unavailable.",
               "No-citation conditions receive N/A citation scores. Zero-claim responses receive N/A claim rates.",
               "CSV files contain raw denominators, judge disagreement flags, and correction trajectories."]
-    (out / "REPORT.md").write_text("\n".join(lines) + "\n")
+    (out / "REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return report

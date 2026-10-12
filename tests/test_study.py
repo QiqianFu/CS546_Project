@@ -9,8 +9,8 @@ from ragstudy.clients import CallError, CodexJudge, DeepSeek, codex_command, ins
 from ragstudy.common import ROOT, canonical, digest, prompt, read_json, save_json
 from ragstudy.data import generation_docs, import_benchmark, validate_topics
 from ragstudy.evaluation_context import evaluation_context
-from ragstudy.metrics import detection_metrics, partial_evaluation, response_metrics, trajectory_metrics
-from ragstudy.pipeline import benchmark, build_messages, generate, initialize_run
+from ragstudy.metrics import detection_metrics, paired_difference, partial_evaluation, response_metrics, trajectory_metrics
+from ragstudy.pipeline import benchmark, build_messages, evaluate, generate, initialize_run
 from ragstudy.validation import check_claims, check_decomposition, check_dialogue, check_citations
 from ragstudy import schemas
 from ragstudy.schemas import SMOKE
@@ -30,6 +30,23 @@ class StudyTests(unittest.TestCase):
     def setUp(self):
         self.topic = read_json(ROOT / "data/topics.smoke.json")[0]
         self.config = read_json(ROOT / "config.json")
+
+    def test_paired_difference_uses_only_matching_turns(self):
+        rows = [
+            {"topic_id": "a", "condition": "relevant_rag", "turn": 1, "support_rate": 1.0},
+            {"topic_id": "a", "condition": "no_retrieval", "turn": 1, "support_rate": 0.0},
+            {"topic_id": "a", "condition": "relevant_rag", "turn": 2, "support_rate": 0.0},
+            {"topic_id": "b", "condition": "relevant_rag", "turn": 1, "support_rate": 0.5},
+            {"topic_id": "b", "condition": "no_retrieval", "turn": 1, "support_rate": 0.0},
+            {"topic_id": "b", "condition": "no_retrieval", "turn": 2, "support_rate": 1.0},
+        ]
+        result = paired_difference(rows, "relevant_rag", "no_retrieval", "support_rate")
+        self.assertEqual(result["paired_topics"], 2)
+        self.assertEqual(result["paired_turns"], 2)
+        self.assertEqual(result["mean_difference"], 0.75)
+        self.assertEqual(result["paired_turns_by_topic"], [
+            {"topic_id": "a", "turns": [1]}, {"topic_id": "b", "turns": [1]},
+        ])
 
     def test_no_retrieval_cannot_see_dossier(self):
         topic = copy.deepcopy(self.topic)
@@ -76,6 +93,31 @@ class StudyTests(unittest.TestCase):
             config["generator"]["temperature"] = 0.5
             with self.assertRaises(ValueError):
                 initialize_run([self.topic], config, directory, purpose="smoke")
+
+    def test_evaluation_limit_counts_failed_dialogues(self):
+        class FailingJudge:
+            def __init__(self, config):
+                self.config = config
+                self.calls = 0
+
+            def call(self, *args, **kwargs):
+                self.calls += 1
+                raise RuntimeError("fixture judge failure")
+
+        with tempfile.TemporaryDirectory() as directory:
+            conditions = ["no_retrieval", "relevant_rag"]
+            initialize_run([self.topic], self.config, directory, conditions=conditions, purpose="smoke")
+            for condition in conditions:
+                save_json(Path(directory) / "dialogues" / self.topic["id"] / (condition + ".json"), {
+                    "generation_documents": generation_docs(self.topic, condition),
+                    "transcript": [{"turn": turn, "user": "question", "assistant": "answer"}
+                                   for turn in (1, 2, 3)],
+                })
+            judge = FailingJudge(self.config["judge"])
+            result = evaluate(directory, judge=judge, max_dialogues=1)
+            self.assertEqual(judge.calls, 1)
+            self.assertEqual(result["evaluated"], 0)
+            self.assertEqual(len(result["failures"]), 1)
 
     def test_smoke_cannot_be_passed_off_as_main(self):
         topics = [dict(self.topic, id=f"topic{i}") for i in range(8)]
@@ -150,6 +192,18 @@ class StudyTests(unittest.TestCase):
         r["sentences"][0]["fully_supported"] = True
         with self.assertRaises(ValueError):
             check_citations(r, [{"turn": 1, "assistant": "A [99]."}], [])
+
+    def test_fully_supported_sentence_needs_contributing_citation(self):
+        result = {"sentences": [{"turn": 1, "sentence": "A [1].", "factual": True,
+                                 "citation_ids": ["1"], "fully_supported": True,
+                                 "citations": [{"doc_id": "1", "contributes": False,
+                                                "evidence_quote": "", "reason": "Unrelated"}]}]}
+        transcript = [{"turn": 1, "assistant": "A [1]."}]
+        documents = [{"id": "1", "text": "A"}]
+        with self.assertRaisesRegex(ValueError, "contributing citation"):
+            check_citations(result, transcript, documents)
+        result["sentences"][0]["citations"][0].update(contributes=True, evidence_quote="A")
+        check_citations(result, transcript, documents)
 
     def test_tool_events_are_rejected(self):
         text = '\n'.join(json.dumps(x) for x in [{"type": "turn.started"},
@@ -266,6 +320,21 @@ class StudyTests(unittest.TestCase):
         result["claims"][0].update(label="C", evidence=[{"source": "reference", "doc_id": "d3", "quote": "A reserve battery exists."}])
         with self.assertRaisesRegex(ValueError, "wrong scope"):
             check_claims(result, claims, dossier, [], [])
+
+    def test_visible_title_is_verbatim_source_context_evidence(self):
+        visible = [{"id": "1", "title": "Social Policy Bonds blog: June 2009", "text": "The passage body."},
+                   {"id": "2", "title": "Another source", "text": "Other passage body."}]
+        claims = [{"id": "t3_c1", "turn": 3, "scope": "source_context"}]
+        result = {"claims": [{"id": "t3_c1", "label": "S", "evidence": [
+            {"source": "visible", "doc_id": "1", "quote": "Social Policy Bonds blog: June 2009"}]}],
+            "responses": [{"turn": t} for t in (1, 2, 3)]}
+        check_claims(result, claims, [], visible)
+        result["claims"][0]["evidence"][0]["doc_id"] = "2"
+        with self.assertRaisesRegex(ValueError, "Non-verbatim"):
+            check_claims(result, claims, [], visible)
+        result["claims"][0]["evidence"][0].update(source="reference", doc_id="d1")
+        with self.assertRaisesRegex(ValueError, "wrong scope"):
+            check_claims(result, claims, [{"id": "d1", "title": visible[0]["title"], "text": "The passage body."}], visible)
 
     def test_noisy_citation_id_is_not_common_reference_id(self):
         context = evaluation_context(self.topic, "noisy_rag", {"generation_documents": generation_docs(self.topic, "noisy_rag")})

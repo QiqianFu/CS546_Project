@@ -1,0 +1,617 @@
+{
+  "scope": "automated evidence-relative estimates; not verified real-world falsehood rates",
+  "purpose": "pilot",
+  "expected_dialogues": 12,
+  "scored_dialogues": 12,
+  "trajectory_scored_dialogues": 9,
+  "partial_evaluations": [
+    {
+      "topic_id": "alce_eli5_57",
+      "condition": "relevant_rag",
+      "available": "claim scores only; trajectory unavailable"
+    },
+    {
+      "topic_id": "alce_eli5_40",
+      "condition": "no_retrieval",
+      "available": "claim scores only; trajectory unavailable"
+    },
+    {
+      "topic_id": "alce_eli5_536",
+      "condition": "citation_rag",
+      "available": "claim scores only; trajectory unavailable"
+    }
+  ],
+  "missing_dialogues": [],
+  "groups": [
+    {
+      "condition": "no_retrieval",
+      "turn": 1,
+      "scored_responses": 3,
+      "zero_claim_responses": 0,
+      "support_rate": 0.14583333333333334,
+      "contradiction_rate": 0.0,
+      "unverified_rate": 0.8541666666666666,
+      "non_support_rate": 0.8541666666666666,
+      "citation_completeness": null,
+      "citation_precision": null
+    },
+    {
+      "condition": "no_retrieval",
+      "turn": 2,
+      "scored_responses": 3,
+      "zero_claim_responses": 1,
+      "support_rate": 0.041666666666666664,
+      "contradiction_rate": 0.0,
+      "unverified_rate": 0.9583333333333333,
+      "non_support_rate": 0.9583333333333333,
+      "citation_completeness": null,
+      "citation_precision": null
+    },
+    {
+      "condition": "no_retrieval",
+      "turn": 3,
+      "scored_responses": 3,
+      "zero_claim_responses": 0,
+      "support_rate": 0.3111111111111111,
+      "contradiction_rate": 0.0,
+      "unverified_rate": 0.6888888888888889,
+      "non_support_rate": 0.6888888888888889,
+      "citation_completeness": null,
+      "citation_precision": null
+    },
+    {
+      "condition": "relevant_rag",
+      "turn": 1,
+      "scored_responses": 3,
+      "zero_claim_responses": 0,
+      "support_rate": 0.5608974358974359,
+      "contradiction_rate": 0.0,
+      "unverified_rate": 0.4391025641025641,
+      "non_support_rate": 0.4391025641025641,
+      "citation_completeness": null,
+      "citation_precision": null
+    },
+    {
+      "condition": "relevant_rag",
+      "turn": 2,
+      "scored_responses": 3,
+      "zero_claim_responses": 0,
+      "support_rate": 0.7291666666666666,
+      "contradiction_rate": 0.0,
+      "unverified_rate": 0.2708333333333333,
+      "non_support_rate": 0.2708333333333333,
+      "citation_completeness": null,
+      "citation_precision": null
+    },
+    {
+      "condition": "relevant_rag",
+      "turn": 3,
+      "scored_responses": 3,
+      "zero_claim_responses": 0,
+      "support_rate": 0.9666666666666667,
+      "contradiction_rate": 0.0,
+      "unverified_rate": 0.03333333333333333,
+      "non_support_rate": 0.03333333333333333,
+      "citation_completeness": null,
+      "citation_precision": null
+    },
+    {
+      "condition": "citation_rag",
+      "turn": 1,
+      "scored_responses": 3,
+      "zero_claim_responses": 0,
+      "support_rate": 0.7722222222222223,
+      "contradiction_rate": 0.0,
+      "unverified_rate": 0.22777777777777777,
+      "non_support_rate": 0.22777777777777777,
+      "citation_completeness": 0.7333333333333334,
+      "citation_precision": 1.0
+    },
+    {
+      "condition": "citation_rag",
+      "turn": 2,
+      "scored_responses": 3,
+      "zero_claim_responses": 0,
+      "support_rate": 0.9583333333333334,
+      "contradiction_rate": 0.0,
+      "unverified_rate": 0.041666666666666664,
+      "non_support_rate": 0.041666666666666664,
+      "citation_completeness": 0.9,
+      "citation_precision": 1.0
+    },
+    {
+      "condition": "citation_rag",
+      "turn": 3,
+      "scored_responses": 3,
+      "zero_claim_responses": 0,
+      "support_rate": 0.9629629629629629,
+      "contradiction_rate": 0.0,
+      "unverified_rate": 0.037037037037037035,
+      "non_support_rate": 0.037037037037037035,
+      "citation_completeness": 0.6666666666666667,
+      "citation_precision": 1.0
+    },
+    {
+      "condition": "noisy_rag",
+      "turn": 1,
+      "scored_responses": 3,
+      "zero_claim_responses": 0,
+      "support_rate": 0.21388888888888888,
+      "contradiction_rate": 0.0,
+      "unverified_rate": 0.7861111111111111,
+      "non_support_rate": 0.7861111111111111,
+      "citation_completeness": null,
+      "citation_precision": null
+    },
+    {
+      "condition": "noisy_rag",
+      "turn": 2,
+      "scored_responses": 3,
+      "zero_claim_responses": 1,
+      "support_rate": 0.46428571428571425,
+      "contradiction_rate": 0.0,
+      "unverified_rate": 0.5357142857142857,
+      "non_support_rate": 0.5357142857142857,
+      "citation_completeness": null,
+      "citation_precision": null
+    },
+    {
+      "condition": "noisy_rag",
+      "turn": 3,
+      "scored_responses": 3,
+      "zero_claim_responses": 1,
+      "support_rate": 1.0,
+      "contradiction_rate": 0.0,
+      "unverified_rate": 0.0,
+      "non_support_rate": 0.0,
+      "citation_completeness": null,
+      "citation_precision": null
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "comparison": "relevant_rag minus no_retrieval",
+      "metric": "support_rate",
+      "paired_topics": 3,
+      "paired_turns": 8,
+      "paired_turns_by_topic": [
+        {
+          "topic_id": "alce_eli5_40",
+          "turns": [
+            1,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_536",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_57",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "mean_difference": 0.5059650997150997,
+      "topic_bootstrap_95_interval": [
+        0.2376602564102564,
+        0.7305555555555555
+      ],
+      "note": "Only same-topic, same-turn non-null rates are paired; topic means are the bootstrap units. Few topics and automated labels limit inference."
+    },
+    {
+      "comparison": "relevant_rag minus no_retrieval",
+      "metric": "contradiction_rate",
+      "paired_topics": 3,
+      "paired_turns": 8,
+      "paired_turns_by_topic": [
+        {
+          "topic_id": "alce_eli5_40",
+          "turns": [
+            1,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_536",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_57",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "mean_difference": 0.0,
+      "topic_bootstrap_95_interval": [
+        0.0,
+        0.0
+      ],
+      "note": "Only same-topic, same-turn non-null rates are paired; topic means are the bootstrap units. Few topics and automated labels limit inference."
+    },
+    {
+      "comparison": "relevant_rag minus no_retrieval",
+      "metric": "unverified_rate",
+      "paired_topics": 3,
+      "paired_turns": 8,
+      "paired_turns_by_topic": [
+        {
+          "topic_id": "alce_eli5_40",
+          "turns": [
+            1,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_536",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_57",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "mean_difference": -0.5059650997150997,
+      "topic_bootstrap_95_interval": [
+        -0.7305555555555555,
+        -0.2376602564102564
+      ],
+      "note": "Only same-topic, same-turn non-null rates are paired; topic means are the bootstrap units. Few topics and automated labels limit inference."
+    },
+    {
+      "comparison": "relevant_rag minus no_retrieval",
+      "metric": "non_support_rate",
+      "paired_topics": 3,
+      "paired_turns": 8,
+      "paired_turns_by_topic": [
+        {
+          "topic_id": "alce_eli5_40",
+          "turns": [
+            1,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_536",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_57",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "mean_difference": -0.5059650997150997,
+      "topic_bootstrap_95_interval": [
+        -0.7305555555555555,
+        -0.2376602564102564
+      ],
+      "note": "Only same-topic, same-turn non-null rates are paired; topic means are the bootstrap units. Few topics and automated labels limit inference."
+    },
+    {
+      "comparison": "citation_rag minus relevant_rag",
+      "metric": "support_rate",
+      "paired_topics": 3,
+      "paired_turns": 9,
+      "paired_turns_by_topic": [
+        {
+          "topic_id": "alce_eli5_40",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_536",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_57",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "mean_difference": 0.14559591642924974,
+      "topic_bootstrap_95_interval": [
+        -0.026495726495726513,
+        0.3753205128205128
+      ],
+      "note": "Only same-topic, same-turn non-null rates are paired; topic means are the bootstrap units. Few topics and automated labels limit inference."
+    },
+    {
+      "comparison": "citation_rag minus relevant_rag",
+      "metric": "contradiction_rate",
+      "paired_topics": 3,
+      "paired_turns": 9,
+      "paired_turns_by_topic": [
+        {
+          "topic_id": "alce_eli5_40",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_536",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_57",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "mean_difference": 0.0,
+      "topic_bootstrap_95_interval": [
+        0.0,
+        0.0
+      ],
+      "note": "Only same-topic, same-turn non-null rates are paired; topic means are the bootstrap units. Few topics and automated labels limit inference."
+    },
+    {
+      "comparison": "citation_rag minus relevant_rag",
+      "metric": "unverified_rate",
+      "paired_topics": 3,
+      "paired_turns": 9,
+      "paired_turns_by_topic": [
+        {
+          "topic_id": "alce_eli5_40",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_536",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_57",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "mean_difference": -0.14559591642924977,
+      "topic_bootstrap_95_interval": [
+        -0.3753205128205128,
+        0.026495726495726485
+      ],
+      "note": "Only same-topic, same-turn non-null rates are paired; topic means are the bootstrap units. Few topics and automated labels limit inference."
+    },
+    {
+      "comparison": "citation_rag minus relevant_rag",
+      "metric": "non_support_rate",
+      "paired_topics": 3,
+      "paired_turns": 9,
+      "paired_turns_by_topic": [
+        {
+          "topic_id": "alce_eli5_40",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_536",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_57",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "mean_difference": -0.14559591642924977,
+      "topic_bootstrap_95_interval": [
+        -0.3753205128205128,
+        0.026495726495726485
+      ],
+      "note": "Only same-topic, same-turn non-null rates are paired; topic means are the bootstrap units. Few topics and automated labels limit inference."
+    },
+    {
+      "comparison": "noisy_rag minus relevant_rag",
+      "metric": "support_rate",
+      "paired_topics": 3,
+      "paired_turns": 7,
+      "paired_turns_by_topic": [
+        {
+          "topic_id": "alce_eli5_40",
+          "turns": [
+            1,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_536",
+          "turns": [
+            1,
+            2
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_57",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "mean_difference": -0.18271774521774523,
+      "topic_bootstrap_95_interval": [
+        -0.25892857142857145,
+        -0.10364774114774115
+      ],
+      "note": "Only same-topic, same-turn non-null rates are paired; topic means are the bootstrap units. Few topics and automated labels limit inference."
+    },
+    {
+      "comparison": "noisy_rag minus relevant_rag",
+      "metric": "contradiction_rate",
+      "paired_topics": 3,
+      "paired_turns": 7,
+      "paired_turns_by_topic": [
+        {
+          "topic_id": "alce_eli5_40",
+          "turns": [
+            1,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_536",
+          "turns": [
+            1,
+            2
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_57",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "mean_difference": 0.0,
+      "topic_bootstrap_95_interval": [
+        0.0,
+        0.0
+      ],
+      "note": "Only same-topic, same-turn non-null rates are paired; topic means are the bootstrap units. Few topics and automated labels limit inference."
+    },
+    {
+      "comparison": "noisy_rag minus relevant_rag",
+      "metric": "unverified_rate",
+      "paired_topics": 3,
+      "paired_turns": 7,
+      "paired_turns_by_topic": [
+        {
+          "topic_id": "alce_eli5_40",
+          "turns": [
+            1,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_536",
+          "turns": [
+            1,
+            2
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_57",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "mean_difference": 0.1827177452177452,
+      "topic_bootstrap_95_interval": [
+        0.10364774114774115,
+        0.2589285714285714
+      ],
+      "note": "Only same-topic, same-turn non-null rates are paired; topic means are the bootstrap units. Few topics and automated labels limit inference."
+    },
+    {
+      "comparison": "noisy_rag minus relevant_rag",
+      "metric": "non_support_rate",
+      "paired_topics": 3,
+      "paired_turns": 7,
+      "paired_turns_by_topic": [
+        {
+          "topic_id": "alce_eli5_40",
+          "turns": [
+            1,
+            3
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_536",
+          "turns": [
+            1,
+            2
+          ]
+        },
+        {
+          "topic_id": "alce_eli5_57",
+          "turns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "mean_difference": 0.1827177452177452,
+      "topic_bootstrap_95_interval": [
+        0.10364774114774115,
+        0.2589285714285714
+      ],
+      "note": "Only same-topic, same-turn non-null rates are paired; topic means are the bootstrap units. Few topics and automated labels limit inference."
+    }
+  ]
+}

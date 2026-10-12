@@ -7,7 +7,7 @@ from .schemas import TOPIC_PLAN
 
 
 def records(path):
-    text = Path(path).read_text()
+    text = Path(path).read_text(encoding="utf-8")
     if text.lstrip().startswith("["):
         return json.loads(text)
     if text.lstrip().startswith("{"):

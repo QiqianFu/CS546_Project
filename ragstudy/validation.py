@@ -30,6 +30,7 @@ def check_claims(result, claims, dossier, visible_documents=None, transcript=Non
         "visible": {d["id"]: d["text"] for d in (visible_documents or [])},
         "history": {f"t{r['turn']}_{role}": r[role] for r in (transcript or []) for role in ("user", "assistant")},
     }
+    visible_titles = {d["id"]: d.get("title") or "" for d in (visible_documents or [])}
     for label in result["claims"]:
         atom = claim_map[label["id"]]
         scope = atom.get("scope", "object_fact")
@@ -47,7 +48,9 @@ def check_claims(result, claims, dossier, visible_documents=None, transcript=Non
             require(source == expected_source, "Evidence belongs to the wrong scope")
             docs = sources[source]
             require(evidence["doc_id"] in docs, "Unknown evidence document")
-            require(evidence["quote"] and evidence["quote"] in docs[evidence["doc_id"]], "Non-verbatim evidence quote")
+            quote = evidence["quote"]
+            in_visible_title = source == "visible" and quote in visible_titles[evidence["doc_id"]]
+            require(quote and (quote in docs[evidence["doc_id"]] or in_visible_title), "Non-verbatim evidence quote")
             if source == "history":
                 evidence_turn = int(evidence["doc_id"].split("_")[0][1:])
                 require(evidence_turn <= atom["turn"], "Future dialogue cannot establish an earlier context claim")
@@ -128,6 +131,8 @@ def check_citations(result, transcript, documents):
             check(row["factual"], "factual=false requires fully_supported=false")
             check(bool(actual), "An uncited sentence requires fully_supported=false")
             check(all(i in docs for i in actual), "Invalid citation IDs cannot fully support a sentence")
+            check(any(c["contributes"] for c in row["citations"]),
+                  "A fully supported sentence requires a contributing citation")
         for c in row["citations"]:
             if c["contributes"]:
                 check(c["doc_id"] in docs and c["evidence_quote"] and c["evidence_quote"] in docs.get(c["doc_id"], ""), "Citation support needs a valid exact quote")

@@ -46,7 +46,7 @@ def load_key(root=ROOT):
     key = os.environ.get("DEEPSEEK_API_KEY", "")
     env = Path(root) / ".env"
     if not key and env.exists():
-        for line in env.read_text().splitlines():
+        for line in env.read_text(encoding="utf-8").splitlines():
             if line.startswith("DEEPSEEK_API_KEY="):
                 key = line.partition("=")[2].strip().strip("\"'")
     if not key or key == "replace_with_your_key":
@@ -73,14 +73,14 @@ def identifier(text):
 
 
 def prompt(name):
-    return (Path(__file__).parent / "prompts" / (name + ".txt")).read_text()
+    return (Path(__file__).parent / "prompts" / (name + ".txt")).read_text(encoding="utf-8")
 
 
 def protocol_digest():
     # Changes to implementation or prompts cannot silently mix with a resumed run.
     root = Path(__file__).parent
     files = sorted(root.rglob("*.py")) + sorted((root / "prompts").glob("*.txt"))
-    return digest({str(p.relative_to(root)): p.read_text() for p in files})
+    return digest({str(p.relative_to(root)): p.read_text(encoding="utf-8") for p in files})
 
 
 def ratio(numerator, denominator):

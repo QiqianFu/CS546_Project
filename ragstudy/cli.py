@@ -1,10 +1,15 @@
 import argparse
-import fcntl
 import json
+import os
 import shutil
 import sys
 from contextlib import contextmanager
 from pathlib import Path
+
+if os.name == "nt":
+    import msvcrt
+else:
+    import fcntl
 
 from .clients import CodexJudge, DeepSeek
 from .common import ROOT, load_key, read_json, redact, save_json
@@ -18,15 +23,30 @@ from .schemas import SMOKE
 def run_lock(directory):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
-    with (directory / ".lock").open("a") as f:
+    with (directory / ".lock").open("a+b") as f:
+        if os.name == "nt":
+            # msvcrt locks bytes from the current position and needs a byte to lock.
+            if f.seek(0, os.SEEK_END) == 0:
+                f.write(b"\0")
+                f.flush()
+            f.seek(0)
         try:
-            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError as exc:
+            if os.name == "nt":
+                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            if os.name != "nt" and not isinstance(exc, BlockingIOError):
+                raise
             raise ValueError("Another process is already using this run directory") from exc
         try:
             yield
         finally:
-            fcntl.flock(f, fcntl.LOCK_UN)
+            if os.name == "nt":
+                f.seek(0)
+                msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                fcntl.flock(f, fcntl.LOCK_UN)
 
 
 def main():
@@ -57,6 +77,8 @@ def main():
     ev.add_argument("--max-dialogues", type=int)
     ev.add_argument("--revision", default="v1")
     ev.add_argument("--reuse-revision", help="Reuse only fingerprint-identical valid stages from this earlier revision")
+    ev.add_argument("--judge-model", choices=["gpt-5.6-luna", "gpt-6-astra"])
+    ev.add_argument("--judge-reasoning-effort", choices=["medium", "high"])
     report = sub.add_parser("summarize")
     report.add_argument("--run", required=True)
     report.add_argument("--revision", default="v1")
@@ -98,8 +120,16 @@ def main():
             with run_lock(args.run):
                 report = generate(read_json(args.topics), config, args.run, args.conditions, args.max_new_responses, args.purpose)
         elif args.command == "evaluate":
+            if bool(args.judge_model) != bool(args.judge_reasoning_effort):
+                raise ValueError("Specify both --judge-model and --judge-reasoning-effort")
+            judge = None
+            if args.judge_model:
+                judge_config = dict(read_json(Path(args.run) / "manifest.json")["config"]["judge"])
+                judge_config.update(model=args.judge_model, reasoning_effort=args.judge_reasoning_effort)
+                judge = CodexJudge(judge_config)
             with run_lock(args.run):
-                report = evaluate(args.run, max_dialogues=args.max_dialogues, revision=args.revision, reuse_revision=args.reuse_revision)
+                report = evaluate(args.run, judge=judge, max_dialogues=args.max_dialogues,
+                                  revision=args.revision, reuse_revision=args.reuse_revision)
             if report["failures"]:
                 print(json.dumps(report, ensure_ascii=False, indent=2))
                 sys.exit(1)

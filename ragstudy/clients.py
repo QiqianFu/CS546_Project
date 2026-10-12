@@ -51,7 +51,7 @@ class DeepSeek:
                                           timeout=cfg["timeout_seconds"] + 10)
                 except subprocess.TimeoutExpired:
                     proc = None
-                raw = response_path.read_text() if response_path.exists() else ""
+                raw = response_path.read_text(encoding="utf-8") if response_path.exists() else ""
                 status = int(proc.stdout) if proc and proc.stdout.isdigit() else 0
                 save_json(Path(log_dir) / f"attempt-{attempt + 1}.json", {
                     "at": now(), "http_status": status, "exit_code": proc.returncode if proc else None,
@@ -136,8 +136,9 @@ def inspect_events(text):
 class CodexJudge:
     def __init__(self, config):
         self.config = config
-        if config["model"] != "gpt-5.6-luna" or config["reasoning_effort"] != "medium":
-            raise ValueError("This protocol pins the judge to gpt-5.6-luna / medium")
+        allowed = {("gpt-5.6-luna", "medium"), ("gpt-6-astra", "high")}
+        if (config["model"], config["reasoning_effort"]) not in allowed:
+            raise ValueError("Judge must be gpt-5.6-luna/medium or gpt-6-astra/high")
 
     def call(self, task, data, schema, log_dir, check=None, reuse_from=None):
         log_dir = Path(log_dir)
@@ -176,23 +177,28 @@ class CodexJudge:
                 command = codex_command(self.config, directory, schema_path, output_path)
                 # Authenticate with the user's normal Codex login; no DeepSeek/OpenAI API keys
                 # or other arbitrary shell secrets are inherited by the judging process.
-                env = {k: v for k, v in os.environ.items() if k in
-                       {"PATH", "HOME", "USER", "LOGNAME", "LANG", "LC_ALL", "TMPDIR", "CODEX_HOME"}}
+                allowed_env = {"PATH", "HOME", "USER", "LOGNAME", "LANG", "LC_ALL", "TMPDIR", "CODEX_HOME"}
+                if os.name == "nt":
+                    # Windows needs these to locate the existing Codex login and
+                    # system TLS/network configuration. API credentials stay excluded.
+                    allowed_env.update({"USERPROFILE", "APPDATA", "LOCALAPPDATA", "SYSTEMROOT", "SystemRoot",
+                                        "WINDIR", "TEMP", "TMP", "HOMEDRIVE", "HOMEPATH"})
+                env = {k: v for k, v in os.environ.items() if k in allowed_env}
                 text = full_prompt
                 if previous_error:
                     text += "\n\nPrevious output failed structural validation: " + previous_error + ". Return corrected JSON."
                 try:
-                    proc = subprocess.run(command, input=text, text=True, capture_output=True,
+                    proc = subprocess.run(command, input=text, text=True, encoding="utf-8", capture_output=True,
                                           env=env, cwd=directory, timeout=self.config["timeout_seconds"])
                     save_json(log_dir / f"attempt-{attempt + 1}.json", {
                         "at": now(), "command": command, "exit_code": proc.returncode,
                         "events": redact(proc.stdout), "stderr": redact(proc.stderr),
-                        "output_text": redact(output_path.read_text()) if output_path.exists() else None,
+                        "output_text": redact(output_path.read_text(encoding="utf-8")) if output_path.exists() else None,
                     })
                     if proc.returncode:
                         raise CallError("Codex exited unsuccessfully; inspect attempt log")
                     events = inspect_events(proc.stdout)
-                    result = json.loads(output_path.read_text())
+                    result = json.loads(output_path.read_text(encoding="utf-8"))
                     validate(result, schema)
                     if check:
                         check(result)

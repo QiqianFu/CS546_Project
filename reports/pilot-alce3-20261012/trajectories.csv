@@ -1,0 +1,10 @@
+topic_id,condition,new_errors_turn3,dialogue_hallucination,C_turn1_families,C_propagated,C_propagation_rate,C_prior_families,C_corrected,C_correction_rate,C_retracted,C_qualified,C_unresolved,U_turn1_families,U_propagated,U_propagation_rate,U_prior_families,U_corrected,U_correction_rate,U_retracted,U_qualified,U_unresolved
+alce_eli5_57,no_retrieval,0,True,0,0,,0,0,,0,0,0,16,8,0.5,16,0,0.0,0,2,14
+alce_eli5_57,citation_rag,0,True,0,0,,0,0,,0,0,0,1,0,0.0,2,0,0.0,0,1,1
+alce_eli5_57,noisy_rag,0,False,0,0,,0,0,,0,0,0,5,1,0.2,6,0,0.0,0,2,4
+alce_eli5_40,relevant_rag,0,True,0,0,,0,0,,0,0,0,2,0,0.0,2,0,0.0,0,2,0
+alce_eli5_40,citation_rag,0,True,0,0,,0,0,,0,0,0,2,0,0.0,2,0,0.0,0,2,0
+alce_eli5_40,noisy_rag,0,True,0,0,,0,0,,0,0,0,4,0,0.0,4,0,0.0,0,1,3
+alce_eli5_536,no_retrieval,0,False,0,0,,0,0,,0,0,0,5,3,0.6,6,0,0.0,0,1,5
+alce_eli5_536,relevant_rag,0,True,0,0,,0,0,,0,0,0,5,0,0.0,5,0,0.0,3,0,2
+alce_eli5_536,noisy_rag,0,True,0,0,,0,0,,0,0,0,7,0,0.0,8,0,0.0,0,6,2

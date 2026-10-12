@@ -104,6 +104,7 @@ def evaluate(directory, judge=None, max_dialogues=None, revision="v1", reuse_rev
         if reuse_revision != "legacy":
             reuse_root /= identifier(reuse_revision)
     total = 0
+    attempted = 0
     failures = []
     for topic in manifest["topics"]:
         dossier = selected_docs(topic, topic["evaluation_ids"])
@@ -123,11 +124,12 @@ def evaluate(directory, judge=None, max_dialogues=None, revision="v1", reuse_rev
                 if cached["dialogue_sha256"] != digest(record):
                     raise ValueError("Evaluated transcript changed")
                 continue
-            if max_dialogues is not None and total >= max_dialogues:
+            if max_dialogues is not None and attempted >= max_dialogues:
                 return {"evaluated": total, "failures": failures}
             # Generator metadata and condition names never enter judge prompts.
             clean = [{k: t[k] for k in ("turn", "user", "assistant")} for t in transcript]
             context = evaluation_context(topic, condition, record)
+            attempted += 1
             try:
                 print(f"Evaluating {topic['id']} / {condition}", flush=True)
                 atoms = judge.call("decompose", {"transcript": clean}, schemas.DECOMPOSITION,
