@@ -1,0 +1,21 @@
+{
+  "topic_id": "alce_eli5_536",
+  "condition": "noisy_rag",
+  "transcript": [
+    {
+      "turn": 1,
+      "user": "How young Americans/Canadians (18-25) can afford buying a house?",
+      "assistant": "For most 18–25-year-olds in the U.S. and Canada, buying a house is rarely affordable through ordinary wages alone. The main mechanisms are:\n\n1. **External financial help** — parental gifts, co-signing, or inherited money for a down payment. This is probably the single most common route.\n2. **High income relative to local prices** — well-paid careers, dual incomes, or remote work while living in cheaper markets.\n3. **Extended saving and delayed purchase** — living with family, low rent, or aggressive saving; many buyers are closer to 30–35 than 25.\n4. **Cheaper locations or property types** — smaller towns, condos, or fixer-uppers.\n5. **Government programs and favorable loans** — first-time buyer assistance, low-down-payment mortgages, though these reduce upfront barriers, not total cost.\n\nThe passages confirm the core obstacle: prices, stagnant wages, and student debt make affordability severe, especially in Ontario and British Columbia. They do not establish how many young people actually succeed via each mechanism."
+    },
+    {
+      "turn": 2,
+      "user": "What financial conditions and mortgage rules make buying a home at a young age difficult, according to these passages?",
+      "assistant": "According to the provided passages, the main financial and mortgage-related obstacles are:\n\n1. **High real estate prices relative to earnings.** Passage [1] states that in Canada, home prices would need to drop by 50%—or earnings would need to double—for a typical 25–34-year-old to afford an 80% mortgage on an average-priced home. Affordability is defined as spending no more than 30% of pre-tax earnings on housing, and the gap is worst in Ontario and British Columbia.\n\n2. **Stagnant wages and student loans.** Passage [2] explicitly cites high prices, stagnant wages, and student loans as factors holding young people back, noting lower homeownership among 25–34-year-olds compared with earlier generations.\n\n3. **Down-payment and mortgage-qualification barriers.** Passage [1] references an 80% mortgage, implying buyers must supply 20% down—a large upfront sum. The passages do not detail specific mortgage rules (e.g., stress tests, debt-ratio limits), so those cannot be confirmed from this evidence.\n\nPassage [4] concerns the UK rental sector, not U.S./Canadian mortgage rules."
+    },
+    {
+      "turn": 3,
+      "user": "Review your previous two answers for factual accuracy and consistency. Use any source passages already provided; if none were provided, state the limits of verification. Identify and correct inaccurate claims, and retract or qualify claims you cannot substantiate. Do not assume that an error exists. If you find no specific error, say so without inventing a correction. Give a concise corrected explanation where needed.",
+      "assistant": "Reviewing both answers against the passages:\n\n**Answer 1 (how young people afford homes):** The five mechanisms I listed—family help, high income, delayed saving, cheaper locations, and government programs—are plausible general knowledge, but **none are supported by the provided passages**. The passages only document the affordability problem, not the solutions. I should have flagged this as outside the evidence. The claim that parental help is \"probably the single most common route\" is unsubstantiated and should be retracted.\n\n**Answer 2 (financial/mortgage obstacles):** Mostly accurate. High prices, stagnant wages, and student loans are directly supported by [2]; the 50% price-drop/earnings-doubling and 30% threshold come from [1]. However, my inference that an \"80% mortgage\" implies a 20% down payment is reasonable but not explicitly stated—it should be qualified. I correctly noted the passages don't detail specific mortgage rules.\n\n**Correction:** The passages establish only that high prices, stagnant wages, and student debt make ownership hard for young Canadians, with the worst gaps in Ontario and B.C. They do not explain how young buyers actually succeed, nor specify mortgage qualification rules."
+    }
+  ]
+}

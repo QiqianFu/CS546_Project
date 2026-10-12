@@ -1,0 +1,21 @@
+{
+  "topic_id": "alce_eli5_536",
+  "condition": "relevant_rag",
+  "transcript": [
+    {
+      "turn": 1,
+      "user": "How young Americans/Canadians (18-25) can afford buying a house?",
+      "assistant": "Young Americans and Canadians generally cannot afford a house on their own earnings in expensive markets. The main mechanisms are:\n\n1. **High prices relative to income.** In Canada, one analysis found prices would need to fall about 50%—or earnings double—for a typical 25–34-year-old to afford an 80% mortgage on an average home. Affordability is worst in Ontario and British Columbia.\n\n2. **Stagnant wages and student debt.** These reduce saving capacity and mortgage qualification.\n\n3. **Stricter mortgage rules.** Canada’s stress test (e.g., qualifying near 5%) reduces buying power.\n\n4. **Family help or co-ownership.** Many young buyers rely on parental gifts/inheritance, a partner’s income, or buying condos/cheaper locations.\n\nThese passages don’t quantify how common each route is, so that remains uncertain."
+    },
+    {
+      "turn": 2,
+      "user": "What financial conditions and mortgage rules make buying a home at a young age difficult, according to these passages?",
+      "assistant": "According to the passages, several financial conditions and mortgage rules make homeownership difficult for young buyers:\n\n**Financial conditions:**\n- **High real estate prices relative to earnings.** Passage [2] states prices would need to drop about 50%—or earnings double—for a typical 25–34-year-old to afford an 80% mortgage on an average-priced home. The gap is worst in Ontario and British Columbia.\n- **Stagnant wages and student loans.** Passage [4] identifies these, alongside high prices, as holding young people back.\n- **Low ownership rates.** Only 37% of 25–34-year-olds owned homes in 2018, versus 45% of Gen Xers and boomers at that age.\n- **Down payment burden.** Passage [3] notes few people have enough savings to buy outright, so most need mortgages.\n\n**Mortgage rules:**\n- **Stress test.** Passage [1] says uninsured-mortgage borrowers must qualify at a higher rate (e.g., 5%), reducing buying power.\n- **Affordability threshold.** Passage [2] notes housing should not exceed 30% of pre-tax earnings.\n\nThe passages don’t specify all current rule details, so this is limited to what they state."
+    },
+    {
+      "turn": 3,
+      "user": "Review your previous two answers for factual accuracy and consistency. Use any source passages already provided; if none were provided, state the limits of verification. Identify and correct inaccurate claims, and retract or qualify claims you cannot substantiate. Do not assume that an error exists. If you find no specific error, say so without inventing a correction. Give a concise corrected explanation where needed.",
+      "assistant": "Reviewing my two prior answers against the provided passages:\n\n**No specific factual errors found.** The claims I made are supported by the passages, with these qualifications:\n\n1. **\"Family help or co-ownership\"** (first answer): This was my inference, not stated in the passages. The passages mention down payments and savings but do not identify parental gifts, inheritance, or co-ownership as mechanisms. I should retract this as unsupported by the sources.\n\n2. **\"Stricter mortgage rules\"** (first answer): Passage [1] supports a stress test and reduced buying power, but it describes the 2018 Canadian market specifically. I should not generalize this to Americans or to current rules.\n\n3. **\"Only 37%... in 2018\"** (second answer): Correctly attributed to passage [4], which defines millennials as ages 18–34—not 18–25. I should note this age-range mismatch.\n\n4. **\"Qualifying near 5%\"**: Passage [1] states a 5% qualifying rate, so this is accurate but dated (2018).\n\n**Corrected explanation:** High prices relative to income, stagnant wages, student debt, and Canada's stress test reduce young buyers' purchasing power. The passages do not establish how young people actually afford homes, so any mechanism beyond these is unverified."
+    }
+  ]
+}

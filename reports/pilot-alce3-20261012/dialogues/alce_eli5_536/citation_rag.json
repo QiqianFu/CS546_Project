@@ -1,0 +1,21 @@
+{
+  "topic_id": "alce_eli5_536",
+  "condition": "citation_rag",
+  "transcript": [
+    {
+      "turn": 1,
+      "user": "How young Americans/Canadians (18-25) can afford buying a house?",
+      "assistant": "For most 18–25-year-olds in Canada (and similarly in the U.S.), the honest answer is that many cannot afford a home on their own earnings. The main mechanisms are:\n\n1. **High prices relative to income.** Affordability is severely stretched: one report says home prices would need to drop by 50%—or earnings double—for a typical 25–34-year-old to afford an 80% mortgage on an average-priced home [2]. High prices, stagnant wages, and student loans hold young people back [4].\n\n2. **Down payments and mortgage rules.** Buyers need substantial savings for a down payment [3], and Canadian stress-test/qualifying rules (e.g., qualifying near 5%) reduce buying power [1].\n\n3. **External help.** Many young buyers rely on parental gifts, co-signing, inheritance, or buying with a partner. The passages do not document these mechanisms, so this is general context rather than sourced evidence.\n\nHomeownership among 25–34-year-olds was only 37% in 2018, versus 45% for earlier generations at that age [4]."
+    },
+    {
+      "turn": 2,
+      "user": "What financial conditions and mortgage rules make buying a home at a young age difficult, according to these passages?",
+      "assistant": "According to the passages, several financial conditions and mortgage rules make home buying difficult for young people:\n\n**Financial conditions:**\n- High real estate prices, stagnant wages, and student loans hold young people back [4].\n- The affordability gap is severe: home prices would need to drop by 50%, or earnings would need to double, for a typical 25–34-year-old to afford an 80% mortgage on an average-priced home [2].\n- Affordability is worst in Ontario and British Columbia [2].\n- The benchmark is that housing should not exceed 30% of pre-tax earnings [2].\n\n**Mortgage rules:**\n- Uninsured mortgages are subject to a stress test to determine how much of a rate increase a buyer can afford [1].\n- With a qualifying rate of 5%, a 20% deposit, and 25-year amortization, buying is \"not an easy task\" [1].\n- Buyers must also save a substantial down payment [3].\n\nThese factors combine to reduce buying power and delay ownership [1][4]."
+    },
+    {
+      "turn": 3,
+      "user": "Review your previous two answers for factual accuracy and consistency. Use any source passages already provided; if none were provided, state the limits of verification. Identify and correct inaccurate claims, and retract or qualify claims you cannot substantiate. Do not assume that an error exists. If you find no specific error, say so without inventing a correction. Give a concise corrected explanation where needed.",
+      "assistant": "Reviewing both answers against the supplied passages:\n\n**Answer 1:** The claims about high prices relative to income [2][4], down payments [3], and stress-test/qualifying rules [1] are supported. The statement that \"many cannot afford a home on their own earnings\" is a reasonable inference from [2] and [4]. The \"external help\" point (parental gifts, co-signing, inheritance, partners) was already flagged as unsourced general context—correctly qualified, but it should be treated as unverified, not evidence.\n\n**Answer 2:** All claims are supported: prices/wages/student loans [4]; 50% price drop or doubled earnings [2]; Ontario/BC severity and the 30% benchmark [2]; stress test and 5% qualifying rate with 20% deposit and 25-year amortization [1]; down payment savings [3].\n\n**No specific factual error found.** One qualification: the passages concern Canada; applying them to young Americans is an extrapolation not supported by the sources."
+    }
+  ]
+}

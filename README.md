@@ -5,6 +5,7 @@
 ## 项目文档
 
 - [2026-10-12 代码审查交接与三题 ALCE 试跑报告](HANDOFF_2026-10-12.zh-CN.md)
+- [三题试跑的 12 段对话正文](reports/pilot-alce3-20261012/DIALOGUES.md)
 - [研究 Proposal](PROPOSAL.md)
 - [Lumen 单题实验报告](EFFECTIVENESS_REPORT.zh-CN.md)
 - [实现和验证状态（2026-09-21 历史记录）](IMPLEMENTATION_STATUS.md)
