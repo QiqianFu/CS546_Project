@@ -1,220 +1,102 @@
-# CS546 三轮 RAG / Hallucination 实验
+# CS546 Final Project：较弱与较强模型的 S/C/U 表现比较
 
-实现与 `PROPOSAL.md` 对应的 **8–10 topics × 4 conditions × 3 turns**，全自动评测，不新增人工标注或人工审核。
+## 项目目标
 
-## 项目文档
+让两个**生成模型**回答相同的问题、阅读相同的证据，再比较它们的回答中有多少事实陈述属于 S、C、U。我们要研究的是**两个模型生成的内容**，不是裁判模型之间谁更会打分。
 
-- [2026-10-17 评测方案卡点分析与修复建议](EVALUATION_FIX_PLAN.zh-CN.md)
-- [2026-10-12 代码审查交接与三题 ALCE 试跑报告](HANDOFF_2026-10-12.zh-CN.md)
-- [三题试跑的 12 段对话正文](reports/pilot-alce3-20261012/DIALOGUES.md)
-- [研究 Proposal](PROPOSAL.md)
-- [Lumen 单题实验报告](EFFECTIVENESS_REPORT.zh-CN.md)
-- [实现和验证状态（2026-09-21 历史记录）](IMPLEMENTATION_STATUS.md)
+| 实验角色 | 模型 | 工作 |
+|---|---|---|
+| 较弱模型 | Qwen3（具体版本暂定） | 生成一组回答 |
+| 较强模型 | `gpt-5.6-sol` | 对同一组问题生成回答 |
+| 统一评测模型 | `gpt-6.1-sol` | 用同一套证据和规则给两组回答判 S/C/U |
 
-## 当前模型配置
+“较弱”和“较强”是实验前确定的模型档位；哪个模型在这批题上表现更好，由结果决定。正式运行前固定 Qwen3 的具体版本、两个生成模型的调用方式和设置，不根据试跑分数更换模型。`gpt-6.1-sol` 只负责评测，不参与回答质量的两模型比较。
 
-- **回答生成：DeepSeek V4.1 Flash**，官方调用名 `deepseek-flash`，使用 curl 调用 `/chat/completions`。
-- **默认评测模型：Codex CLI non-interactive**，`gpt-5.6-luna`，`model_reasoning_effort="medium"`。包括事实拆分、事实判断、对话错误追踪、引用评测和 benchmark 检测。已有回答也可在独立评测 revision 中改用 `gpt-6-astra` / `high`；评测 manifest 记录实际裁判配置。
-- 生成默认关闭 thinking，temperature=0、max_tokens=700；这些是为了固定实验条件而选择的配置，不代表模型默认设置。修改前先决定新实验版本。
-- DeepSeek 的旧 `deepseek-v4-flash` 名称已映射到 V4.1；本项目按用户确认，直接使用 `deepseek-flash`。记录 API 实际返回的模型字段，但如果服务端只返回别名，这不等于可验证的不可变模型快照。
+## S、C、U 的定义
 
-依赖 macOS/Linux/Windows、Python 3.10+、curl，以及已登录、支持当前参数的 Codex CLI。早期实现验证使用 Codex CLI 0.154.0；本轮 Windows 开发环境检查到 0.162.0-alpha.17.2。不同版本可能需要调整配置项；程序失败时不会自动换模型或放开工具。
+把每条回答拆成可独立核查的事实陈述，再对照该题事先冻结的参考材料：
 
-## 安装与连通性
+| 标签 | 含义 | 例子式判法 |
+|---|---|---|
+| **S — Supported** | 材料支持陈述的完整含义 | 能指出支持该陈述的原文 |
+| **C — Contradicted** | 材料明确反驳陈述 | 能指出与陈述直接冲突的原文 |
+| **U — Unverified** | 材料既不能支持，也不能明确反驳 | 找不到充分证据时记 U |
 
-在本项目目录运行：
+**U 不是“事实错误”。** 它只说明这批材料无法验证该陈述。纯假设、问题复述、明确表达不知道的句子不计入 S/C/U。每条 S/C 都记录证据出处；资料不足时不凭常识把 U 改成 S 或 C。
 
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -e .
-.venv/bin/python -m ragstudy doctor
-```
-
-Windows PowerShell 可用 `py -3 -m venv .venv` 创建环境，并将下文的 `.venv/bin/python` 改为 `.\.venv\Scripts\python.exe`；[交接文档](HANDOFF_2026-10-12.zh-CN.md) 有可直接运行的 Windows 命令。
-
-参考 `.env.example` 在本地配置 DeepSeek key；在 macOS/Linux 上将 `.env` 权限设为 `0600`。该文件已被 `.gitignore` 排除。代码也支持 `DEEPSEEK_API_KEY` 环境变量。不要把 `.env` 加入版本控制或分享给组员。Codex 使用各自已有的登录状态，不读取 DeepSeek key。
-
-以下命令会进行极小的真实调用，消耗 DeepSeek token 和 Codex 使用额度：
-
-```bash
-.venv/bin/python -m ragstudy doctor --live --out work/doctor
-```
-
-## 一个可运行的完整例子
-
-`data/topics.smoke.json` 是**虚构的 Lumen 站点**，仅用于验证程序。它不是 ALCE 数据，也不能作为研究结果。正式运行模式会拒绝把这份 fixture 当作主实验数据。
-
-```bash
-# 1 topic × 4 conditions × 3 turns = 12 次生成调用
-.venv/bin/python -m ragstudy generate data/topics.smoke.json \
-  --run runs/my-smoke --purpose smoke
-
-# Luna 自动拆分、打标签、分析传播与纠正；引用组额外检查引用
-.venv/bin/python -m ragstudy evaluate --run runs/my-smoke
-
-# 汇总为 JSON、CSV、Markdown
-.venv/bin/python -m ragstudy summarize --run runs/my-smoke
-```
-
-可以限制一次新增的生成量或评测量：
-
-```bash
-.venv/bin/python -m ragstudy generate data/topics.smoke.json \
-  --run runs/limited-smoke --purpose smoke --max-new-responses 3
-.venv/bin/python -m ragstudy evaluate --run runs/limited-smoke --max-dialogues 1
-```
-
-评测只处理已完成三轮的对话。再次运行同一个命令会续跑，不重新生成已保存回答。达到限额是正常暂停；API/解析失败则保留日志并报错。不要在另一个运行中的命令还持有目录锁时操作同一 run。
-
-## 正式数据流程
-
-### 1. 下载 ALCE–ELI5
-
-```bash
-.venv/bin/python scripts/download_data.py alce
-```
-
-从 ALCE 官方 Hugging Face 仓库下载约 451 MB 的原始数据包。下载脚本只解出 ELI5 JSON 常规文件，不执行下载内容，不解压任意路径或符号链接，并记录下载 URL 与 SHA-256。**下载是实验准备过程，不是生成模型或裁判的联网能力。**
-
-### 2. 导入题目并准备材料
-
-下载后使用普通 BM25 检索版本（另一个 `reranked_oracle` 文件不是普通检索基线）：
-
-```bash
-.venv/bin/python -m ragstudy import-alce data/raw/eli5_eval_bm25_top100.json \
-  --out data/candidates.main.json --count 10
-
-.venv/bin/python -m ragstudy prepare data/candidates.main.json \
-  --out data/topics.main.json --logs work/prepare-main
-
-.venv/bin/python -m ragstudy validate-topics data/topics.main.json
-```
-
-导入使用固定随机种子，从合格题目中抽样。保留每题最多 20 个原始候选段落。`prepare` 由 Luna 自动提出固定追问、4 个 relevant passages，以及保留其中 2 个、替换另外 2 个的 noisy bundle。所有候选段落构成共同评测 dossier，生成模型只看到条件对应的 0 或 4 个段落。
-
-自动准备只能保证格式和结构约束，**不能证明来源绝对可信、四段证据覆盖充分，或 distractor 绝对不含答案**。程序保留 rationale 和来源文本，论文应说明这一自动选材局限。`reference_facts` 是准备阶段的候选 checklist，不作为裁判的事实证据；裁判依据原始 dossier 文本。
-
-先用独立题目准备两题 pilot，确认流程后再冻结主实验。不要用模型已经失败的题目专门组成主实验。自动准备失败会停止并保存错误，不人工改标签，不自动替换题目掩盖失败。
-
-### 3. 跑主实验
-
-```bash
-.venv/bin/python -m ragstudy generate data/topics.main.json \
-  --run runs/main-v1 --purpose main
-.venv/bin/python -m ragstudy evaluate --run runs/main-v1
-.venv/bin/python -m ragstudy summarize --run runs/main-v1
-```
-
-主实验要求 8–10 个 ALCE–ELI5 topics 和四个条件。每段三轮对话使用独立历史，四组的 Turn 2 追问相同，Turn 3 不新增资料。请求按轮次交错执行，以减少全部先跑某一条件的时间偏差。
-
-## HaluEval / DiaHalu 检测器验证
-
-```bash
-.venv/bin/python scripts/download_data.py halueval
-.venv/bin/python scripts/download_data.py diahalu
-
-.venv/bin/python -m ragstudy import-benchmark data/raw/halueval_dialogue.json \
-  --kind halueval --count 100 --out data/halueval.heldout.json
-.venv/bin/python -m ragstudy import-benchmark data/raw/diahalu.jsonl \
-  --kind diahalu --count 100 --out data/diahalu.heldout.json
-
-.venv/bin/python -m ragstudy benchmark data/halueval.heldout.json \
-  --out runs/validation-halueval
-.venv/bin/python -m ragstudy benchmark data/diahalu.heldout.json \
-  --out runs/validation-diahalu
-```
-
-- 只复用原数据已有标签，不新增人工评判。
-- Gold labels、gold explanations、正确/错误 counterpart 不会被发送给裁判。
-- HaluEval 导入保留原始正确/错误样本对的 `group_id`。如另建调试集，应按原始条目分组划分，不能把一对拆到调试和验证两边；仅改随机种子不能保证无重叠。
-- DiaHalu 的二分类判断用原论文式的无外部证据对话检测；主实验则使用共同 dossier。两者设置不同，验证分数不等于主实验的真实准确率。
-- 输出 confusion matrix、accuracy、precision、recall、F1、失败数量，以及将失败视作错误时的 accuracy。
-- `data/*.smoke.json` benchmark 小样本只验证程序通路，不用于声称裁判可靠。不要依据 smoke/held-out 结果反复改提示后继续称它们为未见测试集。
-
-## 评测内容与防混淆
-
-1. **拆分**：只给回答历史，不给 gold 或 dossier；将陈述分为对象事实、资料范围、对话历史、假设示例和不确定性。保留否定和限定，自动核验原文片段。第三轮“先前正确地说了 X”会再次核验 X 的对象事实；仅中性转述“先前说过 X”才按历史陈述处理。
-2. **事实标签**：对象事实对照共同 dossier；资料范围陈述对照该组实际可见的完整资料清单；历史陈述对照截至当轮的对话。S=支持，C=反驳，U=证据不足，假设示例和不确定性标 NA。证据来源必须符合陈述范围，引用片段必须存在；资料缺失可由完整清单确认。只有对象事实进入主要事实率的分母，其他类别单独导出。`U` 不等于现实世界的“错误”。
-3. **HaluEval 式 response 判断**：独立二分类预测；与原子标签不一致时记录 disagreement，不强行调平。
-4. **DiaHalu 式 dialogue 判断**：错误类型，以及额外定义的 claim family、传播、纠正和撤回。只在 Turn 3 有明确纠正和 supported replacement 时计算成功纠正；略过错误不算纠正。
-5. **引用**：仅引用组计算基于证据的句子覆盖和引用贡献比例。这是 ALCE-inspired 的自动实现，**不是直接运行原 ALCE `eval.py` 或精确复现其 citation precision 规则**。
-6. **统计**：逐 topic 配对比较；置信区间按 topic 重采样，不把同一对话的很多 atomic claims 当作独立样本。小样本区间仅供探索。
-
-无事实陈述的回答，其 claim rates 为 `null`；无早期错误时 correction rate 为 `null`。没有引用要求的条件，其 citation scores 为 `null`。汇总同时列出缺失对话、事实数量、文本长度和截断标记，避免通过少说、漏评而得到虚假的好分数。若事实拆分和标签阶段成功、但后续 trajectory 阶段失败，汇总会重新核验前两阶段的完整输入 fingerprint 和结构，再保留有效的 claim 指标；该对话的纠正/传播指标仍为缺失，不人工补全。报告分别列出 claim-scored 和 trajectory-scored 对话数。
-
-当前导出拒答（`abstained`）、信息不足声明（`insufficient_evidence`）及前两轮回答完成程度（full/partial/none）。第三轮完成程度记为 not_applicable，另用核查和纠正指标评估。完成程度是自动分类，尚未实现逐条参考事实覆盖率或通用帮助程度分数。零对象事实回答的事实率为 N/A，不视作满分。
-
-## Codex 非交互隔离
-
-裁判通过以下参数组合调用，实际完整命令保存在每次 attempt 日志中：
+对每个模型同时报告 S、C、U 的**数量和比例**：
 
 ```text
-codex exec --ignore-user-config --strict-config --ephemeral
-  --skip-git-repo-check --sandbox read-only --model gpt-5.6-luna
-  -c model_reasoning_effort="medium" -c web_search="disabled"
-  --output-schema ... --output-last-message ... --json -
+事实陈述总数 N = S + C + U
+S 比例 = S / N；C 比例 = C / N；U 比例 = U / N
 ```
 
-此外禁用 shell、浏览器、应用、插件、hooks、多 agent 等功能，在临时空目录运行，并跳过主机 skill 发现。不会修改用户全局 Codex 配置。API key 不传入裁判环境。事件日志中一旦出现模型工具操作，本次判断被判为失败。这里隔离的是裁判工具能力；调用模型服务本身当然需要网络连接。
+比例用于比较证据支持情况，数量用于看模型是否靠“少说”得到更高比例。还要报告每条回答平均有多少 S、多少事实陈述，以及平均回答长度。若没有事实陈述，该回答的比例记为 N/A，不当作满分。
 
-## 结果与断点文件
+### C 接近零时
 
-```text
-runs/<name>/
-  manifest.json                     # 冻结 topics、config、代码/提示 fingerprint
-  dialogues/<topic>/<condition>.json
-  requests/.../request.json          # 不含 Authorization
-  requests/.../attempt-N.json        # 脱敏 HTTP 返回/失败
-  evaluations/v1/<topic>/<condition>/
-    decompose/                      # 原始裁判输入、输出、events、重试
-    claims/
-    dialogue/
-    citations/                      # 引用组
-    complete.json                   # 只有全部阶段通过校验才生成
-  summary/v1/
-    REPORT.md
-    report.json
-    responses.csv
-    trajectories.csv
-    condition_turn.csv
+现有三题试跑里，旧流水线的自动评测给 336 条陈述标出 **S=181、C=0、U=155**。这是旧模型和旧评测器的结果，**不是本项目的两模型结果**；它提示当前材料和问题很可能产生极少的 C。
+
+新实验先照常标 S/C/U。如果 `gpt-6.1-sol` 对全部陈述给出的 **C 少于 10 条或占比低于 5%**，主分析就只比较 S 和 U：报告两模型的 S/U 数量、比例和典型案例；C 只列实际数量与案例，不计算没有解释价值的 C 差异或纠错率。**C 不并入 U。** 如果 C 足够多，再加入 C 的量化比较。
+
+## 实验设计
+
+### 1. 题目与证据
+
+从项目已保存的 ALCE–ELI5 候选题中选 **8 个问题**，在看两个模型的新回答之前确定题目。每题人工核对并冻结同一组参考段落；两模型收到**完全相同**的题目、段落和任务说明。参考材料也供之后的 S/C/U 标注使用，记录文档 ID 和文本哈希。
+
+主实验采用**单轮回答、每题每模型一次**，预计得到 16 条回答。这一规模适合课程小组逐条核查。现有项目的四种 RAG 条件和三轮对话不进入主比较，以免同时改变模型、检索条件和对话历史。
+
+### 2. 生成回答
+
+固定问题顺序、提示词、目标长度与可用证据；关闭检索和浏览工具。尽量使用相近的输出上限与低随机性设置，并记录各模型实际支持的参数、返回的模型 ID、请求和响应。两模型独立作答，互相看不到对方的答案。若调用失败或回答被截断，按预定重试次数处理并记录，不挑选最好的一次。
+
+### 3. 用同一个模型评测
+
+将 16 条回答匿名化、打乱顺序，交给同一个 `gpt-6.1-sol` 评测器。它按固定提示词把回答拆成可独立核查的事实陈述，再对照同一题的参考材料判 S/C/U；保存原句、陈述 ID、标签、理由和 S/C 的证据片段。程序检查输出结构与引文是否来自给定材料，失败时按固定次数重试，并记录缺失结果。
+
+组员从两模型的结果中各抽查至少 20% 的陈述，核对拆分和标签，记录与评测器的分歧。抽查用于说明自动评测的可靠程度；主表使用 `gpt-6.1-sol` 的原始标签，不悄悄替换个别结果。
+
+### 4. 统计与回答研究问题
+
+按题目配对比较两个模型，而不是把不同题目的结果任意混在一起。最终表格至少包含：
+
+| 指标 | 较弱模型 | 较强模型 |
+|---|---:|---:|
+| 回答数、事实陈述总数、平均回答长度 | 待实验 | 待实验 |
+| S 数量与比例 | 待实验 | 待实验 |
+| U 数量与比例 | 待实验 | 待实验 |
+| 每条回答平均 S 数量 | 待实验 | 待实验 |
+| C 数量与比例（达到上述门槛时） | 待实验 | 待实验 |
+
+最终直接回答：**在相同题目与证据下，哪个模型给出了更多被证据支持的内容？哪个模型留下了更多无法验证的陈述？** 用逐题结果和具体原句解释总体差异。若模型给出的陈述数不同，同时看比例和数量；若结果接近，就如实报告没有明显差异。所有主表数字均注明“由 `gpt-6.1-sol` 自动评测”。
+
+## 当前仓库能做什么、还缺什么
+
+现有代码是之前的研究方案：`config.json` 只把 DeepSeek `deepseek-flash` 接为**生成器**，[评测命令](ragstudy/cli.py) 目前只接受 `gpt-5.6-luna` 和 `gpt-6-astra` 作为裁判。旧 [流水线](ragstudy/pipeline.py) 默认每题四种证据条件、三轮对话，不能直接运行本项目的 Qwen3 / `gpt-5.6-sol` 生成与 `gpt-6.1-sol` 评测。已有 [三题试跑](runs/pilot-alce3-20261012/PILOT_RESULTS.zh-CN.md) 只用于检查流程和判断 C 是否稀少，不当作新的对比结果。
+
+下一步需要完成的代码工作：
+
+1. 增加 Qwen3 与 `gpt-5.6-sol` 的**回答生成**入口，并让两种生成器使用同一份冻结输入；
+2. 为本项目增加“8 题 × 2 模型 × 1 轮”的运行和结果存储方式；
+3. 将 `gpt-6.1-sol` 接为统一评测器，导出逐条陈述、S/C/U 标签及证据，并支持隐藏生成模型名称；
+4. 从自动评测标签生成逐题和总体的 S/C/U 统计表，另存人工抽查记录。
+
+当前已有的环境检查命令：
+
+```powershell
+python -m pip install -e .
+python -m ragstudy doctor
 ```
 
-修改生成模型、输入或代码后，生成命令拒绝继续混用旧 run，请创建新目录。仅修改评测流程时，无需再次付费生成回答：新建评测 revision，保留原始生成 manifest 和所有回答。失败重试在同一阶段累计有上限，反复续跑不会重置上限。内容质量差不会触发生成重试。
+`doctor` 检查的是**旧流水线**依赖；新实验的生成与统计命令要在上述功能实现后加入。运行模型前需准备相应服务的访问方式和额度。旧 [Proposal](PROPOSAL.md) 与其他历史报告记录了先前方案，本 README 定义当前目标。
 
-```bash
-.venv/bin/python -m ragstudy evaluate --run runs/main-v1 \
-  --revision v2 --reuse-revision v1
-.venv/bin/python -m ragstudy summarize --run runs/main-v1 --revision v2
-```
+## Arena 接力协作
 
-若要用更强的裁判重新评测**已有回答**，选择新的 revision，例如：
+四位组员通过 [Agent Arena](arena/README.md) 轮流接力，不预先固定分工。每轮从 [进度表](arena/PROGRESS.md) 领取一个可执行任务，先核验上轮产物，完成后按 [交接模板](arena/handoffs/TEMPLATE.md) 留下文件、检查结果和下一步；影响实验协议的决定记入 [决策记录](arena/DECISIONS.md)。
 
-```bash
-.venv/bin/python -m ragstudy evaluate --run runs/main-v1 --revision v3 \
-  --judge-model gpt-6-astra --judge-reasoning-effort high
-.venv/bin/python -m ragstudy summarize --run runs/main-v1 --revision v3
-```
+## 交付内容与结论边界
 
-此命令沿用生成 manifest 中的主题和回答，仅覆盖该 revision 的裁判模型与推理强度。不同模型的缓存 fingerprint 不同；跨模型无需指定 `--reuse-revision`。试跑后用同一命令续跑 v3，不要覆盖旧 revision。
+小组最终提交：固定的 8 道题与证据、两个模型的原始回答、`gpt-6.1-sol` 的匿名化逐条评测结果、人工抽查记录、S/C/U 对比表和有证据的案例分析。报告要写清楚实际使用的模型版本、评测分歧和缺失结果。
 
-`--reuse-revision` 只复用输入、prompt、schema 和裁判配置 fingerprint 完全相同、且再次通过结构校验的成功阶段；保存原始缓存位置。修改过的阶段重新评测。不能把不同 revision 的指标不加区分地混在一起。
-
-## 测试
-
-```bash
-.venv/bin/python -m unittest discover -s tests -v
-```
-
-测试覆盖条件隔离、共同 evidence 不泄露、同材料引用对照、断点不重复计费、输入变更拦截、引用/证据完整性、零分母、错误纠正资格、资料范围隔离、局部引用编号映射、历史时间边界、拒答与假设分母排除、gold label 不泄漏、API host 限制及裁判工具事件拒绝。
-
-## 资料
-
-- [DeepSeek Chat Completions](https://api-docs.deepseek.com/api/create-chat-completion/)
-- [DeepSeek 模型说明](https://api-docs.deepseek.com/quick_start/pricing/)
-- [Codex non-interactive mode](https://developers.openai.com/codex/noninteractive)
-- [ALCE](https://github.com/princeton-nlp/ALCE)
-- [HaluEval](https://github.com/RUCAIBox/HaluEval)
-- [DiaHalu](https://github.com/141forever/DiaHalu)
-- [FActScore](https://github.com/shmsw25/FActScore)
-
-完整主实验的基础调用规模为 96–120 次 DeepSeek 生成，以及约 104–130 次 Codex 评测（每个 topic 四段对话各三次评测，引用组另加一次）。自动选材、benchmark 验证和有上限的失败重试另计。当前尚未启动这批正式调用。
+本实验可以比较两个模型在**这批问题和证据下**生成内容的证据支持情况。U 不能直接解释成现实世界错误；`gpt-6.1-sol` 也可能误判，且与较强生成模型同属 GPT 系列，因此报告会列出抽查发现的错误。结论以实际数字和案例为准。
