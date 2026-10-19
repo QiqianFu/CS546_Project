@@ -1,4 +1,4 @@
-# Retrieval Quality, Citations, and Hallucination Across Three-Turn Explanatory Dialogues
+# Retrieval Quality, Citations, and Evidence Support Across Three-Turn Explanatory Dialogues
 
 **CS 546 Project Proposal — Working Draft**  
 **Date:** September 21, 2026  
@@ -10,15 +10,15 @@
 
 ## 1. Research objective
 
-We will investigate how retrieval quality and sentence-level citation requirements affect the **emergence, propagation, and correction of hallucinations** in explanatory dialogues. We will compare the same model on the same topics under four evidence conditions, then evaluate its responses at the atomic-claim and dialogue levels.
+We will investigate how retrieval quality and sentence-level citation requirements affect **evidence support and the persistence, retraction, or qualification of unsupported claims** in explanatory dialogues. We will compare the same model on the same topics under four evidence conditions, then evaluate its responses at the atomic-claim and dialogue levels. This October 19 revision narrows the primary objective following the pilot; the original error-correction metrics remain secondary diagnostics.
 
 Our central research question is:
 
-> How do relevant evidence, noisy evidence, and sentence-level citation requirements affect factual support and error recovery over an initial explanation, a deeper follow-up, and a verification request?
+> How do relevant evidence, noisy evidence, and sentence-level citation requirements affect evidence support over an initial explanation, a deeper follow-up, and a verification request?
 
 We will distinguish claims contradicted by reliable evidence from claims that cannot be verified using our evidence collection. This distinction is necessary because an unsupported claim may still be true, and a model without retrieval may answer correctly from its internal knowledge.
 
-The contribution will be a small, controlled, reproducible study of error trajectories. We do not assume in advance that retrieval or citations will improve every outcome.
+The contribution will be a small, reproducible, exploratory study of evidence support trajectories. U means that the frozen dossier cannot establish a claim; it is not a falsehood label. We will report support rates together with supported-claim counts, total claim counts, and response word counts. Shared retrieval passages in generation and evaluation favor evidence overlap; adding ALCE reference annotations for the judge broadens coverage but does not remove this dependence or establish causal effects.
 
 ## 2. Research questions and hypotheses
 
@@ -27,7 +27,7 @@ The contribution will be a small, controlled, reproducible study of error trajec
 | RQ1. Does relevant evidence improve factual support? | Relevant RAG vs. No Retrieval | Relevant evidence will increase supported-claim rates and reduce contradicted claims. |
 | RQ2. Does requesting citations add value beyond supplying evidence? | Relevant RAG with Citations vs. Relevant RAG | Citation requirements may improve grounding and correction, but could also encourage superficial or incorrect attribution. |
 | RQ3. How does degraded evidence affect responses? | Noisy RAG vs. Relevant RAG; secondarily vs. No Retrieval | Missing useful evidence and adding distractors will increase unsupported claims, uncertainty, or abstention. |
-| RQ4. What happens across turns? | Turns 1–3 within each condition | A follow-up may repeat or extend earlier errors; a verification request may repair some errors while introducing others. |
+| RQ4. What happens to unsupported claims across turns? | Turns 1–3 within each condition | Turn 2 may repeat or extend earlier U claims; Turn 3 may retract or qualify them. C-based correction remains secondary and is unavailable when no C families occur. |
 
 These are hypotheses, not expected results to be enforced through topic selection or rerunning generations.
 
@@ -52,7 +52,7 @@ For each topic, we will prepare:
 1. The original explanatory question and one fixed follow-up question.
 2. A **relevant generation bundle**: a proposed default of four reviewed passages covering the main facts needed for both questions.
 3. A **noisy generation bundle**: replace two passages with truthful, topically related distractors that do not establish the removed key facts. Keep two original passages, four passages overall, and a similar total token budget. Record exactly which facts lose support. We will not insert fabricated misinformation or prompt-injection instructions.
-4. A separate **evaluation evidence dossier**: reliable passages and a short checklist of reference facts for both questions, with source identifiers, URLs, and saved text. Every condition will be judged against the same dossier.
+4. A common **evaluation evidence dossier**: the candidate passages plus ALCE's supplied reference answer and original claims, when present, saved as an evaluation-only document. These reference annotations never enter either generation bundle. Their provenance does not guarantee exhaustive or independently verified truth. A preparation checklist is retained as metadata, not used as evidence. Every condition will be judged against the same dossier.
 
 The four-passage/two-replacement configuration is an implementation default to validate in the pilot, then freeze. This manipulation combines reduced evidence coverage and distraction; it does not isolate their individual effects.
 
