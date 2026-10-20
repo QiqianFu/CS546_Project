@@ -75,7 +75,7 @@ S 比例 = S / N；C 比例 = C / N；U 比例 = U / N
 
 ## 当前仓库能做什么、还缺什么
 
-现有代码是之前的研究方案：`config.json` 只把 DeepSeek `deepseek-flash` 接为**生成器**，[评测命令](ragstudy/cli.py) 目前只接受 `gpt-5.6-luna` 和 `gpt-6-astra` 作为裁判。旧 [流水线](ragstudy/pipeline.py) 默认每题四种证据条件、三轮对话，不能直接运行本项目的 Qwen3 / `gpt-5.6-sol` 生成与 `gpt-6.1-sol` 评测。已有 [三题试跑](runs/pilot-alce3-20261012/PILOT_RESULTS.zh-CN.md) 只用于检查流程和判断 C 是否稀少，不当作新的对比结果。
+现有代码是之前的研究方案：`config.json` 只把 DeepSeek `deepseek-flash` 接为**生成器**，[评测命令](ragstudy/cli.py) 目前只接受 `gpt-5.6-luna` 和 `gpt-6-astra` 作为裁判。旧 [流水线](ragstudy/pipeline.py) 默认每题四种证据条件、三轮对话，不能直接运行本项目的 Qwen3 / `gpt-5.6-sol` 生成与 `gpt-6.1-sol` 评测。已有 [三题试跑](HANDOFF_2026-10-12.zh-CN.md) 只用于检查流程和判断 C 是否稀少，不当作新的对比结果。
 
 下一步需要完成的代码工作：
 
