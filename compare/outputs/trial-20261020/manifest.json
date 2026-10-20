@@ -1,0 +1,25 @@
+{
+  "inputs_sha256": "62f574446b9e5745d3982bc00c012fdda0f0a41fd8f694d218dbc5dd850f9655",
+  "script_sha256": "1368103f71afae2a59f393dda34c674227ffe7156da769e4d4f26611255b1605",
+  "models": {
+    "weak": {
+      "provider": "dashscope",
+      "model": "qwen-flash",
+      "url": "https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions",
+      "params": {
+        "enable_thinking": false,
+        "temperature": 0,
+        "seed": 546,
+        "max_tokens": 400
+      },
+      "timeout_seconds": 120
+    },
+    "strong": {
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "low",
+      "timeout_seconds": 300
+    }
+  },
+  "created_at": "2026-10-20T22:39:49.594566+00:00"
+}
