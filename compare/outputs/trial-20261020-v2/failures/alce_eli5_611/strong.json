@@ -1,0 +1,12 @@
+[
+  {
+    "attempt": 1,
+    "started": "2026-10-20T22:49:24.635121+00:00",
+    "error": "codex exit 1: exceeded retry limit, last status: 429 Too Many Requests"
+  },
+  {
+    "attempt": 2,
+    "started": "2026-10-20T22:50:26.827358+00:00",
+    "error": "codex exit 1: exceeded retry limit, last status: 429 Too Many Requests"
+  }
+]

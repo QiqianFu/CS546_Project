@@ -26,9 +26,9 @@
 | 产物 | 说明 | SHA-256 |
 |---|---|---|
 | [`compare/freeze_inputs.py`](../../compare/freeze_inputs.py) | 可重复运行的冻结脚本，读 `data/raw/` 两个 ALCE 文件 | — |
-| [`compare/prompts/generation.txt`](../../compare/prompts/generation.txt) | 两模型共用的 system 指令 | `1c4370ff…cab032` |
+| [`compare/prompts/generation.txt`](../../compare/prompts/generation.txt) | 两模型共用的 system 指令（2026-10-20 A3 收尾时加入“不写引用标记”） | 见 manifest |
 | [`compare/inputs/topics.json`](../../compare/inputs/topics.json) | 8 题：问题、来源、5 段生成材料、裁判专用 ALCE 参考 | `4a59cf57…7d88d24` |
-| [`compare/inputs/generation_inputs.json`](../../compare/inputs/generation_inputs.json) | 每题渲染好的 `system`、`user`，以及给 Codex 用的合并文本 `single_prompt` | `62f57444…f9655` |
+| [`compare/inputs/generation_inputs.json`](../../compare/inputs/generation_inputs.json) | 每题渲染好的 `system`、`user` | `06688f7d…f4d0e`（更新后） |
 | [`compare/inputs/manifest.json`](../../compare/inputs/manifest.json) | 规则、入选与被跳过题目、源文件与产物哈希 | — |
 
 入选题目及 oracle 段落覆盖的参考 claim 数：
@@ -48,7 +48,7 @@
 
 **输入约定（供 A3 / A4）：**
 
-- 两个生成模型看到的内容逐字相同：Qwen 用 `system` + `user` 两条消息；Codex 只能收一段文本，用 `single_prompt`（两者拼接）。
+- 两个生成模型看到的内容逐字相同：Qwen 用 `system` + `user` 两条消息；Sol 的 `system` 替换 Codex 基础指令，`user` 走 stdin（见 [A3 交接](2026-10-20-a3-generation.md)）。
 - `qwen-flash`：`max_tokens=400`、`enable_thinking=false`、`temperature=0`、`seed=546`。`gpt-5.6-sol`：Codex 无法设输出上限，只靠提示中的字数要求，记录实际字数。
 - 裁判参考 = 同样 5 段 + `judge_reference.evaluation_only`（ALCE 参考答案与 claims）。生成模型永远看不到后者。
 
@@ -62,7 +62,11 @@
 
 ## 交给下一位组员
 
-- 必要输入：`compare/inputs/generation_inputs.json`（SHA-256 `62f57444…f9655`）；模型配置见 [A1 交接](2026-10-20-a1-model-access.md)。
+- 必要输入：`compare/inputs/generation_inputs.json`（当前 SHA-256 以 `compare/inputs/manifest.json` 为准）；模型配置见 [A1 交接](2026-10-20-a1-model-access.md)。
 - 下一步第一个可执行动作：复核 A2，然后领取 A3，写一个两模型生成脚本：读 `generation_inputs.json`，Qwen 走百炼兼容接口，Sol 走 `codex exec`；保存原始回答、请求参数、返回模型字段、用量、时间和失败重试。
 - 下一项任务 ID 与验收条件：A3；两模型读取同一输入，保存原始回答与调用信息。
 - 当前阻碍或待决定事项：无。
+
+## 后续更新（2026-10-20）
+
+A3 试跑发现 Sol 会自发写 `[n]` 段落编号，暴露模型身份。已在共用提示词中禁止引用标记，并删掉不再使用的 `single_prompt` 字段，重新冻结：`topics.json` 不变，`generation_inputs.json` 新 SHA-256 为 `06688f7d292d5f73eaa3ccff8adc9b66ec2f6229081c0fb3fc4d221a618f4d0e`。

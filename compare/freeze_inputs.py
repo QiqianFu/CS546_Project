@@ -81,8 +81,7 @@ def main():
     inputs = []
     for t in topics:
         user = render_user(t["question"], t["generation_passages"])
-        inputs.append({"topic_id": t["id"], "system": system, "user": user,
-                       "single_prompt": system + "\n\n" + user})
+        inputs.append({"topic_id": t["id"], "system": system, "user": user})
     OUT.mkdir(parents=True, exist_ok=True)
     dump = lambda obj: json.dumps(obj, ensure_ascii=False, indent=2) + "\n"
     (OUT / "topics.json").write_text(dump(topics), encoding="utf-8")

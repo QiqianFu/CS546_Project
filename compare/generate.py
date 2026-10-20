@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -81,15 +82,36 @@ def call_qwen(cfg, item, key):
             "usage": raw.get("usage")}
 
 
-def codex_command(cfg, directory, output_path, system):
+# Codex normally prepends its own coding-agent instructions. Replacing them with the shared
+# system text (model_instructions_file) and dropping the injected context blocks keeps the
+# strong model's prompt as close as possible to the plain system/user pair Qwen receives.
+CODEX_CONTEXT_OFF = ["include_permissions_instructions", "include_environment_context",
+                     "include_apps_instructions", "include_collaboration_mode_instructions"]
+
+
+def codex_provenance(model):
+    """Best available version record: Codex reports no server-side model snapshot."""
+    version = subprocess.run(["codex", "--version"], capture_output=True, text=True).stdout.strip()
+    record = {"codex_cli": version}
+    cache = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "models_cache.json"
+    if cache.exists():
+        catalog = json.loads(cache.read_text(encoding="utf-8"))
+        entry = next((m for m in catalog.get("models", []) if m.get("slug") == model), {})
+        record.update({"catalog_etag": catalog.get("etag"), "catalog_fetched_at": catalog.get("fetched_at"),
+                       "model_display_name": entry.get("display_name"), "model_comp_hash": entry.get("comp_hash")})
+    return record
+
+
+def codex_command(cfg, directory, output_path, instructions_path):
     cmd = ["codex", "exec", "--ignore-user-config", "--strict-config", "--ephemeral",
            "--skip-git-repo-check", "--sandbox", "read-only", "--cd", str(directory),
            "--model", cfg["model"], "--color", "never", "--json", "--output-last-message", str(output_path)]
     settings = {"model_reasoning_effort": cfg["reasoning_effort"], "web_search": "disabled",
                 "approval_policy": "never", "project_doc_max_bytes": 0, "mcp_servers": {},
                 "features.skip_host_skill_discovery": True, "suppress_unstable_features_warning": True,
-                "developer_instructions": system}
+                "model_instructions_file": str(instructions_path)}
     settings.update({"features." + name: False for name in DISABLED_FEATURES})
+    settings.update({name: False for name in CODEX_CONTEXT_OFF})
     for k, v in settings.items():
         cmd.extend(["-c", k + "=" + json.dumps(v)])
     return cmd + ["-"]
@@ -101,7 +123,9 @@ def call_sol(cfg, item):
     env = {k: v for k, v in os.environ.items() if k in allowed}
     with tempfile.TemporaryDirectory(prefix="compare-gen-") as directory:
         output_path = Path(directory) / "answer.txt"
-        command = codex_command(cfg, directory, output_path, item["system"])
+        instructions_path = Path(directory) / "instructions.txt"
+        instructions_path.write_text(item["system"], encoding="utf-8")
+        command = codex_command(cfg, directory, output_path, instructions_path)
         try:
             proc = subprocess.run(command, input=item["user"], text=True, encoding="utf-8", capture_output=True,
                                   env=env, cwd=directory, timeout=cfg["timeout_seconds"])
@@ -110,14 +134,16 @@ def call_sol(cfg, item):
         log = {"command": command, "exit_code": proc.returncode,
                "events": redact(proc.stdout), "stderr": redact(proc.stderr)[-4000:]}
         if proc.returncode:
-            raise CallError(f"codex exit {proc.returncode}: {log['stderr'][-500:]}")
+            errors = [json.loads(l).get("message", "") for l in proc.stdout.splitlines()
+                      if l.startswith('{"type":"error"')]
+            raise CallError(f"codex exit {proc.returncode}: {(errors[-1:] or [log['stderr'][-500:]])[0]}")
         events = inspect_events(proc.stdout)
         text = output_path.read_text(encoding="utf-8") if output_path.exists() else ""
         if not text.strip():
             raise CallError("Empty answer")
     usage = [e.get("usage") for e in events if e.get("type") == "turn.completed"]
     return {"request": {"model": cfg["model"], "reasoning_effort": cfg["reasoning_effort"],
-                        "developer_instructions": item["system"], "stdin": item["user"]},
+                        "model_instructions": item["system"], "stdin": item["user"]},
             "response": log, "answer": text, "returned_model": cfg["model"],
             "finish_reason": "turn.completed", "usage": usage[-1] if usage else None}
 
@@ -139,6 +165,7 @@ def generate(run, topic_ids, model_names):
     else:
         save(manifest_path, {**manifest, "created_at": now()})
     key = dashscope_key() if "weak" in model_names else None
+    provenance = {"strong": codex_provenance(MODELS["strong"]["model"])} if "strong" in model_names else {}
     # Interleave models within each topic so neither model is always run first or last.
     for item in items:
         for name in model_names:
@@ -156,15 +183,19 @@ def generate(run, topic_ids, model_names):
                     attempts.append({"attempt": attempt, "started": started, "error": str(exc)[:2000]})
                     save(run / "failures" / item["topic_id"] / f"{name}.json", attempts)
                     print(f"fail  {item['topic_id']} / {name} attempt {attempt}: {str(exc)[:200]}")
-                    time.sleep(min(2 ** attempt, 8))
+                    # Rate limits (HTTP 429) need a longer pause than transient network errors.
+                    time.sleep(60 * attempt if "429" in str(exc) else min(2 ** attempt, 8))
                     continue
                 answer = result["answer"].strip()
                 save(out, {"topic_id": item["topic_id"], "model_role": name, "model": cfg["model"],
                            "returned_model": result["returned_model"], "started_at": started, "finished_at": now(),
                            "attempt": attempt, "previous_failures": attempts, "finish_reason": result["finish_reason"],
-                           "usage": result["usage"], "words": len(answer.split()), "answer": answer,
+                           "usage": result["usage"], "words": len(answer.split()),
+                           "citation_markers": len(re.findall(r"\[\d+\]", answer)),
+                           "provenance": provenance.get(name), "answer": answer,
                            "request": result["request"], "raw_response": result["response"]})
-                print(f"ok    {item['topic_id']} / {name}: {len(answer.split())} words, {result['finish_reason']}")
+                print(f"ok    {item['topic_id']} / {name}: {len(answer.split())} words, "
+                      f"{result['finish_reason']}, input tokens {(result['usage'] or {}).get('input_tokens') or (result['usage'] or {}).get('prompt_tokens')}")
                 break
             else:
                 print(f"GAVE UP {item['topic_id']} / {name} after {MAX_ATTEMPTS} attempts")
