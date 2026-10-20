@@ -217,6 +217,8 @@ def summarize(directory, revision="v1"):
             selected = [r for r in rows if r["condition"] == condition and r["turn"] == turn]
             group = {"condition": condition, "turn": turn, "scored_responses": len(selected),
                      "zero_claim_responses": sum(r["claims"] == 0 for r in selected)}
+            for metric in ("claims", "supported", "contradicted", "unverified", "words"):
+                group["mean_" + metric] = mean(r[metric] for r in selected) if selected else None
             for metric in measures:
                 values = [r[metric] for r in selected if r[metric] is not None]
                 group[metric] = mean(values) if values else None
@@ -235,11 +237,14 @@ def summarize(directory, revision="v1"):
     write_csv(out / "condition_turn.csv", groups)
     lines = ["# Automated evaluation report", "", report["scope"], "",
              f"Purpose: {manifest['purpose']}; claim-scored {len(rows) // 3}/{report['expected_dialogues']} dialogues; trajectory-scored {len(trajectories)}.", "",
-             "| Condition | Turn | N | Supported | Contradicted | Unverified |", "|---|---:|---:|---:|---:|---:|"]
+             "U means insufficient evidence, not a demonstrated falsehood. Binary judge flags are secondary evidence-relative diagnostics, not real-world hallucination rates.", "",
+             "| Condition | Turn | N | Support rate | Contradiction rate | Unsupported rate | Mean supported claims | Mean total claims | Mean words |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     def fmt(value):
         return "N/A" if value is None else f"{value:.1%}"
+    def number(value):
+        return "N/A" if value is None else f"{value:.2f}"
     for g in groups:
-        lines.append(f"| {g['condition']} | {g['turn']} | {g['scored_responses']} | {fmt(g['support_rate'])} | {fmt(g['contradiction_rate'])} | {fmt(g['unverified_rate'])} |")
+        lines.append(f"| {g['condition']} | {g['turn']} | {g['scored_responses']} | {fmt(g['support_rate'])} | {fmt(g['contradiction_rate'])} | {fmt(g['unverified_rate'])} | {number(g['mean_supported'])} | {number(g['mean_claims'])} | {number(g['mean_words'])} |")
     lines += ["", "## Paired comparisons", "",
               "Only turns with non-null rates in both conditions are paired. Each topic contributes one average difference.", "",
               "| Comparison | Metric | Topics | Paired turns | Mean difference |",

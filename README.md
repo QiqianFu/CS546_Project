@@ -47,6 +47,8 @@ S 比例 = S / N；C 比例 = C / N；U 比例 = U / N
 
 主实验采用**单轮回答、每题每模型一次**，预计得到 16 条回答。这一规模适合课程小组逐条核查。现有项目的四种 RAG 条件和三轮对话不进入主比较，以免同时改变模型、检索条件和对话历史。
 
+旧流水线的 `prepare` 已增加裁判专用参考：将 ALCE 自带的 `reference_answer` 和 `original_claims`（若存在）加入共同 dossier，禁止进入 `relevant_ids` / `noisy_ids` 生成材料。新实验接入时也应区分生成可见材料与裁判专用参考，并在生成前冻结记录；参考答案并非完整真值，新增参考也不能把支撑率差异解释成现实错误率或因果效应。`reference_facts` 仅为准备阶段 checklist，不作为裁判事实证据。
+
 ### 2. 生成回答
 
 固定问题顺序、提示词、目标长度与可用证据；关闭检索和浏览工具。尽量使用相近的输出上限与低随机性设置，并记录各模型实际支持的参数、返回的模型 ID、请求和响应。两模型独立作答，互相看不到对方的答案。若调用失败或回答被截断，按预定重试次数处理并记录，不挑选最好的一次。
@@ -90,6 +92,46 @@ python -m ragstudy doctor
 ```
 
 `doctor` 检查的是**旧流水线**依赖；新实验的生成与统计命令要在上述功能实现后加入。运行模型前需准备相应服务的访问方式和额度。旧 [Proposal](PROPOSAL.md) 与其他历史报告记录了先前方案，本 README 定义当前目标。
+
+### 旧流水线的 evaluation 运行与复核
+
+以下命令用于复核已有三轮 RAG 运行，不会运行上文的两模型单轮主实验。Python 需为 3.10+；生成还依赖 curl、DeepSeek key，评测依赖已登录且支持相应参数的 Codex CLI。参考 `.env.example` 在本地配置 `DEEPSEEK_API_KEY`，不要提交或分享 `.env`。Codex 使用各自的登录状态，DeepSeek key 不传入裁判环境。
+
+```powershell
+# 可选：进行极小的真实调用，会消耗 DeepSeek 和 Codex 额度
+python -m ragstudy doctor --live --out work/doctor
+
+# 示例路径须替换为已有的三轮 run；新建评测 revision，保留原始回答
+python -m ragstudy evaluate --run runs/main-v1 --revision v2 --reuse-revision v1
+python -m ragstudy summarize --run runs/main-v1 --revision v2
+
+# 旧代码支持在独立 revision 中切换裁判；不改变新实验的统一裁判选择
+python -m ragstudy evaluate --run runs/main-v1 --revision v3 --judge-model gpt-6-astra --judge-reasoning-effort high
+python -m ragstudy summarize --run runs/main-v1 --revision v3
+
+python -m unittest discover -s tests -v
+```
+
+旧评测只处理已完成三轮的对话；可用 `--max-dialogues 1` 限制一次尝试量。重复同一命令会续跑，失败重试累计有上限。`--reuse-revision` 仅复用输入、提示词、schema 和裁判配置 fingerprint 完全一致且重新通过结构校验的阶段。修改生成输入、代码或 dossier 后应使用新 topics 文件和新 run；仅重评已有回答时使用新 revision，不混合不同 revision 的指标。不要并发写入同一 run。
+
+汇总保存在 `runs/<name>/summary/<revision>/`，包含 `REPORT.md`、`report.json`、`responses.csv`、`trajectories.csv` 和 `condition_turn.csv`。表格同时导出支撑率、平均支撑陈述数、总陈述数和字数。后续轨迹阶段失败时，只保留通过 fingerprint 和结构复核的事实指标，传播或纠正指标仍记缺失；报告分别列出事实评测和轨迹评测完成数，不用缺失值代替零。旧流程的 response/dialogue 二分类标记仅作证据范围内的辅助诊断，不作为现实幻觉率；旧 RQ4 的 U 延续、撤回和加限定也不纳入新的单轮主比较。
+
+旧评测区分对象事实、资料范围、对话历史、假设和不确定性。对象事实只对照共同 dossier；资料范围只对照生成模型实际可见的材料；历史陈述只对照截至当轮的对话。拆分阶段不提供 dossier，裁判不得补充外部知识。引用评测是 ALCE-inspired 的句子覆盖和引用贡献分析，并非原 ALCE `eval.py` 的精确复现。非交互裁判禁用工具与搜索，保留输入、输出和事件日志，检测到工具操作即判本次调用失败。
+
+HaluEval / DiaHalu 的已有标签可用于单独验证旧裁判的二分类能力：
+
+```powershell
+python scripts/download_data.py halueval
+python scripts/download_data.py diahalu
+python -m ragstudy import-benchmark data/raw/halueval_dialogue.json --kind halueval --count 100 --out data/halueval.heldout.json
+python -m ragstudy import-benchmark data/raw/diahalu.jsonl --kind diahalu --count 100 --out data/diahalu.heldout.json
+python -m ragstudy benchmark data/halueval.heldout.json --out runs/validation-halueval
+python -m ragstudy benchmark data/diahalu.heldout.json --out runs/validation-diahalu
+```
+
+Gold labels、解释及正确/错误 counterpart 不发送给裁判；HaluEval 的配对样本按原始条目分组划分，避免调试集与 held-out 重叠。报告 confusion matrix、accuracy、precision、recall、F1 和失败数，另报将失败视作错误的 accuracy。DiaHalu 的无外部证据检测与本项目的 dossier 评测设置不同；这些验证不能证明原子拆分、S/C/U 或轨迹标签准确，也不能替代新实验的人工抽查。Smoke 样本只检查通路，不作为可靠性结论，不根据 held-out 分数反复调提示。
+
+历史设计与复核材料见 [评测修复计划](EVALUATION_FIX_PLAN.zh-CN.md)、[三题试跑交接](HANDOFF_2026-10-12.zh-CN.md)、[12 段对话正文](reports/pilot-alce3-20261012/DIALOGUES.md)和[历史实现状态](IMPLEMENTATION_STATUS.md)。
 
 ## Arena 接力协作
 

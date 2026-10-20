@@ -47,6 +47,11 @@ def validate_topics(topics):
             raise ValueError("Noisy condition must retain exactly two relevant passages")
         if not set(topic["relevant_ids"]) <= set(topic["evaluation_ids"]):
             raise ValueError("Common evaluation dossier must include relevant evidence")
+        reference_ids = {d["id"] for d in docs if d.get("evaluation_only")}
+        if reference_ids & (set(topic["relevant_ids"]) | set(topic["noisy_ids"])):
+            raise ValueError("Evaluation-only references must not be visible to generation")
+        if not reference_ids <= set(topic["evaluation_ids"]):
+            raise ValueError("Evaluation-only references must be included in the dossier")
     return topics
 
 
@@ -94,6 +99,26 @@ def import_alce(source, output, limit, seed):
     return candidates
 
 
+def add_evaluation_reference(topic):
+    """Return a new topic with ALCE annotations reserved for the judge."""
+    answer = topic.get("reference_answer", "")
+    claims = topic.get("original_claims", [])
+    parts = []
+    if answer:
+        parts.append("ALCE reference answer:\n" + (answer if isinstance(answer, str) else json.dumps(answer, ensure_ascii=False)))
+    if claims:
+        parts.append("ALCE original claims:\n" + json.dumps(claims, ensure_ascii=False))
+    if not parts:
+        return topic
+    reference_id = "alce_reference"
+    if any(d["id"] == reference_id for d in topic["documents"]):
+        raise ValueError("Reserved ALCE reference document ID already exists")
+    document = {"id": reference_id, "title": "ALCE supplied reference annotations",
+                "text": "\n\n".join(parts), "evaluation_only": True}
+    return dict(topic, documents=[*topic["documents"], document],
+                evaluation_ids=[*topic["evaluation_ids"], reference_id])
+
+
 def prepare_topics(candidates, judge, logs):
     topics = []
     for item in candidates:
@@ -101,8 +126,8 @@ def prepare_topics(candidates, judge, logs):
             test = dict(item, **plan, evaluation_ids=[d["id"] for d in item["documents"]])
             validate_topics([test])
         plan = judge.call("prepare", item, TOPIC_PLAN, Path(logs) / item["id"], check=check)
-        topics.append(dict(item, **plan, evaluation_ids=[d["id"] for d in item["documents"]],
-                           preparation="automatic candidate selection; source truth not independently verified"))
+        topics.append(add_evaluation_reference(dict(item, **plan, evaluation_ids=[d["id"] for d in item["documents"]],
+                           preparation="automatic candidate selection; source truth not independently verified")))
     return validate_topics(topics)
 
 

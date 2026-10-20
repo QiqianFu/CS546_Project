@@ -7,9 +7,9 @@ from unittest.mock import patch
 
 from ragstudy.clients import CallError, CodexJudge, DeepSeek, codex_command, inspect_events
 from ragstudy.common import ROOT, canonical, digest, prompt, read_json, save_json
-from ragstudy.data import generation_docs, import_benchmark, validate_topics
+from ragstudy.data import add_evaluation_reference, generation_docs, import_benchmark, validate_topics
 from ragstudy.evaluation_context import evaluation_context
-from ragstudy.metrics import detection_metrics, paired_difference, partial_evaluation, response_metrics, trajectory_metrics
+from ragstudy.metrics import detection_metrics, paired_difference, partial_evaluation, response_metrics, summarize, trajectory_metrics
 from ragstudy.pipeline import benchmark, build_messages, evaluate, generate, initialize_run
 from ragstudy.validation import check_claims, check_decomposition, check_dialogue, check_citations
 from ragstudy import schemas
@@ -48,6 +48,28 @@ class StudyTests(unittest.TestCase):
             {"topic_id": "a", "turns": [1]}, {"topic_id": "b", "turns": [1]},
         ])
 
+    def test_summary_reports_counts_alongside_rates_and_empty_groups(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            save_json(root / "manifest.json", {"fingerprint": "test", "purpose": "smoke",
+                      "topics": [self.topic], "conditions": ["no_retrieval"]})
+            save_json(root / "evaluations/v1/manifest.json", {"generation_fingerprint": "test"})
+            record = {"transcript": []}
+            save_json(root / "dialogues" / self.topic["id"] / "no_retrieval.json", record)
+            save_json(root / "evaluations/v1" / self.topic["id"] / "no_retrieval/complete.json",
+                      {"dialogue_sha256": digest(record), "dialogue": None})
+            rows = [{"topic_id": self.topic["id"], "condition": "no_retrieval", "turn": 1,
+                     "claims": 4, "supported": 3, "contradicted": 0, "unverified": 1, "words": 50,
+                     "support_rate": .75, "contradiction_rate": 0, "unverified_rate": .25,
+                     "non_support_rate": .25, "citation_completeness": None, "citation_precision": None}]
+            with patch("ragstudy.metrics.response_metrics", return_value=rows):
+                report = summarize(root)
+            self.assertEqual(report["groups"][0]["mean_supported"], 3)
+            self.assertEqual(report["groups"][0]["mean_claims"], 4)
+            self.assertEqual(report["groups"][0]["mean_words"], 50)
+            self.assertIsNone(report["groups"][1]["mean_supported"])
+            self.assertIn("Mean supported claims", (root / "summary/v1/REPORT.md").read_text(encoding="utf-8"))
+
     def test_no_retrieval_cannot_see_dossier(self):
         topic = copy.deepcopy(self.topic)
         topic["reference_facts"] = ["SECRET_GOLD_REFERENCE"]
@@ -55,6 +77,23 @@ class StudyTests(unittest.TestCase):
         payload = json.dumps(build_messages(topic, "no_retrieval", [], self.config))
         self.assertNotIn("SECRET", payload)
         self.assertNotIn("SOURCE PASSAGES", payload)
+
+    def test_alce_reference_is_judge_only_in_all_conditions(self):
+        topic = copy.deepcopy(self.topic)
+        topic["reference_answer"] = "SECRET_REFERENCE_ANSWER"
+        topic["original_claims"] = ["SECRET_REFERENCE_CLAIM"]
+        prepared = add_evaluation_reference(topic)
+        validate_topics([prepared])
+        self.assertNotIn("alce_reference", topic["evaluation_ids"])
+        self.assertIn("alce_reference", prepared["evaluation_ids"])
+        self.assertIn("SECRET_REFERENCE_CLAIM", prepared["documents"][-1]["text"])
+        for condition in ("no_retrieval", "relevant_rag", "citation_rag", "noisy_rag"):
+            self.assertNotIn("SECRET_REFERENCE", json.dumps(build_messages(prepared, condition, [], self.config)))
+        for field in ("relevant_ids", "noisy_ids"):
+            leaked = copy.deepcopy(prepared)
+            leaked[field][0] = "alce_reference"
+            with self.assertRaises(ValueError):
+                validate_topics([leaked])
 
     def test_relevant_and_citation_inputs_have_identical_evidence(self):
         a = build_messages(self.topic, "relevant_rag", [], self.config)
