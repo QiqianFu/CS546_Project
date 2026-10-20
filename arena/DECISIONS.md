@@ -9,3 +9,4 @@
 | 2026-10-19 | 建立四人共用的 Agent Arena，记录进度、决定和任务交接。 | 小组协作规则；见 [arena 说明](README.md) |
 | 2026-10-19 | Arena 改为逐轮接力：不固定四人分工，每轮领取一个任务、核验上轮产物并留下交接。 | 组员最新决定；取代先前的四个成员槽位，见 [进度表](PROGRESS.md) |
 | 2026-10-19 | 删除根目录旧 `team_prompts/`。 | 组员确认不再固定分工；文件只包含旧方案的四份角色提示与压缩包，当前代码无依赖 |
+| 2026-10-20 | 较弱生成模型定为阿里云百炼 `qwen-flash`（OpenAI 兼容接口，关闭思考，temperature 0）；较强生成模型 `gpt-5.6-sol` 经 Codex CLI 调用，reasoning `low`；评测模型 `gpt-6.1-sol` 经 Codex CLI 调用，reasoning `medium`。 | Qiqian 选定；三者 2026-10-20 测试可调用。`qwen-flash` 为服务端别名，限制见 [A1 交接](handoffs/2026-10-20-a1-model-access.md)；影响 README 模型表与后续 A3/A4 实现 |
