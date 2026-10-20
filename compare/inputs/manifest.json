@@ -1,0 +1,78 @@
+{
+  "rule": [
+    "Rule (fixed before any comparison output exists): walk the ALCE-ELI5 candidates in the",
+    "seed-546 import order, skip the three pilot topics, and keep the first 8 whose ALCE",
+    "oracle-reranked top-5 passages cover at least one ALCE reference claim (answers_found)."
+  ],
+  "selected": [
+    "alce_eli5_611",
+    "alce_eli5_750",
+    "alce_eli5_777",
+    "alce_eli5_909",
+    "alce_eli5_512",
+    "alce_eli5_18",
+    "alce_eli5_627",
+    "alce_eli5_363"
+  ],
+  "skipped_zero_coverage": [
+    {
+      "id": "alce_eli5_174",
+      "question": "The difference in quality of gas(petroleum) from different companies?",
+      "claims_covered": 0
+    },
+    {
+      "id": "alce_eli5_483",
+      "question": "How are we getting both fatter and healthier?",
+      "claims_covered": 0
+    },
+    {
+      "id": "alce_eli5_692",
+      "question": "Why do clouds turn purple, pink, and orange during a sunset",
+      "claims_covered": 0
+    },
+    {
+      "id": "alce_eli5_273",
+      "question": "Laser Cooling How does laser cooling work. Multiple lasers shoot at an ion in hopes the net change is negative? How easy is laser cooling to replicate/do? (Mainly concerned with cooling of water molecules).",
+      "claims_covered": 0
+    },
+    {
+      "id": "alce_eli5_473",
+      "question": "What would happen if you purposefully held in going to the bathroom?",
+      "claims_covered": 0
+    },
+    {
+      "id": "alce_eli5_907",
+      "question": "Why are European languages so diverse over a relatively small region?",
+      "claims_covered": 0
+    },
+    {
+      "id": "alce_eli5_820",
+      "question": "If I'm allergic to peanut butter, will EpiPens help me finish a pb & j sandwich?",
+      "claims_covered": 0
+    },
+    {
+      "id": "alce_eli5_874",
+      "question": "If I were to teleported back in time would there be any inherited immunity to the diseases of the day or would I die from the plague of that generation?",
+      "claims_covered": 0
+    },
+    {
+      "id": "alce_eli5_414",
+      "question": "How do we know that tree(3) is finite?",
+      "claims_covered": 0
+    },
+    {
+      "id": "alce_eli5_275",
+      "question": "What does \"a 4th Domain\" mean?",
+      "claims_covered": 0
+    }
+  ],
+  "source_sha256": {
+    "eli5_eval_bm25_top100.json": "ae5f0d4333668b19390eb0c878def2a673971aa9190d5c02a30a87a6a867ca1e",
+    "eli5_eval_bm25_top100_reranked_oracle.json": "dfc96da193a183b769842b0d2efa2d795efb9edcc9328180663c9134d18f422a"
+  },
+  "output_sha256": {
+    "topics.json": "4a59cf57488de93a05ef0c6ee8de2cc2166aa89741fa8b21e182cc95b7d88d24",
+    "generation_inputs.json": "62f574446b9e5745d3982bc00c012fdda0f0a41fd8f694d218dbc5dd850f9655"
+  },
+  "prompt_sha256": "1c4370ff1d0c87016cf04c5bb2f0af3816462354866b23678742f453e1cab032"
+}

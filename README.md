@@ -45,6 +45,8 @@ S 比例 = S / N；C 比例 = C / N；U 比例 = U / N
 
 从项目已保存的 ALCE–ELI5 候选题中选 **8 个问题**，在看两个模型的新回答之前确定题目。每题人工核对并冻结同一组参考段落；两模型收到**完全相同**的题目、段落和任务说明。参考材料也供之后的 S/C/U 标注使用，记录文档 ID 和文本哈希。
 
+**已冻结（2026-10-20，A2）：**[`compare/inputs/`](compare/inputs/manifest.json) 由 [`compare/freeze_inputs.py`](compare/freeze_inputs.py) 生成。规则：按 seed 546 的抽样顺序，跳过三道 pilot 题，取前 8 道“ALCE oracle 重排前 5 段至少覆盖 1 条 ALCE 参考 claim”的题；两模型看到这 5 段，裁判另加 ALCE 参考答案与 claims（`evaluation_only`）。共用提示词见 [`compare/prompts/generation.txt`](compare/prompts/generation.txt)。
+
 主实验采用**单轮回答、每题每模型一次**，预计得到 16 条回答。这一规模适合课程小组逐条核查。现有项目的四种 RAG 条件和三轮对话不进入主比较，以免同时改变模型、检索条件和对话历史。
 
 旧流水线的 `prepare` 已增加裁判专用参考：将 ALCE 自带的 `reference_answer` 和 `original_claims`（若存在）加入共同 dossier，禁止进入 `relevant_ids` / `noisy_ids` 生成材料。新实验接入时也应区分生成可见材料与裁判专用参考，并在生成前冻结记录；参考答案并非完整真值，新增参考也不能把支撑率差异解释成现实错误率或因果效应。`reference_facts` 仅为准备阶段 checklist，不作为裁判事实证据。

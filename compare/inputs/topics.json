@@ -1,0 +1,402 @@
+[
+  {
+    "id": "alce_eli5_611",
+    "question": "How do companies like dollar shave club actually profit?",
+    "provenance": {
+      "dataset": "ALCE-ELI5",
+      "original_index": 611,
+      "selection_seed": 546,
+      "passages": "ALCE oracle-reranked top-5"
+    },
+    "claims_covered_by_passages": "1/3",
+    "generation_passages": [
+      {
+        "id": "1",
+        "title": "Dollar Shave Club (and why it’s not as feminist as you might think) – The Feminist Gadabout",
+        "text": "more deceptive version of it. Next Bakers and Roasters, Amsterdam Birchbox and #SelfCare – The Feminist Gadabout says: […] large companies co-opt movements in order to make profit. I’ve written previously about how Dollar Shave Club disingenuously jumped on the feminist bandwagon to sell male-focused products to w…. A similar thing seems to be happening at Birchbox, albeit in a slightly different way, namely by […]",
+        "url": "https://thefeministgadabout.com/2019/04/21/dollar-shave-club-and-why-its-not-as-feminist-as-you-might-think/"
+      },
+      {
+        "id": "2",
+        "title": "admin – Content Coup",
+        "text": "company also sells a line of personal hygiene products, including shaving cream and after-shave. But few companies can pull off the edginess Dollar Shave Club does on its blog. Most marketing executives would balk at the idea of a story entitled “Do I Need To Wipe If I’m About To Shower” being published on its company blog. But how many of you just clicked the aforementioned link out of total curiosity? Dollar Shave Club blog has perfected the art of writing catchy headlines and discussing intimate personal hygiene issues others would rather leave alone. The blog is also a standard",
+        "url": "https://contentcoup.com/author/admin/"
+      },
+      {
+        "id": "3",
+        "title": "$1 Billion for Dollar Shave Club: Why Every Company Should Worry - The New York Times",
+        "text": "DealBook|$1 Billion for Dollar Shave Club: Why Every Company Should Worry $1 Billion for Dollar Shave Club: Why Every Company Should Worry Unilever is paying $1 billion for Dollar Shave Club, a five-year-old start-up that sells razors and other personal products for men. Every other company should be afraid, very afraid. The deal anecdotally shows that no company is safe from the creative destruction brought by technological change. The very nature of a company is fundamentally changing, becoming smaller and leaner with far fewer employees. Dollar Shave Club was a phenom in the men’s grooming industry. The online business was",
+        "url": "https://www.nytimes.com/2016/07/27/business/dealbook/1-billion-for-dollar-shave-club-why-every-company-should-worry.html"
+      },
+      {
+        "id": "4",
+        "title": "What Dollar Shave Club Knows: Getting An Edge On Utility | Total Customer",
+        "text": "Shave Club’s products generate anticipation. When the package arrives, with its blades and cartridge snug in their custom box, it makes the customer feel special. That the company is called a “club” reinforces this. Which is why ventures such as Dollar Shave Club are so effectively disrupting the traditional manufacturing supply chain. With its monthly shipments, Dollar Shave Club is merely delivering into men’s hands the convenience they had already wanted. These are blades, not tomatoes, after all. There’s little variation in the task of buying them. There are other categories like this – multibillion-dollar segments that, if they shift",
+        "url": "http://www.totalcustomer.org/2016/01/27/dollar-shave-club-knows-getting-edge-utility/"
+      },
+      {
+        "id": "5",
+        "title": "Global Toy News: Manufacturing",
+        "text": "retailing? I think it will. Continue reading \"Value Destruction, You and Me; Part 2\" » Posted by Richard Gottlieb in Brands, Economics, Logistics, Manufacturing, Marketing, Posts by Richard Gottlieb, Retail | Permalink | Comments (0) I have to admit that I had never heard of the term digitally native vertical brand. That changed when I read a startling article by Farhad Manjoo of The New York Times. Mr. Manjoo's article, \"How Companies Like Dollar Shave Club Are Reshaping the Retail Landscape,\" describes how new technology has allowed startup companies like the aforesaid Dollar Shave Club, Casper (a mattress company) and",
+        "url": "https://www.globaltoynews.com/manufacturing/"
+      }
+    ],
+    "judge_reference": {
+      "passages": "same as generation_passages",
+      "evaluation_only": {
+        "id": "alce_reference",
+        "text": "ALCE reference answer:\nthey sell products for more than it cost them.  shows you how inflated some products actually are, eh?\n\nALCE reference claims:\n- Companies like Dollar Shave Club make a profit by selling products for more than it cost them.\n- Dollar Shave Club is an example of a company that profits from product sales.\n- The pricing of some products are inflated, which allows companies to make a profit."
+      }
+    }
+  },
+  {
+    "id": "alce_eli5_750",
+    "question": "If defacing currency is illegal, how are penny elongating machines legal?",
+    "provenance": {
+      "dataset": "ALCE-ELI5",
+      "original_index": 750,
+      "selection_seed": 546,
+      "passages": "ALCE oracle-reranked top-5"
+    },
+    "claims_covered_by_passages": "2/3",
+    "generation_passages": [
+      {
+        "id": "1",
+        "title": "Is burning money legal in UK? | Yahoo Answers",
+        "text": "on the show was fake money. and no it is not illegal to burn money in the UK In the UK there is an offence for defacing bank notes, but this relates to writing things on them, not to their destruction. http://www.legislation.gov.uk/ukpga/Geo5... The show probably used some form of stage money rather than real currency arbiter · 9 years ago It is actually an offence for which you can be arrested. It is called 'Defacing the wealth of the realm'. I think it is... In the UK it all depends where you are, There are three distinct legal system each",
+        "url": "https://uk.answers.yahoo.com/question/index?qid=20110112170742AAuQnQm&sort=N"
+      },
+      {
+        "id": "2",
+        "title": "Stamp Money Out Of Politics | PopularResistance.Org",
+        "text": "people assume that it’s illegal to stamp or write on paper currency, but that’s not the case. It’s illegal to destroy paper currency or deface it so much that it’s no longer recognizable and has to be taken out of circulation. But the intent of the Stampede is to make sure that these dollars STAY in circulation to help spread the message and build momentum for change. You can read the complete legal statement from our lawyer here. Can we REALLY win a constitutional amendment? Yes. In fact, we’re already more than 25% there: 13 states have passed ballot resolutions",
+        "url": "https://popularresistance.org/stamp-money-out-of-politics/"
+      },
+      {
+        "id": "3",
+        "title": "WEP120117 - Five Pound Notes Worth £50,000 - English Coaching Projects",
+        "text": "card sent to a student in Scotland. The lucky recipient has framed it and hung it on a wall. The other two notes haven’t been discovered yet. But Mr Short could be in trouble as it is technically an offence to deface a banknote. It is illegal to print or write words and symbols onto banknotes. In 1994 two members of the electronica band The KLF burnt £1m and nailed another million in £50 notes to a wall. They were allowed to burn the notes – as destroying currency is legal – but were fined £9,000 for defacing the money",
+        "url": "https://englishcoachingprojects.net/wep120117-five-pound-notes-worth-50000-2/"
+      },
+      {
+        "id": "4",
+        "title": "The Pandora Society » The Not-So-Dreadful Penny",
+        "text": "that is slightly smaller than the thickness of the penny. When the penny is forced between the rollers, it makes an elongated coin. Different engravings can be located on one or both of the steel rollers. As the penny passes through the rollers the tremendous pressure impresses the design onto the coin. There is an almost illicit thrill in creating an elongated penny. Since it is illegal to deface U.S. Currency, it would seem that a machine designed to crush a penny would be on the wrong side of the law. Yet apparently it isn’t. In 1980 the Department of",
+        "url": "https://thepandorasociety.com/the-not-so-dreadful-penny/"
+      },
+      {
+        "id": "5",
+        "title": "About - Wearable Coinage",
+        "text": "The law is that it is illegal to deface currency with the intent to use it as legal tender after it has been altered. The purpose of the law is to prevent counterfeiting and fraud. If it was illegal to alter currency, you would not see all those penny squishing machines at landmarks, zoos, and museums that make a penny into a souvenir. (If you want to read into this further, check out Section 331 of Title 18 of the United States code.) 2. Will this ring make my finger turn green? Possibly. We make our jewelry out of coins.",
+        "url": "http://www.wearablecoinage.com/about.html"
+      }
+    ],
+    "judge_reference": {
+      "passages": "same as generation_passages",
+      "evaluation_only": {
+        "id": "alce_reference",
+        "text": "ALCE reference answer:\ndefacing and destroying are different. The thing about defacing is at least partly to protect against people trying to put advertisements on currency\n\nALCE reference claims:\n- Defacing currency is illegal.\n- Destroying currency is different from defacing currency.\n- The purpose of preventing people from defacing currency is to protect against people from putting advertisements on it."
+      }
+    }
+  },
+  {
+    "id": "alce_eli5_777",
+    "question": "In what way am I being fucked by my ISP if my internet connection is considerably faster through a VPN connection?",
+    "provenance": {
+      "dataset": "ALCE-ELI5",
+      "original_index": 777,
+      "selection_seed": 546,
+      "passages": "ALCE oracle-reranked top-5"
+    },
+    "claims_covered_by_passages": "2/3",
+    "generation_passages": [
+      {
+        "id": "1",
+        "title": "Will Your Internet Be Faster when Connected to a VPN? - Infinity On Loop",
+        "text": "this is done by your ISP on purpose in order to control traffic that is trying to access specific online data. With this in mind there are arguments that VPN’s can inadvertently speed up internet connection by covering the content that you are trying to access from your ISP, meaning that they won’t know when to control the bandwidth. When you access the internet through a VPN the connection is encrypted, this means that all information is shown as secret code to the ISP. Alternatively, it shows as traffic to the VPN server, therefore the ISP are not aware of",
+        "url": "https://infinityonloop.com/will-your-internet-be-faster-when-connected-to-a-vpn/"
+      },
+      {
+        "id": "2",
+        "title": "A VPN is Essential if You Travel with a Laptop",
+        "text": "20 megabit connection, the speeds vary wildly, which isn’t expected of a DSL line. Turns out, my internet service provider (ISP) is sneaky, and likes to slowdown any peer networking activity during peak hours of the day (e.g. Skype and Spotify), to horribly slow speeds. After making this realization, I jumped on a VPN. Now that my ISP can no longer analyze my internet usage, my network speed is considerably faster, and consistent. I’m actually seeing the 20megabit download speeds I paid for. Privacy and Cloaking As I mentioned earlier about the basics, a VPN provider gives you your own",
+        "url": "http://www.locationliberation.com/blog/a-vpn-is-essential-for-travelers/"
+      },
+      {
+        "id": "3",
+        "title": "VPNs and a Review :: endperform.com — cat /dev/random",
+        "text": "I started using a VPN. On my laptop, if I need to do something and I’m on a random Wi-Fi connection, I know that my data is encrypted and I will not have to worry about people trying to get at my data. It also keeps my internet sessions private. My ISP will only see an encrypted connection to the VPN, they will not see what I’m doing over the VPN which is important in this day and age where net neutrality has been rolled back and ISPs can start throttling traffic at a whim. Piece of mind because I",
+        "url": "https://end-perform.com/2018/08/vpns-and-a-review/"
+      },
+      {
+        "id": "4",
+        "title": "What will my ISP see when I am connected to SumRando VPN? – SumRando Support",
+        "text": "Your ISP will only see a secured, encrypted connection to our VPN server. They will not be able to see what you are doing while connected to the VPN, including what websites you are visiting.",
+        "url": "https://support.sumrando.com/hc/en-us/articles/115001432507-What-will-my-ISP-see-when-I-am-connected-to-SumRando-VPN-"
+      },
+      {
+        "id": "5",
+        "title": "VPN Aegis - Unlimited VPN service for Mac, iOS and Android",
+        "text": "connect to the internet you first connect to your Internet Service Provider (ISP), which then connects you to any websites (or other internet resources) that you wish to visit. All your internet traffic passes through your ISP’s servers, and can be viewed by your ISP. When using VPN you connect to a server run by your VPN provider (a “VPN server”) via an encrypted connection (sometimes referred to as a “VPN tunnel”). This means that all data traveling between your computer and the VPN server is encrypted so that only you and the VPN server can “see” it. This setup",
+        "url": "http://hottexasltd.com/what-is-vpn.html"
+      }
+    ],
+    "judge_reference": {
+      "passages": "same as generation_passages",
+      "evaluation_only": {
+        "id": "alce_reference",
+        "text": "ALCE reference answer:\nBasically what's going on is your ISP sorts your internet traffic into different categories.  Then they throttle back the bandwidth allocated to each category based on how important they think it is.  So browsing imgur for example is likely going to be pretty far down on their priority list, and will be throttled back quite a bit.\n\nWith a VPN your internet traffic is still passing through your ISP, but because everything is being encrypted they can't tell what any of it is.  Since they can't tell what category any of your data should be put in they just assume that it's all important and open up the flood gates for you.\n\nALCE reference claims:\n- Your ISP throttles back internet bandwidth based on the importance they assign to certain traffic.\n- Your ISP will not be able to tell what type of data is passing through when using a VPN.\n- When using a VPN, your ISP will assume that all traffic is important and will open up the bandwidth."
+      }
+    }
+  },
+  {
+    "id": "alce_eli5_909",
+    "question": "How do Windows Registry Cleaners decide what to remove?",
+    "provenance": {
+      "dataset": "ALCE-ELI5",
+      "original_index": 909,
+      "selection_seed": 546,
+      "passages": "ALCE oracle-reranked top-5"
+    },
+    "claims_covered_by_passages": "1/3",
+    "generation_passages": [
+      {
+        "id": "1",
+        "title": "8 Best Free Registry Cleaners 2018 - Enhance Your PC Performance | Reapinfo",
+        "text": "Home » 8 Best Free Registry Cleaners 2018 – Enhance Your PC Performance Registry cleaners are the programs that help to clean the unnecessary files or the entries from the windows registry. These entries point to the file that is no longer in use. So it is no harm to remove these files. Cleaning these files help the computer to improve its performance. It is advised to regularly clean these entries from the windows registry. This article aims to provide the free registry cleaner software that you can find online. You can download this particular software on your computer and",
+        "url": "https://www.reapinfo.org/article/best-free-registry-cleaners-2018/"
+      },
+      {
+        "id": "2",
+        "title": "Understanding the working of Windows Registry Cleaners - India4world",
+        "text": "are capable of separating foul registry entries from the useful ones. They scan the registry database and locate the data that is not required and causing system to malfunction. Once such files have been located, result is shown to the user. The user then decides whether to keep the files or delete them. Windows registry cleaners are also capable of looking for registry entries of software that no longer exist in the computer or are useless. They fix these broken links by deleting them and create more space on registry warehouse to accommodate required registry keys. This procedure of creating",
+        "url": "http://www.india4world.com/understanding-the-working-of-windows-registry-cleaners/"
+      },
+      {
+        "id": "3",
+        "title": "support companies Archives | THR Computer",
+        "text": "which can be extremely costly. A good registry cleaner works by detecting the data in your Windows Registry that is obsolete or invalid. Although the registry cleaner will not automatically remove files, as this could be potentially damaging to your PC, it will remove invalid Windows Registry entries. A good registry cleaner will scan your computer, set possible invalid or corrupt keys into a separate file, and alert you of what it found. It can help you clean your Windows Registry of files and entries that are no longer needed and even help you decide which ones can safely be",
+        "url": "https://thrcomputer.com/tag/support-companies/"
+      },
+      {
+        "id": "4",
+        "title": "How Do Registry Cleaners Work? | building",
+        "text": "How Do Registry Cleaners Work? Registry cleaners are software programs which run on Windows & remove a series of “damaged” or “corrupt” settings from your PC. Although there are a lot of these tools available, they are all designed to do a similar job – to clean through the registry database of Windows and fix any of the issues that tend to coagulate inside this part of Windows. All registry tools work by scanning every “registry setting” on your PC and then fixing any of the ones that are damaged or corrupted. Windows works by keeping all of its vital",
+        "url": "http://redesson.com/2018/07/16/how-do-registry-cleaners-work/"
+      },
+      {
+        "id": "5",
+        "title": "How to Remove WinThruster System Optimizer (Malware Removal Guide) | ConsumingTech",
+        "text": "The effectiveness of registry cleaners has long been a controversial topic. Registry cleaner vendors claim that these tools do good things for computers that run Windows, such as clean up and remove invalid registry keys. Others argue that there is no way for a third-party program to know what an invalid registry keys a lot of the time. Microsoft themselves have publicly stated that registry cleaners are not necessary on their operating systems. Furthermore, Microsoft does not support any of these registry cleaners and has said that misusing them can result in serious issues occurring. Some of those issues are",
+        "url": "https://consumingtech.com/remove-winthruster-system-optimizer/"
+      }
+    ],
+    "judge_reference": {
+      "passages": "same as generation_passages",
+      "evaluation_only": {
+        "id": "alce_reference",
+        "text": "ALCE reference answer:\nSome basic things right off the bat are references to .dll files that are no longer there. For example if you uninstalled a program and the registry had entries pointing towards a now removed .dll file that's considered useless. Another one would be having an entry that references a filetype that the cleaner determines is no longer used by your system. So if you had something like Audacity and your registry kept track of what program to use to open their filetype, then you uninstalled Audacity, but the registry entry to open that file was still there, your cleaner would want to get rid of that.\n\nI can't really remember what some of the other basic ones are, but I do know that a lot of cleaners have loose parameters as to what they should delete so they can *outperform* their competitors by removing more *garbage* from the system. This is why it's important to always backup your registry even if you don't think anything could go wrong.\n\nOne more thing a lot of people speculate as to whether a registry cleaner actually speeds up anything and if it's worth the risk for your average end user. Either way do your research and make backups.\n\nALCE reference claims:\n- Registry Cleaners will look for references to .dll files that are no longer present.\n- They will also look for registry entries that reference files that are no longer used by the system.\n- Registry Cleaners will have loose parameters as to what they should delete in order to outperform their competitors."
+      }
+    }
+  },
+  {
+    "id": "alce_eli5_512",
+    "question": "Why is it that some lights appear to oscillate when viewed from a distance?",
+    "provenance": {
+      "dataset": "ALCE-ELI5",
+      "original_index": 512,
+      "selection_seed": 546,
+      "passages": "ALCE oracle-reranked top-5"
+    },
+    "claims_covered_by_passages": "1/3",
+    "generation_passages": [
+      {
+        "id": "1",
+        "title": "The Solar Eclipse That changed the way we see the world: Einstein and Eddington a Fine Collaboration – Kattyayani's Travelling Circus",
+        "text": "a ripple in space-time. By this we mean that when a gravitational wave passes by us, all the distances appear to oscillate. If it passes between me and you, the distance between us would grow, then shrink again, and so on, oscillating until the wave had passed. We never see this because the gravitational waves that reach earth are so tiny. But if we did have a strong gravitational wave pass through us we would really see this oscillating distance, and it would look really weird! Their discovery is so important partly because it confirms a key prediction of Einstein’s",
+        "url": "https://kattyayanistravellingcircus.com/2018/05/29/eddingtons-proof-for-einsteins-theory-of-relativity/"
+      },
+      {
+        "id": "2",
+        "title": "From Live Science: “Could Misbehaving Neutrinos Explain Why the Universe Exists?” | sciencesprings",
+        "text": "only two neutrino types — muon and electron. Suppose further that you had a beam of purely muon type neutrinos. Neutrinos oscillate at a specific speed and, since they move near the speed of light, they oscillate as a function of distance from where they were created. Thus, a beam of pure muon neutrinos will look like a mix of muon and electron types at some distance, then purely electron types at another distance and then back to muon-only. Antimatter neutrinos do the same thing. However, if matter and antimatter neutrinos oscillate at slightly different rates, you’d expect that if",
+        "url": "https://sciencesprings.wordpress.com/2018/10/26/from-live-science-could-misbehaving-neutrinos-explain-why-the-universe-exists/"
+      },
+      {
+        "id": "3",
+        "title": "Pennsylvania Code",
+        "text": "oscillating or revolving light. Oscillating light—A light designed to flash by movement back and forth between two or more points, including the alternation between the maximum and minimum voltage. Revolving light—A light designed to give the appearance of flashing by its rotation around a fixed axis through a 360° arc, on a horizontal plane. Single light—A device containing one or more lenses, lamps or bulbs which are designed to produce, when viewed from a fixed position or point, the appearance of one flashing or revolving beam of light. Traffic control emergency directional light assembly—A device electronically designed to display amber",
+        "url": "https://www.pacode.com/secure/data/067/chapter173/chap173toc.html"
+      },
+      {
+        "id": "4",
+        "title": "Circadian Rhythms, Biological Clock, Chronobiology - Crystalinks",
+        "text": "in the body outside the suprachiasmatic nuclei (SCN), the \"master clock\". These clocks, called peripheral oscillators, are found in the oesophagus, lungs, liver, pancreas, spleen, thymus, and the skin. Though oscillators in the skin respond to light, a systemic influence has not been proven so far. There is also some evidence that the olfactory bulb and prostate may experience oscillations when cultured, suggesting that these structures may also be weak oscillators. Furthermore, liver cells, for example, appear to respond to feeding rather than to light. Cells from many parts of the body appear to have freerunning rhythms. Light and the",
+        "url": "https://www.crystalinks.com/biologicalclock.html"
+      },
+      {
+        "id": "5",
+        "title": "How do mirrors reflect photons? - Scientific American",
+        "text": "in the semiclassical view. Light consists of electromagnetic waves, which induce some oscillation of electrons in any substance hit by the light. In an insulator such as glass, the electrons are firmly bound and can only oscillate around their normal position. This movement influences the propagation of light so that its wave velocity is reduced, while there is only a small loss of energy. This is different in a metal, where some of the electrons are free to move over large distances, but their motion is damped so that energy is dissipated. The wave amplitude decays very quickly in the",
+        "url": "https://www.scientificamerican.com/article/how-do-mirrors-reflect-ph/"
+      }
+    ],
+    "judge_reference": {
+      "passages": "same as generation_passages",
+      "evaluation_only": {
+        "id": "alce_reference",
+        "text": "ALCE reference answer:\nThey are actually flickering and for the same reason that stars flicker: the atmosphere is bending the lightwaves giving the appearance that they are flickering. This is why it doesnt affect the lights nearest to you as much, less atmosphere to travel through.\n\nALCE reference claims:\n- The atmosphere can bend lightwaves, causing them to appear to flicker from a distance.\n- The flickering effect is more noticeable from a distance since lightwaves must travel through more atmosphere.\n- Stars flicker for the same reason that some lights appear to oscillate when viewed from a distance."
+      }
+    }
+  },
+  {
+    "id": "alce_eli5_18",
+    "question": "The rise and fall of Napoleon and his subsequent impact on France and the rest of the world.",
+    "provenance": {
+      "dataset": "ALCE-ELI5",
+      "original_index": 18,
+      "selection_seed": 546,
+      "passages": "ALCE oracle-reranked top-5"
+    },
+    "claims_covered_by_passages": "1/3",
+    "generation_passages": [
+      {
+        "id": "1",
+        "title": "Rise and fall",
+        "text": "Napoleon Bonaparte profoundly changed the history of humanity. Besides his extraordinary military career, Napoleon also introduced a series of reforms in France, which spread over the entire continent and have had an extraordinary impact up until the present day. The war of the Third Coalition. The Ulm Campaign Great Britain broke the peace of Amiens and declared war on France. An English-Swedish accord followed, which became the first step towards the creation of the third Coalition. Subsequently, Great Britain signed an agreement with Russia. Austria also joined the Coalition, having been defeated twice by Napoleon and considering itself justified in",
+        "url": "https://en.historylapse.org/napoleon-bonaparte-rise-and-fall"
+      },
+      {
+        "id": "2",
+        "title": "Napoleon Bonaparte - New World Encyclopedia",
+        "text": "continent until 1815. In France, Napoleon is seen by some as having ended lawlessness and disorder in France, and the wars he fought as having served to export the Revolution to the rest of Europe. The movements of national unification and the rise of the nation state, notably in Italy and Germany, may have been precipitated by the Napoleonic rule of those areas. His religious policy emancipated Protestants to an equal status with Catholics, and the Concordat of 1801 contained principles workable enough for France for the next one hundred years. The Napoleonic Code was adopted throughout much of Europe",
+        "url": "http://www.newworldencyclopedia.org/entry/Napoleon_Bonaparte"
+      },
+      {
+        "id": "3",
+        "title": "Napoleon I of France | World eBook Library | Read eBooks online",
+        "text": "France bankrupt, her overseas colonies lost.\"[207] McLynn notes that, \"He can be viewed as the man who set back European economic life for a generation by the dislocating impact of his wars.\"[201] However, Vincent Cronin replies that such criticism relies on the flawed premise that Napoleon was responsible for the wars which bear his name, when in fact France was the victim of a series of coalitions which aimed to destroy the ideals of the Revolution.[208] Napoleon's masterful use of propaganda contributed to his rise to power, legitimated his regime, and established his image for posterity. Strict censorship, controlling aspects",
+        "url": "http://ebook.worldlibrary.net/articles/eng/Napoleon_I_of_France"
+      },
+      {
+        "id": "4",
+        "title": "Frue moderna periodo - Wikipedia's Early modern period as translated by GramTrans",
+        "text": "philosophy. End of early period Engraved world map (including magnetic declination lines) by Leonhard Euler from his school atlas \"Geographischer Atlas bestehend in 44 Land-Charten\" first published 1753 in Berlin In modern history, the end of the early period falls in the late 18th century, as an Age of Revolutions dawns, beginning with those in North America and France. Subsequent important political changes occurred throughout Europe, including upheavals following the Napoleonic Wars, the redrawing of the map of Europe through the Second Treaty of Paris, the rise of new concepts of nationalism and the reorganization in military forces. The end",
+        "url": "https://epo.wikitrans.net/Early_modern_period"
+      },
+      {
+        "id": "5",
+        "title": "History Essays: 368 Samples for Your Success | EssaysProfessors.com",
+        "text": "a great role in enforcing patriotism among the French revolutionary forces. Therefore, the song was first sung during patriotic ... Napoleon Bonaparte was a brilliant military strategist; he took in a considerable body of military knowledge of his time and could apply it to the real-world circumstance of his era. The opportunities that the French Revolution brought about and the ... Napoleons Impact in France Napoleon is remembered to be a hero in France not only for his military achievements, but also due to the social economical impact that he brought to the nation of France. Before Napoleon, there was",
+        "url": "http://essaysprofessors.com/samples/history.html"
+      }
+    ],
+    "judge_reference": {
+      "passages": "same as generation_passages",
+      "evaluation_only": {
+        "id": "alce_reference",
+        "text": "ALCE reference answer:\nI was interested in this topic as well because you hear it about it but never in detail, i found these Khan Academy videos to be very informative and easy to understand (they are aimed at kids/teenagers).\n\n[Here is the History playlist for it on Youtube](_URL_0_). Watch the French Revolution parts 1-4 and if you still want to learn more about the Napoleonic wars then watch the last 6 videos on the list about the wars of the first-fourth coalitions, peninsular campaigns and the french invasion of Russia.\n\nALCE reference claims:\n- There are Khan Academy videos on Youtube about the French Revolution and Napoleonic Wars.\n- The Napoleonic wars had a major impact on France and the world.\n- Watching the French Revolution parts 1-4 on Khan Academy is an easy way to understand the rise and fall of Napoleon and his subsequent impact."
+      }
+    }
+  },
+  {
+    "id": "alce_eli5_627",
+    "question": "why do mushy blueberries taste sweeter?",
+    "provenance": {
+      "dataset": "ALCE-ELI5",
+      "original_index": 627,
+      "selection_seed": 546,
+      "passages": "ALCE oracle-reranked top-5"
+    },
+    "claims_covered_by_passages": "1/3",
+    "generation_passages": [
+      {
+        "id": "1",
+        "title": "The health benefits of blueberries - Himalayan Times News",
+        "text": "The fashionable blueberry (Vaccinium myrtillus) is a relative newcomer to the popular fruit scene and was one of the first to be titled a ‘superfood’. There are many different varieties of blueberry growing in different regions of the world. Huckleberries and bilberries are well known members of the blueberry family, native to North America. Blueberries grow in clusters on shrubby bushes and can range in size. Some grow in the UK, but the majority of the blueberries we find in the shops will be imported. Cultivated blueberries are common and taste sweeter than those grown in the wild which are",
+        "url": "http://www.ehimalayantimes.com/2018/02/2510"
+      },
+      {
+        "id": "2",
+        "title": "Blueberries Infused with Sugar - Buy Whole Foods Online",
+        "text": "Dried Blueberries / Our sugar infused dried blueberries, as the same as our ordinary dried blueberries, but they have been infused with sugar, to give them a sweeter taste. Blueberries are naturally high in vitamin A and C, and some studies suggest that they can promote healthy digestion, weight loss, ward off heart disease and more. Our sugar infused dried blueberries, can be eaten as either a snack, or added to recipes such a cereals, cakes, bakes, trail mixes and more.",
+        "url": "https://www.buywholefoodsonline.eu/blueberries-infused-with-sugar"
+      },
+      {
+        "id": "3",
+        "title": "health benefit",
+        "text": "main varieties of bushes. The wild variety grows quite low to the ground and is called the lowbush blueberry; the taller variety is a cultivated plant called the highbush blueberry. The fruit of the blueberry bush is spherical in shape and is approximately a half of an inch in diameter. When it is ripe, the berry is a deep blue or blue-violet color. The taste varies based on the ripeness of the fruit; the flavor becomes less acidic and much sweeter the longer that the berry is on the bush. Blueberry Nutrition Information Raw blueberries are a wonderful choice for",
+        "url": "http://www.twxce-health.us/page/3"
+      },
+      {
+        "id": "4",
+        "title": "How to Determine if Your Fruit is at its Peak of Ripeness",
+        "text": "on either end, it is not ripe yet. You can also lightly press the blueberries between your fingers. If the berry is ripe, it will be firm. If it is overripened, it will be mushy or soft. Finally, ripe blueberries taste sweet, while unripe blueberries either don't have much or a flavor or they are sour. Just like peaches, avocados come in various shades-- all of which may be ripe. In the case of avocados, the color largely depends on the variation of the fruit, so this isn't an effective method of determining if it is ripe or not. The",
+        "url": "http://abcsportsandfitness.lifestyleezine.com/main/articles/none/view/1126/How-to-Determine-if-Your-Fruit-is-at-its-Peak-of-Ripeness/"
+      },
+      {
+        "id": "5",
+        "title": "2016 July | Paddock Post",
+        "text": "Miso-Glazed Veggies with Rice Noodles is a variation of the Purple Carrot’s recipe for Miso-Glazed Peaches and Eggplant with Rice Noodles and Spinach Mint Salad. Read more This is a blueberry crisp for those who don’t want a lot of added sugar in their desserts and prefer the sweet taste of ripe berries with a whole grain crunchy topping. Fresh summer blueberries have a distinctly sweeter flavor than the year-round blueberries available in most grocery stores which makes them an ideal ingredient to use in a fruit crisp: plump whole blueberries baked with a crunchy, oat topping. When fruit is",
+        "url": "https://paddockpost.com/2016/07/"
+      }
+    ],
+    "judge_reference": {
+      "passages": "same as generation_passages",
+      "evaluation_only": {
+        "id": "alce_reference",
+        "text": "ALCE reference answer:\nPlant parts have chemicals in them.  Fruits are plant parts.  Fruits start out as not ripe yet.  The chemicals in not ripe fruits are not sugars.  When fruits get ripe, the chemicals change into sugars.  Blueberries are fruits.  When blueberries are softest, they are the most ripe too.\n\nELI21:  this process often continues and those sugars can get turned into your good friend ethanol under the right circumstances.\n\nALCE reference claims:\n- Blueberries are fruits.\n- The chemicals in unripe fruits are not sugars.\n- When blueberries are softest, they are the most ripe and contain the most sugars."
+      }
+    }
+  },
+  {
+    "id": "alce_eli5_363",
+    "question": "In comparisons between 4k and other resolutions, say 1080p, shouldn't this kind of comparison be impossible unless viewed on a 4k monitor?",
+    "provenance": {
+      "dataset": "ALCE-ELI5",
+      "original_index": 363,
+      "selection_seed": 546,
+      "passages": "ALCE oracle-reranked top-5"
+    },
+    "claims_covered_by_passages": "3/3",
+    "generation_passages": [
+      {
+        "id": "1",
+        "title": "4k vs 1080p and upscaling: Is UHD worth the upgrade? - RTINGS.com",
+        "text": "at higher resolutions. With 4k, you do get more detail than with 1080p, but the upgrade isn’t as staggering as the one between SD and HD. It’s important to note that this comparison uses a real 4k image. 4k content is more widespread now, but most of what you watch will probably be lower-resolution content upscaled to UHD, which will look different from native 4k and 1080p. Winner: 4k. 1080p Upscaled to 4k vs Native 1080p To present lower-resolution material on a 4k TV, the TV has to perform a process called upscaling. This process increases the pixel count of",
+        "url": "https://www.rtings.com/tv/learn/4k-ultra-hd-uhd-vs-1080p-full-hd-tvs-and-upscaling-compared"
+      },
+      {
+        "id": "2",
+        "title": "4K AND 8K: WHAT IS THE DIFFERENCE? | C2G",
+        "text": "pixels. The image below shows a comparison between the pixel counts between 1080P, 4K and 8K. If you were to display a 4K resolution on an 8K resolution screen pixel by pixel without adjusting the aspect, it would take up one fourth of the display because it has one fourth of the total pixels. Another way to think about this difference is that if you zoomed in 2x on an 8K screen, you would still be viewing a 4K resolution. THE VIEWING EXPERIENCE As a result of the higher pixel count, 8K allows for sharper, more vivid images with extremely",
+        "url": "https://blog.cablestogo.com/4k-and-8k-what-is-the-difference/"
+      },
+      {
+        "id": "3",
+        "title": "Sharp 5.5-Inch Smartphone Screen Is 2160 x 3840 Pixels - MEGATechNews",
+        "text": "display is described as being 4K. In other words, it has four times the resolution of 1080p with a pixel density of 806ppi. That’s just nuts. By comparison, the iPhone 6 Plus has a 5.5-inch 1920 x 1080 pixels for a 401ppi pixel density. If we argued that the human eye has a hard time discerning the difference between 720p and 1080p on a screen about five inches in size, what can we say about seeing the difference between 2K and 4K in a panel that size? Or is this just a spec war for the sake of specs themselves?",
+        "url": "https://www.megatechnews.com/sharp-5-5-inch-smartphone-screen-is-2160-x-3840-pixels/"
+      },
+      {
+        "id": "4",
+        "title": "The Truth About 4K Cameras (SDM)",
+        "text": "view, such as a hallway or small conference room, 720p is probably all you need, maybe not even that much resolution.” Another thing people might not realize is that a 4K monitor is not essential for viewing 4K video. “In actuality, a 1080p monitor is just fine, especially since viewing details during retrospective analysis is one of the more important benefits of using a 4K camera,” Bard says. Elsayed says the affordability of 4K technology is another misconception, specifically that the costs may not be as steep as you might think. “With technological advances in compression and increased availability in",
+        "url": "https://arecontvisioncostar.com/news/the-truth-about-4k-cameras-sdm"
+      },
+      {
+        "id": "5",
+        "title": "Is 4K really worth the upgrade? – Liax | Blog",
+        "text": "screen. 4K is a resolution standard with 3840 x 2160 pixels, that is over 8 million dots of light in a single screen. 4K allows the viewer to experience crisp and clear images on a compatible screen. New cameras and most new smartphones can record video in 4K. DVD vs. 1080p vs. 4K Here is an easy way to understand the difference between the different resolutions. On this image the closeup shows the difference between standard definition DVD, HD 1080p and Ultra HD 4K. 4K is an amazing technology but if you have a 50-inch TV and you view it",
+        "url": "https://www.liax.com/blog/is-4k-really-worth-the-upgrade/"
+      }
+    ],
+    "judge_reference": {
+      "passages": "same as generation_passages",
+      "evaluation_only": {
+        "id": "alce_reference",
+        "text": "ALCE reference answer:\nOne could show two zoomed in pictures of 4k and 1080p respectively to compare pixel density. You don't have to show the entire 4k image to compare it to a 1080p image.\n\nALCE reference claims:\n- Pixel density can be compared between 4k and 1080p resolutions.\n- Comparing 4k and 1080p images does not require viewing them on a 4k monitor.\n- It is possible to compare 4k and 1080p resolutions by showing two zoomed in pictures of each."
+      }
+    }
+  }
+]
