@@ -41,6 +41,9 @@ class ComparisonEvaluationTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
+        root_patch = patch("compare.evaluate.PATH_ROOT", self.root)
+        root_patch.start()
+        self.addCleanup(root_patch.stop)
         self.run, self.inputs, self.out = (self.root / p for p in ("source", "inputs", "evaluation"))
         self.topic = {"id": "topic", "question": "Question?",
                       "generation_passages": [{"id": "1", "title": "Title", "text": "Example evidence."}],

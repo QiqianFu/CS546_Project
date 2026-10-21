@@ -45,16 +45,16 @@
 
 ## 验证
 
-本机 Python：`.venv-local/Scripts/python.exe`（3.12）；Codex CLI：`0.162.0-alpha.17.2`。其他组员可用自己的 Python 环境和 Codex 登录。
+当时使用 Python 3.12；以下历史命令统一展示为当前已激活环境的 `python`，仅规范环境路径，不改变历史结果。Codex CLI：`0.162.0-alpha.17.2`。
 
 ```powershell
 # 首次真实评测，仅一题已有答案；已执行成功，不需要重复调用
-.\.venv-local\Scripts\python.exe compare/evaluate.py --run compare/outputs/trial-20261020-v2 --out compare/evaluations/trial-20261020-v2-a4-v1
+python compare/evaluate.py --run compare/outputs/trial-20261020-v2 --out compare/evaluations/trial-20261020-v2-a4-v1
 
 # 最终汇总版本，已执行成功；四个阶段复用已验证结果
-.\.venv-local\Scripts\python.exe compare/evaluate.py --run compare/outputs/trial-20261020-v2 --out compare/evaluations/trial-20261020-v2-a4-v2 --reuse-from compare/evaluations/trial-20261020-v2-a4-v1
+python compare/evaluate.py --run compare/outputs/trial-20261020-v2 --out compare/evaluations/trial-20261020-v2-a4-v2 --reuse-from compare/evaluations/trial-20261020-v2-a4-v1
 
-.\.venv-local\Scripts\python.exe -m unittest discover -s tests -q
+python -m unittest discover -s tests -q
 git diff --check
 git diff --exit-code -- compare/generate.py compare/inputs compare/outputs
 ```
@@ -79,3 +79,38 @@ git diff --exit-code -- compare/generate.py compare/inputs compare/outputs
 - 此机器原命令可零调用续跑。跨电脑的 `reused_from` 是来源记录，原始文件应按本交接中的仓库相对路径定位；若绝对来源路径导致 manifest 不匹配，使用**新 `--out`** 并 `--reuse-from compare/evaluations/trial-20261020-v2-a4-v2`，不要编辑旧 manifest。未改动输入/提示时可重新校验并复用结果。
 - 默认评测范围为 A3 `answers/` 中已有的题目，并为每题保留两模型的期望位置；需要明确记录“整题两条都缺失”时，用 `--topics` 显式列出预期题目。本轮只有 611，不要在 A5 无授权地扩展为正式八题。
 - 当前阻碍：无实现阻碍；需要下一位组员完成独立验收。维持 A4 `待复核`，本轮不自验收为完成。
+
+## 2026-10-21 补充：A4 路径与跨平台哈希修复
+
+本节取代上文关于绝对路径移交的临时绕行说明；其余历史过程、64 项测试记录和旧哈希保留。基于 `d154aaece3cff49934fe2b86b240fd11cae25f99`，修复前工作区干净，HEAD、本地 main 与只读查询的远端 main 一致。依据前一轮只读审计，本轮只修复 A4，状态继续为 `待复核`，不领取 A5。
+
+### 变更与不变项
+
+- `compare/evaluate.py` 新增规范相对标识、来源路径和 attempt 日志序列化。持久化路径统一相对于仓库根目录，使用 `/`；拒绝绝对来源、父级逃逸和重复协议标识。
+- manifest 的 `reuse_from` 与 result 的 `reused_from` 现在直接指向仓库内来源。attempt 的四个临时命令路径映射为该阶段 `runtime/` 下的虚拟标识，目录和文件无需存在；实际执行仍使用原来的独立临时目录。日志用于追溯，不可直接复制执行。
+- 修复 `protocol_hash()`：固定相对文件标识、UTF-8 文本的 LF 内容摘要和 canonical JSON 摘要；Windows/POSIX 分隔符、CRLF/CR/LF 与检出根目录不影响结果。协议内容变化仍改变摘要。
+- 仅修改现有产物的 9 份元数据：v1 四份 `attempt-1.json`、v2 的 `manifest.json` 及四份 `result.json`。v1 旧协议摘要保留为历史；v2 的当前协议摘要迁移至新算法。两版所有阶段请求 fingerprint 均未改动。
+- `claims.json/csv`、报告、逐回答、逐模型、配对统计均未重写；缓存输出、原始事件、`output_text`、用量、时间、成功状态全部保持不变。标签仍为 41 条：S=4、C=0、U=37。
+- 新增 `tests/test_compare_paths.py` 的 7 项回归测试；旧测试仅补充测试目录根注入。README 增补新格式说明；历史命令展示统一为 `python`，未改变此前执行结果。
+
+### 摘要与零调用复核
+
+- 新 v2 当前协议 SHA-256：`d2b70a4ae43581a8687553028ccd91258836cbb4094129df1357c1f21eb638e4`。旧 `82624df5…3ccd` 仅作为上文历史记录，不再用来核验当前代码。
+- v2 `report.json` 与 `claims.json` 的 SHA-256 仍分别为 `cb486c57…de1a4`、`8dcfc99d…5d111`，完整值见上方历史表。
+- 修复前后语义快照摘要一致：v1 为 `0a0bac4491d2c561c6402b7bd67725d395367c67e396aa499ec937c404d89797`；v2 为 `ff27035e67941edd44166a879264a68ba1579c2e29d7e53d9aa627f51aaf624a`。快照只排除命令路径、来源路径与协议摘要，覆盖其他全部 JSON 字段及全部文本/CSV 报告。
+- `test_existing_cache_resumes_without_calls_or_disk_mutation` 拦截模型子进程和评测写入，重放现有 v2 后逐字段等于保存的报告；子进程调用数为 0。此测试不会因缺失缓存而回退到付费调用，只会失败。
+
+以下仅使用当前已激活环境的 `python`，不触发模型调用；单元测试仅使用临时测试文件：
+
+```powershell
+python -B -m unittest discover -s tests -q
+python -B -c "from compare.evaluate import protocol_hash; print(protocol_hash())"
+git diff --check
+git diff --exit-code -- compare/generate.py compare/inputs compare/outputs
+```
+
+完整测试 **71/71 通过**。补充回归覆盖 Windows/POSIX 标识与临时路径、不同检出根目录与换行、产物绝对路径检查、修复前后语义快照和零调用缓存重放。无冲突标记及常见密钥模式命中；A3 输入、生成代码及生成结果均无差异。测试在本机执行，以合成路径和独立检出根目录验证可移植性；没有声称在三种操作系统上分别实机运行。
+
+### 后续复核
+
+下一位先核验本节路径迁移和摘要，再检查拆分完整性、S 的语义支持和 U 的边界。S=4、U=37 仍需人工判断是回答缺少证据还是裁判过严；不得以本轮元数据修复替代语义验收。通过独立复核后才可更新 Arena 验收状态并领取 A5。本轮无付费模型调用、无正式实验、无 commit 或 push；移交所需文件均在仓库内，无需共享本机环境或凭据。

@@ -13,7 +13,7 @@
     "timeout_seconds": 300,
     "max_attempts": 3
   },
-  "protocol_sha256": "82624df559ba4062d5d03662423f16635f86655ca8a17209a617c01259df3ccd",
+  "protocol_sha256": "d2b70a4ae43581a8687553028ccd91258836cbb4094129df1357c1f21eb638e4",
   "mapping": [
     {
       "answer_id": "R001",
@@ -30,6 +30,6 @@
       "answer_sha256": "4c587e8cc60f1b07fd7cedccb2063570c235d6b3c882c155b565907dca2b80d8"
     }
   ],
-  "reuse_from": "C:\\Users\\31294\\Projects\\CS546_Project\\compare\\evaluations\\trial-20261020-v2-a4-v1",
+  "reuse_from": "compare/evaluations/trial-20261020-v2-a4-v1",
   "scope": "Existing answers only; automated evidence-relative estimates, U is not falsehood"
 }

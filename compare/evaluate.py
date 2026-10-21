@@ -13,7 +13,7 @@ import subprocess
 import sys
 import tempfile
 from collections import Counter
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from statistics import mean
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,6 +25,7 @@ from ragstudy.common import canonical, digest, identifier, now, read_json, redac
 from ragstudy.metrics import write_csv  # noqa: E402
 
 INPUTS = ROOT / "compare/inputs"
+PATH_ROOT = ROOT
 PROMPTS = Path(__file__).parent / "prompts"
 JUDGE = {"model": "gpt-6.1-sol", "reasoning_effort": "medium", "timeout_seconds": 300,
          "max_attempts": 3}
@@ -50,11 +51,61 @@ def text_hash(path):
     return hashlib.sha256(Path(path).read_text(encoding="utf-8").encode("utf-8")).hexdigest()
 
 
-def protocol_hash():
-    paths = [Path(__file__), ROOT / "compare/generate.py", ROOT / "ragstudy/clients.py",
-             ROOT / "ragstudy/common.py", ROOT / "ragstudy/cli.py", ROOT / "ragstudy/metrics.py",
-             PROMPTS / "decompose.txt", PROMPTS / "judge.txt"]
-    return digest({str(p.relative_to(ROOT)): text_hash(p) for p in paths})
+def relative_id(value):
+    """Canonical serialized identifiers have no drive, anchor or parent traversal."""
+    value = str(value).replace("\\", "/")
+    path = PurePosixPath(value)
+    if path.is_absolute() or PureWindowsPath(value).drive or ".." in path.parts:
+        raise ValueError("Expected a repository-relative path")
+    return path.as_posix()
+
+
+def repo_path(path):
+    return relative_id(Path(path).resolve().relative_to(PATH_ROOT.resolve()).as_posix())
+
+
+def protocol_hash(contents=None):
+    """Hash LF-normalized content under canonical relative IDs, independently of OS/root."""
+    if contents is None:
+        names = ["compare/evaluate.py", "compare/generate.py", "ragstudy/clients.py",
+                 "ragstudy/common.py", "ragstudy/cli.py", "ragstudy/metrics.py",
+                 "compare/prompts/decompose.txt", "compare/prompts/judge.txt"]
+        contents = {name: (ROOT / name).read_text(encoding="utf-8") for name in names}
+    normalized = {}
+    for name, text in contents.items():
+        key = relative_id(name)
+        if key in normalized:
+            raise ValueError("Duplicate normalized protocol identifier")
+        normalized[key] = hashlib.sha256(text.replace("\r\n", "\n").replace("\r", "\n").encode("utf-8")).hexdigest()
+    return digest(normalized)
+
+
+def portable_attempt(record, runtime, directory):
+    """Serialize ephemeral runtime paths as virtual paths beside the attempt log.
+
+    The process still receives real temporary paths; persisted command paths are
+    provenance identifiers, not a shell command to execute from the repository.
+    Model output_text is deliberately never transformed.
+    """
+    prefix = repo_path(directory) + "/runtime"
+    replacements = {}
+    runtime_path = PureWindowsPath(str(runtime)) if PureWindowsPath(str(runtime)).drive else PurePosixPath(str(runtime))
+    for name in ("", "instructions.txt", "schema.json", "answer.json"):
+        original = str(runtime_path / name) if name else str(runtime_path)
+        target = prefix + ("/" + name if name else "")
+        for variant in (original, original.replace("\\", "/"), json.dumps(original, ensure_ascii=False)[1:-1]):
+            replacements[variant] = target
+
+    def clean(value):
+        if isinstance(value, list):
+            return [clean(v) for v in value]
+        if isinstance(value, str):
+            for old in sorted(replacements, key=len, reverse=True):
+                value = value.replace(old, replacements[old])
+        return value
+
+    return {key: clean(value) if key in ("command", "events", "stderr", "error") else value
+            for key, value in record.items()}
 
 
 def nonempty(value):
@@ -136,7 +187,7 @@ class Judge:
                 cached = read_json(source / "result.json")
                 if cached.get("fingerprint") == fingerprint and read_json(source / "input.json") == request:
                     check(cached["output"])
-                    save_json(result_path, {**cached, "reused_from": str((source / "result.json").resolve())})
+                    save_json(result_path, {**cached, "reused_from": repo_path(source / "result.json")})
                     return cached["output"]
         previous = sorted(directory.glob("attempt-*.json"))
         completed = max((int(p.stem.split("-")[-1]) for p in previous), default=0)
@@ -163,7 +214,7 @@ class Judge:
                     output = json.loads(output_path.read_text(encoding="utf-8"))
                     check(output)
                 log.update(finished_at=now(), success=True)
-                save_json(directory / f"attempt-{attempt}.json", log)
+                save_json(directory / f"attempt-{attempt}.json", portable_attempt(log, temporary, directory))
                 save_json(result_path, {"fingerprint": fingerprint, "output": output, "at": now(),
                                        "usage": [e for e in events if e.get("type") == "turn.completed"]})
                 return output
@@ -175,7 +226,7 @@ class Judge:
                     raise
                 error = redact(exc.message)[:2000]
             log.update(finished_at=now(), success=False, error=error)
-            save_json(directory / f"attempt-{attempt}.json", log)
+            save_json(directory / f"attempt-{attempt}.json", portable_attempt(log, temporary, directory))
         raise CallError(f"{stage}: attempt limit reached ({self.config['max_attempts']}); {error or 'see saved attempts'}")
 
 
@@ -237,7 +288,7 @@ def evaluate(run, out, inputs=INPUTS, topic_ids=None, judge=None):
     entries, provenance = load_plan(run, inputs, topic_ids)
     mapping = [{k: e[k] for k in ("answer_id", "topic_id", "model_role", "model", "answer_sha256")} for e in entries]
     manifest = {**provenance, "judge": judge.config, "protocol_sha256": protocol_hash(), "mapping": mapping,
-                "reuse_from": str(judge.reuse_from.resolve()) if getattr(judge, "reuse_from", None) else None,
+                "reuse_from": repo_path(judge.reuse_from) if getattr(judge, "reuse_from", None) else None,
                 "scope": "Existing answers only; automated evidence-relative estimates, U is not falsehood"}
     manifest_path = out / "manifest.json"
     if manifest_path.exists() and read_json(manifest_path) != manifest:
