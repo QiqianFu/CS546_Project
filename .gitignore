@@ -18,3 +18,4 @@ data/topics.pilot.json
 data/halueval*.json
 data/diahalu*.json
 .DS_Store
+compare/evaluations/**/.lock

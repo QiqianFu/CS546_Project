@@ -79,12 +79,17 @@ S 比例 = S / N；C 比例 = C / N；U 比例 = U / N
 
 现有代码是之前的研究方案：`config.json` 只把 DeepSeek `deepseek-flash` 接为**生成器**，[评测命令](ragstudy/cli.py) 目前只接受 `gpt-5.6-luna` 和 `gpt-6-astra` 作为裁判。旧 [流水线](ragstudy/pipeline.py) 默认每题四种证据条件、三轮对话，不能直接运行本项目的 Qwen3 / `gpt-5.6-sol` 生成与 `gpt-6.1-sol` 评测。已有 [三题试跑](HANDOFF_2026-10-12.zh-CN.md) 只用于检查流程和判断 C 是否稀少，不当作新的对比结果。
 
-下一步需要完成的代码工作：
+新实验已增加 [`compare/generate.py`](compare/generate.py)（A3 已验收）和 [`compare/evaluate.py`](compare/evaluate.py)（A4 待复核）。前者读取冻结输入生成回答；后者只读取已有回答，匿名打乱后由 `gpt-6.1-sol / medium` 分两阶段拆分与判 S/C/U，校验原句和证据引文，导出逐陈述、逐回答、逐模型和同题配对统计。下一步为 A5 端到端复核，随后才进行 A6 正式运行、人工抽查与报告。
 
-1. 增加 Qwen3 与 `gpt-5.6-sol` 的**回答生成**入口，并让两种生成器使用同一份冻结输入；
-2. 为本项目增加“8 题 × 2 模型 × 1 轮”的运行和结果存储方式；
-3. 将 `gpt-6.1-sol` 接为统一评测器，导出逐条陈述、S/C/U 标签及证据，并支持隐藏生成模型名称；
-4. 从自动评测标签生成逐题和总体的 S/C/U 统计表，另存人工抽查记录。
+仅复核 A3 已有一题两回答的 A4 命令：
+
+```powershell
+# 新输出目录执行评测会产生 Codex 用量；不会调用生成器
+python compare/evaluate.py --run compare/outputs/trial-20261020-v2 --out compare/evaluations/trial-20261020-v2-a4-v2 --reuse-from compare/evaluations/trial-20261020-v2-a4-v1
+python -m unittest discover -s tests -q
+```
+
+本仓库的上述 v2 已保存结果，原样续跑会重新校验并复用缓存。`--reuse-from` 只复用输入、提示、schema 和裁判配置完全一致且再次通过引文校验的成功阶段，并记录来源。改变代码或输入时用新 `--out`，不要覆盖旧评测。输出的作者映射在 `manifest.json`，不进入裁判输入；逐条证据见 `claims.json/csv`，汇总见 `model_summary.csv`、`paired_topics.csv` 和 `REPORT.md`。缺失/失败不记为零错误，零陈述的比例为 N/A；C 未达门槛时不计算 C 比例差。此试跑只检查流程，不作为正式结果。
 
 当前已有的环境检查命令：
 
@@ -93,7 +98,7 @@ python -m pip install -e .
 python -m ragstudy doctor
 ```
 
-`doctor` 检查的是**旧流水线**依赖；新实验的生成与统计命令要在上述功能实现后加入。运行模型前需准备相应服务的访问方式和额度。旧 [Proposal](PROPOSAL.md) 与其他历史报告记录了先前方案，本 README 定义当前目标。
+`doctor` 检查的是**旧流水线**依赖；新实验使用上文 `compare/` 入口。运行模型前需准备相应服务的访问方式和额度。旧 [Proposal](PROPOSAL.md) 与其他历史报告记录了先前方案，本 README 定义当前目标。
 
 ### 旧流水线的 evaluation 运行与复核
 
