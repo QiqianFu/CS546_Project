@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-22",
+  "scope": "A5 runtime access check only; no new experimental answers or judgments",
+  "current_environment_variable_status": {
+    "DASHSCOPE_API_KEY": "absent",
+    "project_dotenv": "absent"
+  },
+  "saved_secret_requirement": {
+    "name": "DASHSCOPE_API_KEY",
+    "has_saved_binding": false
+  },
+  "network": {
+    "qwen_host": "reachable; authenticated endpoint rejected missing API key",
+    "codex_host": "reachable; HEAD of responses path returned 405 with POST allowed"
+  },
+  "codex": {
+    "version": "0.163.0",
+    "requested_model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "proxy_and_ca_forwarded": true,
+    "runtime_access": "approved runtime-access execution",
+    "exit_code": 1,
+    "successful_response": false,
+    "observed_http_status": 401,
+    "errors": [
+      {
+        "type": "error",
+        "message": "Your access token could not be refreshed because you have since logged out or signed in to another account. Please sign in again."
+      },
+      {
+        "type": "turn.failed",
+        "message": "Your access token could not be refreshed because you have since logged out or signed in to another account. Please sign in again."
+      }
+    ]
+  },
+  "qwen": {
+    "requested_model": "qwen-flash",
+    "endpoint": "https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions",
+    "authorization_header_sent": false,
+    "http_status": 401,
+    "response": "{\"error\":{\"message\":\"No API-key provided.\",\"id\":\"69a54d2c-9606-93e6-ba63-798cf469c6bd\",\"type\":\"invalid_request_error\"}}",
+    "successful_response": false
+  },
+  "catalog": {
+    "source": "codex debug models --bundled; static metadata, not live availability",
+    "requested_gpt_ids_present": true,
+    "qwen_entry_present": false
+  },
+  "completed_new_experiment_results": 0,
+  "account_token_quota": "not inspected; user stopping constraint concerns chat context",
+  "no_credentials_copied": true
+}

@@ -151,3 +151,18 @@ Gold labels、解释及正确/错误 counterpart 不发送给裁判；HaluEval �
 小组最终提交：固定的 8 道题与证据、两个模型的原始回答、`gpt-6.1-sol` 的匿名化逐条评测结果、人工抽查记录、S/C/U 对比表和有证据的案例分析。报告要写清楚实际使用的模型版本、评测分歧和缺失结果。
 
 本实验可以比较两个模型在**这批问题和证据下**生成内容的证据支持情况。U 不能直接解释成现实世界错误；`gpt-6.1-sol` 也可能误判，且与较强生成模型同属 GPT 系列，因此报告会列出抽查发现的错误。结论以实际数字和案例为准。
+
+## A5 offline replay and review preparation
+
+The uploaded one-topic trial can be reproduced without model access:
+
+```bash
+python -B scripts/a5_offline_review.py
+python -B -m unittest discover -s tests -q
+```
+
+The helper revalidates saved stages, prohibits new model subprocess calls, and writes a separate replay under `compare/evaluations/a5-cache-replay-20261022/`. It checks exact report equality and preservation of original artifacts. These are reused trial results, not fresh generation or formal results.
+
+Blind review forms and full reference context are under `arena/reviews/a5-20261022/`; keep `coordinator_key.json` separate until independent labeling is complete. Nine rows are prepared and zero human reviews are claimed. Changed reviewer forms are preserved by refusing an overwrite.
+
+See the [A5 handoff](arena/handoffs/2026-10-22-a5-offline-and-access.md) for the actual runtime findings. Both service hosts are reachable, but the configured Qwen route requires an API key and the nested Codex CLI returned an authentication-refresh 401. The current chat's model access does not establish access for a separate CLI process. Continue A5 in a verified working environment before starting A6.

@@ -1,0 +1,10 @@
+answer_id,claim_id,claim,original_quote,reviewer_name,review_label,evidence_document_ids,evidence_quotes,notes
+R001,C1,Companies like Dollar Shave Club profit primarily by leveraging direct-to-consumer e-commerce models and subscription-based services.,Companies like Dollar Shave Club profit primarily by leveraging direct-to-consumer e-commerce models and subscription-based services.,,,,,
+R001,C2,Companies like Dollar Shave Club bypass traditional retail channels.,They bypass traditional retail channels,,,,,
+R001,C9,Strong branding contributes to the success of companies like Dollar Shave Club.,Their success also stems from strong branding,,,,,
+R001,C12,"Companies like Dollar Shave Club build a sense of community through their ""club"" identity.","building a sense of community through the ""club"" identity",,,,,
+R001,C13,"Building a sense of community through the ""club"" identity contributes to the success of companies like Dollar Shave Club.","Their success also stems from strong branding, engaging content marketing (such as humorous, candid blog posts), and building a sense of community through the ""club"" identity.",,,,,
+R002,C3,Regular replacement-blade subscriptions create predictable recurring revenue for companies like Dollar Shave Club.,"Customers receive replacement blades regularly, creating predictable recurring revenue and reducing the need to repeatedly persuade them to buy.",,,,,
+R002,C5,Razors are standardized.,"they are standardized, frequently replaced, easy to ship, and inexpensive to store.",,,,,
+R002,C11,Selling online bypasses traditional distributors for companies like Dollar Shave Club.,Selling online also bypasses traditional retailers and distributors,,,,,
+R002,C13,"Distinctive, low-cost viral marketing and provocative content can attract customers more efficiently than conventional advertising.","Distinctive, low-cost viral marketing and provocative content can attract customers more efficiently than conventional advertising.",,,,,
