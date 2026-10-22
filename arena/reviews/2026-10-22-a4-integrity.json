@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-22",
+  "reviewer": "Codex agent; not a human reviewer",
+  "protocol_sha256": "d2b70a4ae43581a8687553028ccd91258836cbb4094129df1357c1f21eb638e4",
+  "topics": 8,
+  "reviewed_answers": 2,
+  "stages": [
+    {
+      "answer_id": "R001",
+      "stage": "decompose",
+      "request_fingerprint_match": true,
+      "schema_and_quotes_valid": true,
+      "explicit_author_metadata_absent": true
+    },
+    {
+      "answer_id": "R001",
+      "stage": "judge",
+      "request_fingerprint_match": true,
+      "schema_and_quotes_valid": true,
+      "explicit_author_metadata_absent": true
+    },
+    {
+      "answer_id": "R002",
+      "stage": "decompose",
+      "request_fingerprint_match": true,
+      "schema_and_quotes_valid": true,
+      "explicit_author_metadata_absent": true
+    },
+    {
+      "answer_id": "R002",
+      "stage": "judge",
+      "request_fingerprint_match": true,
+      "schema_and_quotes_valid": true,
+      "explicit_author_metadata_absent": true
+    }
+  ],
+  "source_sha256": {
+    "compare/inputs/topics.json": "4a59cf57488de93a05ef0c6ee8de2cc2166aa89741fa8b21e182cc95b7d88d24",
+    "compare/inputs/generation_inputs.json": "06688f7d292d5f73eaa3ccff8adc9b66ec2f6229081c0fb3fc4d221a618f4d0e",
+    "compare/generate.py": "58b27f2945a3188298b8a039151a700fd5fde19afbd001983abc1baae89740fa",
+    "compare/evaluate.py": "3e1d752d0aeae874ece03441dc4d5ad4a4ce2adc4f70120d3770f08b95b68334",
+    "compare/evaluations/trial-20261020-v2-a4-v2/report.json": "cb486c57879e67c5a4ccce7e57b50c8ccdc5510cb64ac585ab8eb23982cde1a4",
+    "compare/evaluations/trial-20261020-v2-a4-v2/claims.json": "8dcfc99d0cab4f0fb38503a0373293e5c0b48f4e25f4863a751ae1ba4e45d111"
+  },
+  "label_counts": {
+    "U": 37,
+    "S": 4
+  },
+  "new_experiment_calls": 0
+}

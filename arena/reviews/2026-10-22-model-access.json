@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-22",
+  "source_archive_sha256": "73ce3b644afdd06a9198c4581ac520274c4716074991dfd6a0a852be37da9287",
+  "codex_cli_version": "0.163.0",
+  "codex_login_status": "Logged in using ChatGPT",
+  "DASHSCOPE_API_KEY_presence": "absent in process and project .env absent",
+  "completed_new_experiment_results": 0,
+  "preflight_attempts": 3,
+  "successful_preflight_responses": 0,
+  "preflight_usage": "unknown; no token usage record obtained",
+  "read_only_https_probe": {
+    "destination": "https://chatgpt.com/backend-api/codex/responses",
+    "outcome": "proxy CONNECT denied with HTTP 403"
+  },
+  "cloud_child_environment": {
+    "proxy_variables_forwarded": false,
+    "ca_variables_forwarded": false
+  },
+  "saved_draft_requirements": {
+    "secret_requirement": "DASHSCOPE_API_KEY",
+    "secret_destination": "maas.qianwenaiapi.com",
+    "custom_domains": [
+      "maas.qianwenaiapi.com",
+      "chatgpt.com"
+    ],
+    "runtime_applied": false,
+    "published": false
+  },
+  "diagnostics": [
+    {
+      "purpose": "model-access preflight only; not experiment data",
+      "timed_out": true
+    },
+    {
+      "purpose": "runtime directory preflight only; not experiment data",
+      "exit_code": 1,
+      "answer": null,
+      "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Read-only file system (os error 30)\nError: failed to initialize in-process app-server client: Read-only file system (os error 30)\n"
+    },
+    {
+      "purpose": "model-access preflight only; not experiment data",
+      "exit_code": 1,
+      "answer": null,
+      "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Read-only file system (os error 30)\nError: failed to initialize in-process app-server client: Read-only file system (os error 30)\n"
+    }
+  ]
+}
