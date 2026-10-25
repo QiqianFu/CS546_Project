@@ -5,6 +5,7 @@
 - Base: GitHub `main` at `c750109`, plus the uncommitted 2026-10-25 A5 runtime continuation in this checkout.
 - Status: **pending independent review and team acceptance**. Baton released; A6 remains unstarted.
 - Progress item: [A5](../PROGRESS.md).
+- Publication: locally committed on `codex/a5-live-trial-20261025` (initial commit `b17a305`). A GitHub push was rejected by automatic approval review because it would publish nonpublic code and experiment artifacts without explicit destination authorization. No push or pull request is claimed; the branch is available only in this local checkout until an approved transfer.
 
 ## Baton verification and frozen choice
 
@@ -22,7 +23,7 @@
 - [Blind review package](../reviews/a5-20261025/live-trial/README.md) has eight seeded rows, four per anonymous answer, in [`human_review.csv`](../reviews/a5-20261025/live-trial/human_review.csv). The worksheet SHA-256 is `823ae72b5a5da140c36c3ca4c896daa2404ad4b44b277a86c445605358250286`. Its full reference context is separate from [`coordinator_key.json`](../reviews/a5-20261025/live-trial/coordinator_key.json). **Human reviews completed: zero.**
 - A separate [cache-only replay](../../compare/evaluations/a5-cache-replay-20261025-v2/report.json) of the older trial exactly matches its frozen v2 report under the current protocol, with zero new model subprocesses. Its [checks](../reviews/a5-20261025/cache-replay-v2/checks.json) SHA-256 is `10e865ceb9c863415e2775e8d7579441f434fd1c2ed5ba7b727e262c7d55f839`. The original 2026-10-22 review package was restored unchanged; the old trial and new live trial remain separate.
 
-The `.env` is ignored and was not included in any artifact. A credential-value scan across the new run, evaluation, and Arena review files found zero matches. No ignored data file is required for transfer; all required non-secret run artifacts are in the tracked project paths above. Do not transfer the local key through Arena.
+The `.env` is ignored and was not included in any artifact. A credential-value scan across the new run, evaluation, and Arena review files found zero matches. No ignored data file is required for transfer; all required non-secret run artifacts are committed locally in the project paths above. The local branch is not yet a cross-member transfer. Do not transfer the local key through Arena.
 
 ## Validation commands and results
 
@@ -42,7 +43,8 @@ git diff --check
 ## Next relay action
 
 1. Give an independent reviewer only `human_review.csv` and `human_review_context.json` from the live review package. Have them label all eight sampled claims and inspect the complete answers for missed or merged facts. Do not show `coordinator_key.json` before independent labeling.
-2. Compare the completed review with the coordinator key and record disagreements separately. Preserve the automatic labels, original answers, and stage logs. A5 can be accepted after the team checks these results; the prepared blank form is not acceptance.
-3. Keep A6 unstarted until A5 is accepted. A6 requires the frozen eight-topic paired run, formal review, statistics, and report. Use new run/evaluation directories; do not promote this one-topic trial to formal results.
+2. Arrange an approved transfer of the local branch to the team's GitHub repository or another secure shared location before a remote teammate takes the baton. The attempted GitHub push was automatically rejected; obtain explicit user approval for that publication before retrying.
+3. Compare the completed review with the coordinator key and record disagreements separately. Preserve the automatic labels, original answers, and stage logs. A5 can be accepted after the team checks these results; the prepared blank form is not acceptance.
+4. Keep A6 unstarted until A5 is accepted. A6 requires the frozen eight-topic paired run, formal review, statistics, and report. Use new run/evaluation directories; do not promote this one-topic trial to formal results.
 
 `qwen-flash` is a server-side alias and the saved returned model field does not identify a backend snapshot. Codex records its CLI version and configured model ID, not a server-side snapshot. Report this limitation when interpreting results.

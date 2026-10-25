@@ -2,7 +2,7 @@
 
 Last updated: 2026-10-25. Team members take turns; task ownership is not fixed.
 
-**Current baton: released; A5 awaits independent review and team acceptance.** A locally configured Qwen credential and both Codex routes worked. The preselected `alce_eli5_750` one-topic paired trial completed: two answers, four judge stages, no failures, and 35 automatic claims (S=30, C=0, U=5). Structural checks and 76 tests passed; eight blind review rows are prepared but no human review is complete. See the [live A5 handoff](handoffs/2026-10-25-a5-live-trial.md). A6 remains unstarted.
+**Current baton: released; A5 awaits independent review and team acceptance.** A locally configured Qwen credential and both Codex routes worked. The preselected `alce_eli5_750` one-topic paired trial completed: two answers, four judge stages, no failures, and 35 automatic claims (S=30, C=0, U=5). Structural checks and 76 tests passed; eight blind review rows are prepared but no human review is complete. The work is committed on local branch `codex/a5-live-trial-20261025`; GitHub publication was rejected by automatic approval review and has not occurred. See the [live A5 handoff](handoffs/2026-10-25-a5-live-trial.md). A6 remains unstarted.
 
 | ID | 任务 | 状态 | 本轮执行者 / 开始时间 | 完成验收条件 | 最新交接 |
 |---|---|---|---|---|---|
