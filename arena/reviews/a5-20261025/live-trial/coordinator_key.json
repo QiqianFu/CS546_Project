@@ -1,0 +1,67 @@
+{
+  "visibility": "Coordinator only; do not show before independent labeling",
+  "sampling": "seed 546; ceil(20% of each answer's claims); no label-dependent selection",
+  "trial_only": true,
+  "mapping": [
+    {
+      "answer_id": "R001",
+      "model_role": "weak",
+      "model": "qwen-flash"
+    },
+    {
+      "answer_id": "R002",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol"
+    }
+  ],
+  "sample": [
+    {
+      "answer_id": "R001",
+      "claim_id": "C1",
+      "automated_label": "S",
+      "automated_reason": "The references describe penny-squishing machines as lawful."
+    },
+    {
+      "answer_id": "R001",
+      "claim_id": "C7",
+      "automated_label": "S",
+      "automated_reason": "The legal explanation identifies the products as souvenirs rather than currency intended for further monetary use."
+    },
+    {
+      "answer_id": "R001",
+      "claim_id": "C9",
+      "automated_label": "S",
+      "automated_reason": "The reference explains the machines' legality by contrasting souvenir production with prohibited intended legal-tender use."
+    },
+    {
+      "answer_id": "R001",
+      "claim_id": "C15",
+      "automated_label": "S",
+      "automated_reason": "The reference describes lawful souvenir machines at multiple types of visitor attractions, supporting the tourist-site characterization."
+    },
+    {
+      "answer_id": "R002",
+      "claim_id": "C2",
+      "automated_label": "S",
+      "automated_reason": "The stated prohibition depends on intent to use the altered currency as legal tender, rather than covering every alteration."
+    },
+    {
+      "answer_id": "R002",
+      "claim_id": "C12",
+      "automated_label": "U",
+      "automated_reason": "The references do not establish how frequently elongated pennies are kept as collectibles rather than circulated."
+    },
+    {
+      "answer_id": "R002",
+      "claim_id": "C13",
+      "automated_label": "S",
+      "automated_reason": "The reference contrasts intent to reuse altered currency as legal tender with permitted souvenir-making."
+    },
+    {
+      "answer_id": "R002",
+      "claim_id": "C17",
+      "automated_label": "S",
+      "automated_reason": "The reference explicitly prohibits defacing currency with intent to use it afterward as legal tender."
+    }
+  ]
+}

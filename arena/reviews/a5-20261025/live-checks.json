@@ -1,0 +1,23 @@
+{
+  "scope": "A5 one-topic live workflow check; not formal results or human validation",
+  "topic_id": "alce_eli5_750",
+  "source_manifest_sha256": "4ff462789e929e79ae88983c8cd94c14c63a0a33bcaf0cfd88efbc74aa190a5b",
+  "evaluation_manifest_sha256": "8271e2c8c1dfa0bf893d850b30ebbdd03e04c0179e6e5a502cb20a1be39c5977",
+  "report_sha256": "6ff5a8f62b0f83c813565160e4859832b09ceec4d269203f94f051937d423d1c",
+  "protocol_sha256": "a15bda736a8da959f421533d505fe95936d2871f80f0db87c24002ea5373de21",
+  "answers": 2,
+  "failed_generation": 0,
+  "judged_stage_results": 4,
+  "judge_attempts": 4,
+  "judge_stage_failures": 0,
+  "anonymous_judge_inputs": true,
+  "exact_source_evidence_quotes": 33,
+  "claims": 35,
+  "labels": {
+    "S": 30,
+    "U": 5
+  },
+  "C_quantitative_comparison": false,
+  "blind_review_rows_prepared": 8,
+  "human_reviews_completed": 0
+}

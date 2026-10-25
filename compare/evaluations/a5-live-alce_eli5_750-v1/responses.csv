@@ -1,0 +1,3 @@
+answer_id,topic_id,model_role,model,status,claims,S,C,U,support_rate,contradiction_rate,unverified_rate,words,error
+R001,alce_eli5_750,weak,qwen-flash,scored,17,16,0,1,0.9411764705882353,0.0,0.058823529411764705,117,
+R002,alce_eli5_750,strong,gpt-5.6-sol,scored,18,14,0,4,0.7777777777777778,0.0,0.2222222222222222,128,

@@ -65,6 +65,15 @@ class OfflineReviewMaterialsTests(unittest.TestCase):
         self.assertEqual(a5_offline_review.resolve_output(Path("compare/evaluations/safe-new-replay")),
                          a5_offline_review.ROOT / "compare/evaluations/safe-new-replay")
 
+    def test_protected_text_hash_is_stable_across_checkout_line_endings(self):
+        source = Path(self.temp.name) / "artifact.json"
+        source.write_bytes(b'{"value": 1}\n')
+        expected = a5_offline_review.content_sha256(source)
+        source.write_bytes(b'{"value": 1}\r\n')
+        self.assertEqual(a5_offline_review.content_sha256(source), expected)
+        source.write_bytes(b'{"value": 2}\r\n')
+        self.assertNotEqual(a5_offline_review.content_sha256(source), expected)
+
 
 if __name__ == "__main__":
     unittest.main()

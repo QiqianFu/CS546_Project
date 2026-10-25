@@ -41,7 +41,9 @@ MODELS = {
 
 
 def sha256_file(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    """Hash frozen UTF-8 text independently of Git checkout line endings."""
+    data = Path(path).read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def save(path, value):
@@ -117,10 +119,20 @@ def codex_command(cfg, directory, output_path, instructions_path):
     return cmd + ["-"]
 
 
+def codex_environment():
+    """Keep model API keys out of Codex while passing required runtime routing."""
+    allowed = {"PATH", "HOME", "USER", "LOGNAME", "LANG", "LC_ALL", "TMPDIR", "CODEX_HOME",
+               "CODEX_APP_RUNTIME_CLI_PATH", "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY",
+               "SSL_CERT_FILE", "REQUESTS_CA_BUNDLE"}
+    if os.name == "nt":
+        allowed.update({"USERPROFILE", "APPDATA", "LOCALAPPDATA", "SYSTEMROOT", "WINDIR",
+                        "PROGRAMDATA", "COMSPEC", "TEMP", "TMP", "HOMEDRIVE", "HOMEPATH"})
+    return {key: value for key, value in os.environ.items() if key.upper() in allowed}
+
+
 def call_sol(cfg, item):
     # Only the Codex login is inherited; API keys in the shell never reach the subprocess.
-    allowed = {"PATH", "HOME", "USER", "LOGNAME", "LANG", "LC_ALL", "TMPDIR", "CODEX_HOME"}
-    env = {k: v for k, v in os.environ.items() if k in allowed}
+    env = codex_environment()
     with tempfile.TemporaryDirectory(prefix="compare-gen-") as directory:
         output_path = Path(directory) / "answer.txt"
         instructions_path = Path(directory) / "instructions.txt"

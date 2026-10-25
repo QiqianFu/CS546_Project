@@ -1,0 +1,9 @@
+answer_id,claim_id,claim,original_quote,reviewer_name,review_label,evidence_document_ids,evidence_quotes,notes
+R001,C1,Penny elongating machines are legal.,Penny elongating machines are legal,,,,,
+R001,C7,Coins altered by penny elongating machines are clearly not intended for circulation.,the altered coins are clearly not intended for circulation,,,,,
+R001,C9,Coins altered by penny elongating machines fall outside the scope of illegal defacement because they are clearly not intended for circulation and are used as memorabilia.,"Since the altered coins are clearly not intended for circulation and are used as memorabilia, they fall outside the scope of illegal defacement.",,,,,
+R001,C15,Penny elongating machines are widely permitted at tourist sites.,"such devices are widely permitted at landmarks, museums, and tourist sites",,,,,
+R002,C2,U.S. law does not prohibit every alteration of a coin.,U.S. law does not prohibit every alteration of a coin.,,,,,
+R002,C12,The penny produced by an elongating machine is usually kept as a collectible rather than returned to circulation.,is usually kept as a collectible rather than returned to circulation.,,,,,
+R002,C13,Purpose and intent are the key distinction between generally permitted souvenir coin alteration and potentially illegal currency alteration.,"Thus, the key distinction is purpose and intent: making souvenir art is generally permitted, while altering currency to deceive someone, profit fraudulently, or continue using it as unaltered money may be illegal.",,,,,
+R002,C17,Altering currency to continue using it as unaltered money may be illegal.,"altering currency to deceive someone, profit fraudulently, or continue using it as unaltered money may be illegal.",,,,,

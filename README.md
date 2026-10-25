@@ -79,7 +79,7 @@ S 比例 = S / N；C 比例 = C / N；U 比例 = U / N
 
 现有代码是之前的研究方案：`config.json` 只把 DeepSeek `deepseek-flash` 接为**生成器**，[评测命令](ragstudy/cli.py) 目前只接受 `gpt-5.6-luna` 和 `gpt-6-astra` 作为裁判。旧 [流水线](ragstudy/pipeline.py) 默认每题四种证据条件、三轮对话，不能直接运行本项目的 Qwen3 / `gpt-5.6-sol` 生成与 `gpt-6.1-sol` 评测。已有 [三题试跑](HANDOFF_2026-10-12.zh-CN.md) 只用于检查流程和判断 C 是否稀少，不当作新的对比结果。
 
-新实验已增加 [`compare/generate.py`](compare/generate.py)（A3 已验收）和 [`compare/evaluate.py`](compare/evaluate.py)（A4 待复核）。前者读取冻结输入生成回答；后者只读取已有回答，匿名打乱后由 `gpt-6.1-sol / medium` 分两阶段拆分与判 S/C/U，校验原句和证据引文，导出逐陈述、逐回答、逐模型和同题配对统计。下一步为 A5 端到端复核，随后才进行 A6 正式运行、人工抽查与报告。
+新实验已增加 [`compare/generate.py`](compare/generate.py)（A3 已验收）和 [`compare/evaluate.py`](compare/evaluate.py)（A4 已独立复核）。前者读取冻结输入生成回答；后者只读取已有回答，匿名打乱后由 `gpt-6.1-sol / medium` 分两阶段拆分与判 S/C/U，校验原句和证据引文，导出逐陈述、逐回答、逐模型和同题配对统计。A5 已完成一题两模型的真实生成和自动评测，待独立人工复核与小组验收；之后才进行 A6 正式运行、人工抽查与报告。
 
 仅复核 A3 已有一题两回答的 A4 命令：
 
@@ -166,3 +166,5 @@ The helper revalidates saved stages, prohibits new model subprocess calls, and w
 Blind review forms and full reference context are under `arena/reviews/a5-20261022/`; keep `coordinator_key.json` separate until independent labeling is complete. Nine rows are prepared and zero human reviews are claimed. Changed reviewer forms are preserved by refusing an overwrite.
 
 See the [A5 handoff](arena/handoffs/2026-10-22-a5-offline-and-access.md) for the actual runtime findings. Both service hosts are reachable, but the configured Qwen route requires an API key and the nested Codex CLI returned an authentication-refresh 401. The current chat's model access does not establish access for a separate CLI process. Continue A5 in a verified working environment before starting A6.
+
+On 2026-10-25, the Windows checkout verified both specified Codex models with tiny tool-disabled calls after forwarding the required runtime environment through an allowlist. The refreshed cache-only replay under `compare/evaluations/a5-cache-replay-20261025-v2/` exactly matches the saved one-topic report with zero model subprocess calls. A local `DASHSCOPE_API_KEY` binding was then configured and a fresh paired A5 trial ran on the preselected `alce_eli5_750` topic. Its [automated report](compare/evaluations/a5-live-alce_eli5_750-v1/REPORT.md) covers two completed answers and 35 claims (S=30, C=0, U=5), with no failed stages. These are one-topic trial labels, not formal findings or human validation. See the [live A5 handoff](arena/handoffs/2026-10-25-a5-live-trial.md).

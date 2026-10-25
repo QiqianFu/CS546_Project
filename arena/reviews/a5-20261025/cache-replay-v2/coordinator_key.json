@@ -1,0 +1,73 @@
+{
+  "visibility": "Coordinator only; do not show before independent labeling",
+  "sampling": "seed 546; ceil(20% of each answer's claims); no label-dependent selection",
+  "trial_only": true,
+  "mapping": [
+    {
+      "answer_id": "R001",
+      "model_role": "weak",
+      "model": "qwen-flash"
+    },
+    {
+      "answer_id": "R002",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol"
+    }
+  ],
+  "sample": [
+    {
+      "answer_id": "R001",
+      "claim_id": "C1",
+      "automated_label": "U",
+      "automated_reason": "The references identify online product sales but do not establish subscriptions and direct-to-consumer commerce as the primary drivers of profit."
+    },
+    {
+      "answer_id": "R001",
+      "claim_id": "C2",
+      "automated_label": "U",
+      "automated_reason": "Disrupting the traditional supply chain does not establish that these companies bypass traditional retail channels."
+    },
+    {
+      "answer_id": "R001",
+      "claim_id": "C9",
+      "automated_label": "U",
+      "automated_reason": "The references do not establish strong branding as a contributor to commercial success."
+    },
+    {
+      "answer_id": "R001",
+      "claim_id": "C12",
+      "automated_label": "U",
+      "automated_reason": "The club name is said to reinforce feeling special, but building a sense of community is not established."
+    },
+    {
+      "answer_id": "R001",
+      "claim_id": "C13",
+      "automated_label": "U",
+      "automated_reason": "The references do not establish community-building through the club identity or its contribution to success."
+    },
+    {
+      "answer_id": "R002",
+      "claim_id": "C3",
+      "automated_label": "U",
+      "automated_reason": "Monthly shipments are described, but predictable recurring subscription revenue is not established."
+    },
+    {
+      "answer_id": "R002",
+      "claim_id": "C5",
+      "automated_label": "U",
+      "automated_reason": "Little variation in the buying task does not establish that razors themselves are standardized."
+    },
+    {
+      "answer_id": "R002",
+      "claim_id": "C11",
+      "automated_label": "U",
+      "automated_reason": "The references do not establish that online sales bypass traditional distributors."
+    },
+    {
+      "answer_id": "R002",
+      "claim_id": "C13",
+      "automated_label": "U",
+      "automated_reason": "Provocative content and catchy headlines are described, but marketing costs and comparative customer-acquisition efficiency are not established."
+    }
+  ]
+}

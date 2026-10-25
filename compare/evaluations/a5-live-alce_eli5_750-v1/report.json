@@ -1,0 +1,110 @@
+{
+  "scope": "Existing answers only; automated evidence-relative estimates, U is not falsehood",
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "timeout_seconds": 300,
+    "max_attempts": 3
+  },
+  "groups": [
+    {
+      "model_role": "strong",
+      "model": "gpt-5.6-sol",
+      "expected": 1,
+      "scored": 1,
+      "failed": 0,
+      "missing": 0,
+      "zero_claim_responses": 0,
+      "claims": 18,
+      "S": 14,
+      "C": 0,
+      "U": 4,
+      "support_rate": 0.7777777777777778,
+      "contradiction_rate": 0.0,
+      "unverified_rate": 0.2222222222222222,
+      "mean_supported": 14,
+      "mean_claims": 18,
+      "mean_words_scored": 128,
+      "mean_response_support_rate": 0.7777777777777778,
+      "mean_response_contradiction_rate": 0.0,
+      "mean_response_unverified_rate": 0.2222222222222222
+    },
+    {
+      "model_role": "weak",
+      "model": "qwen-flash",
+      "expected": 1,
+      "scored": 1,
+      "failed": 0,
+      "missing": 0,
+      "zero_claim_responses": 0,
+      "claims": 17,
+      "S": 16,
+      "C": 0,
+      "U": 1,
+      "support_rate": 0.9411764705882353,
+      "contradiction_rate": 0.0,
+      "unverified_rate": 0.058823529411764705,
+      "mean_supported": 16,
+      "mean_claims": 17,
+      "mean_words_scored": 117,
+      "mean_response_support_rate": 0.9411764705882353,
+      "mean_response_contradiction_rate": 0.0,
+      "mean_response_unverified_rate": 0.058823529411764705
+    }
+  ],
+  "paired_topics": [
+    {
+      "topic_id": "alce_eli5_750",
+      "both_scored": true,
+      "strong_minus_weak_support_rate": -0.1633986928104575,
+      "strong_minus_weak_contradiction_rate": null,
+      "strong_minus_weak_unverified_rate": 0.1633986928104575,
+      "strong_minus_weak_S": -2,
+      "strong_minus_weak_claims": 1,
+      "strong_minus_weak_words": 11
+    }
+  ],
+  "C_quantitative_comparison": false,
+  "responses": [
+    {
+      "answer_id": "R001",
+      "topic_id": "alce_eli5_750",
+      "model_role": "weak",
+      "model": "qwen-flash",
+      "status": "scored",
+      "claims": 17,
+      "S": 16,
+      "C": 0,
+      "U": 1,
+      "support_rate": 0.9411764705882353,
+      "contradiction_rate": 0.0,
+      "unverified_rate": 0.058823529411764705,
+      "words": 117,
+      "error": null
+    },
+    {
+      "answer_id": "R002",
+      "topic_id": "alce_eli5_750",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol",
+      "status": "scored",
+      "claims": 18,
+      "S": 14,
+      "C": 0,
+      "U": 4,
+      "support_rate": 0.7777777777777778,
+      "contradiction_rate": 0.0,
+      "unverified_rate": 0.2222222222222222,
+      "words": 128,
+      "error": null
+    }
+  ],
+  "exclusions": [],
+  "notes": [
+    "S/C/U evidence quotes are validated substrings, not semantic proof; human review remains necessary.",
+    "Rates pool claims within model; mean_response rates separately average non-null response rates.",
+    "Missing/failed responses have null counts and rates; zero-claim scored answers have zero counts and null rates.",
+    "C rate differences are null unless at least 10 C claims and 5% C overall; raw C counts/rates remain descriptive.",
+    "Pair differences only use same-topic scored partners; rates require nonzero claims on both sides."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-25",
+  "base_commit": "c750109",
+  "python": "3.12.0 (.venv)",
+  "scope": "Credential-free A5 access checks; no experimental answer or label was generated",
+  "qwen": {
+    "model": "qwen-flash",
+    "configured_key_available": false,
+    "check": "compare.generate.dashscope_key()",
+    "result": "Set DASHSCOPE_API_KEY in the environment or project .env",
+    "live_model_call_attempted": false
+  },
+  "codex": {
+    "cli_version": "0.164.0-alpha.11.1",
+    "login_status": "Logged in using ChatGPT",
+    "minimal_child_environment": "workspace routing discovery failed",
+    "allowlisted_runtime_environment": {
+      "gpt-5.6-sol": "OK; usage record present",
+      "gpt-6.1-sol": "OK; usage record present"
+    },
+    "updated_generator_path": "gpt-5.6-sol returned OK; usage record present",
+    "model_calls_were_tiny_non_experimental_smoke_checks": true,
+    "tools_and_web_disabled": true
+  },
+  "paired_a5_live_trial_completed": false,
+  "human_reviews_completed": 0
+}

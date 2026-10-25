@@ -1,0 +1,35 @@
+{
+  "source_manifest_sha256": "08952a9b97e149dc1d741ab1151179c20ace02ec6dbc5982702a6435570bde4d",
+  "topics_sha256": "4a59cf57488de93a05ef0c6ee8de2cc2166aa89741fa8b21e182cc95b7d88d24",
+  "generation_inputs_sha256": "06688f7d292d5f73eaa3ccff8adc9b66ec2f6229081c0fb3fc4d221a618f4d0e",
+  "seed": 546,
+  "hash_policy": "UTF-8 text SHA-256 after CRLF/CR normalization to LF (A2 Git portability)",
+  "selected_topics": [
+    "alce_eli5_611"
+  ],
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "timeout_seconds": 300,
+    "max_attempts": 3
+  },
+  "protocol_sha256": "2012178e21ff5f4566905a0ae1335e1ee3fc807d133e8d41c95a60d3ddab2cbd",
+  "mapping": [
+    {
+      "answer_id": "R001",
+      "topic_id": "alce_eli5_611",
+      "model_role": "weak",
+      "model": "qwen-flash",
+      "answer_sha256": "d46be6b5cdd6b9ffb83672723d44266c4cd37690b187bcce2803f2ee0c3e0b86"
+    },
+    {
+      "answer_id": "R002",
+      "topic_id": "alce_eli5_611",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol",
+      "answer_sha256": "4c587e8cc60f1b07fd7cedccb2063570c235d6b3c882c155b565907dca2b80d8"
+    }
+  ],
+  "reuse_from": "compare/evaluations/trial-20261020-v2-a4-v2",
+  "scope": "Existing answers only; automated evidence-relative estimates, U is not falsehood"
+}

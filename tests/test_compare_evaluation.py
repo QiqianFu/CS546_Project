@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 from compare.evaluate import (DECOMPOSITION, JUDGE, Judge, check_decomposition, check_judgments,
                               child_environment, evaluate, export, load_plan, text_hash)
+from compare.generate import sha256_file
 from ragstudy.clients import CallError
 from ragstudy.common import read_json, save_json
 
@@ -153,6 +154,10 @@ class ComparisonEvaluationTests(unittest.TestCase):
         before = text_hash(path)
         path.write_bytes(path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
         self.assertEqual(text_hash(path), before)
+        generation_input = self.inputs / "generation_inputs.json"
+        self.assertEqual(sha256_file(generation_input), text_hash(generation_input))
+        generation_input.write_bytes(generation_input.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+        self.assertEqual(sha256_file(generation_input), text_hash(generation_input))
         load_plan(self.run, self.inputs)
 
     def test_quote_checks_reject_fabricated_quotes_and_duplicate_claims(self):
@@ -188,8 +193,13 @@ class ComparisonEvaluationTests(unittest.TestCase):
             check_judgments(bad, claims, refs)
 
     def test_environment_does_not_inherit_api_secrets(self):
-        with patch.dict(os.environ, {"DASHSCOPE_API_KEY": "SECRET", "OPENAI_API_KEY": "SECRET", "DEEPSEEK_API_KEY": "SECRET"}):
-            self.assertNotIn("SECRET", json.dumps(child_environment()))
+        with patch.dict(os.environ, {"DASHSCOPE_API_KEY": "SECRET", "OPENAI_API_KEY": "SECRET",
+                                     "DEEPSEEK_API_KEY": "SECRET", "CODEX_APP_RUNTIME_CLI_PATH": "runtime-cli",
+                                     "HTTPS_PROXY": "https://proxy.example"}):
+            env = child_environment()
+            self.assertNotIn("SECRET", json.dumps(env))
+            self.assertEqual(env["CODEX_APP_RUNTIME_CLI_PATH"], "runtime-cli")
+            self.assertEqual(env["HTTPS_PROXY"], "https://proxy.example")
 
     def test_judge_uses_fixed_model_and_structured_schema_resumes_without_call(self):
         calls = []

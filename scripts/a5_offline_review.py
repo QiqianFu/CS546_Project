@@ -20,12 +20,21 @@ from ragstudy.cli import run_lock  # noqa: E402
 
 RUN = ROOT / "compare/outputs/trial-20261020-v2"
 CACHE = ROOT / "compare/evaluations/trial-20261020-v2-a4-v2"
-REVIEW = ROOT / "arena/reviews/a5-20261022"
+REVIEW = ROOT / "arena/reviews/a5-20261025/cache-replay-v2"
 
 
 def save(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def content_sha256(path):
+    data = path.read_bytes()
+    # Git may check text files out with CRLF on Windows. Record a portable
+    # content digest while retaining the before/after protection below.
+    if path.suffix.lower() in {".py", ".json", ".csv", ".md", ".txt"}:
+        data = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def hashes():
@@ -35,14 +44,23 @@ def hashes():
         "compare/generate.py", "compare/evaluate.py", "compare/prompts/generation.txt",
         "compare/prompts/decompose.txt", "compare/prompts/judge.txt", "ragstudy/clients.py",
         "ragstudy/common.py", "ragstudy/cli.py", "ragstudy/metrics.py"))
-    return {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in sorted(files)}
+    return {p.relative_to(ROOT).as_posix(): content_sha256(p)
+            for p in sorted(files, key=lambda path: path.relative_to(ROOT).as_posix())}
 
 
-def prepare_review():
+def prepare_review(run=None, cache=None, review=None):
     # Sample by anonymous answer, without inspecting the original labels or reasons.
-    claims = json.loads((CACHE / "claims.json").read_text(encoding="utf-8"))
-    entries, _ = load_plan(RUN, INPUTS)
+    run = RUN if run is None else Path(run)
+    cache = CACHE if cache is None else Path(cache)
+    review = REVIEW if review is None else Path(review)
+    claims = json.loads((cache / "claims.json").read_text(encoding="utf-8"))
+    entries, provenance = load_plan(run, INPUTS)
+    evaluation_manifest = json.loads((cache / "manifest.json").read_text(encoding="utf-8"))
+    mapping = [{key: entry[key] for key in ("answer_id", "topic_id", "model_role", "model", "answer_sha256")}
+               for entry in entries]
+    if (evaluation_manifest["source_manifest_sha256"] != provenance["source_manifest_sha256"]
+            or evaluation_manifest["mapping"] != mapping):
+        raise ValueError("Review source and evaluation mapping differ")
     rng = random.Random(546)
     sample = []
     for aid in sorted({c["answer_id"] for c in claims}):
@@ -51,7 +69,7 @@ def prepare_review():
     sample.sort(key=lambda c: (c["answer_id"], int(c["claim_id"][1:])))
 
     # A rerun must never replace a reviewer-completed form.
-    worksheet = REVIEW / "human_review.csv"
+    worksheet = review / "human_review.csv"
     fields = ["answer_id", "claim_id", "claim", "original_quote", "reviewer_name",
               "review_label", "evidence_document_ids", "evidence_quotes", "notes"]
     expected = [{**{k: c[k] for k in fields[:4]}, **{k: "" for k in fields[4:]}} for c in sample]
@@ -60,18 +78,18 @@ def prepare_review():
             previous = list(csv.DictReader(stream))
         if previous != expected:
             raise ValueError("Review form already contains changes; preserve it and choose a separate review revision")
-    REVIEW.mkdir(parents=True, exist_ok=True)
+    review.mkdir(parents=True, exist_ok=True)
     with worksheet.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(expected)
 
-    save(REVIEW / "human_review_context.json", {
+    save(review / "human_review_context.json", {
         "scope": "One-topic trial only; blind review preparation, no completed human reviews",
         "answers": [{"answer_id": e["answer_id"], "question": e["question"],
                      "answer": e["record"]["answer"], "reference_documents": e["references"]}
                     for e in entries]})
-    save(REVIEW / "coordinator_key.json", {
+    save(review / "coordinator_key.json", {
         "visibility": "Coordinator only; do not show before independent labeling",
         "sampling": "seed 546; ceil(20% of each answer's claims); no label-dependent selection",
         "trial_only": True,
@@ -79,10 +97,26 @@ def prepare_review():
                     for e in entries],
         "sample": [{"answer_id": c["answer_id"], "claim_id": c["claim_id"],
                     "automated_label": c["label"], "automated_reason": c["reason"]} for c in sample]})
-    instructions = """# A5 trial review materials
+    coverage = ", ".join(
+        f"{sum(c['answer_id'] == aid for c in sample)} of {sum(c['answer_id'] == aid for c in claims)} {aid} claims"
+        for aid in sorted({c["answer_id"] for c in claims}))
+    if run == RUN and cache == CACHE:
+        regenerate = "python -B scripts/a5_offline_review.py --out compare/evaluations/a5-cache-replay-20261025-v2"
+        verification_note = ("The helper prohibits model subprocess calls and aborts if an exact validated stage\n"
+                             "cache is unavailable. It uses real saved outputs, not synthetic model responses.")
+    else:
+        paths = [path.resolve().relative_to(ROOT.resolve()).as_posix()
+                 if path.resolve().is_relative_to(ROOT.resolve()) else path.as_posix()
+                 for path in (run, cache, review)]
+        regenerate = ("python -B -c \"from pathlib import Path; "
+                      "from scripts.a5_offline_review import prepare_review; "
+                      f"prepare_review(Path('{paths[0]}'), Path('{paths[1]}'), Path('{paths[2]}'))\"")
+        verification_note = ("This command reads saved answers and claims, checks their source mapping, and never\n"
+                             "starts a model. Run `python -B scripts/a5_live_checks.py` for stage and quote checks.")
+    instructions = f"""# A5 trial review materials
 
 This package prepares independent human review; it does not contain completed human judgments.
-The sample covers 5 of R001's 23 claims and 4 of R002's 18 claims. It was selected
+The sample covers {coverage}. It was selected
 with seed 546 using ceil(20%) per answer, without filtering on the automatic labels.
 This is a one-topic trial, not the formal experiment's human-review requirement.
 
@@ -104,13 +138,12 @@ helper refuses to overwrite a changed review form.
 Regenerate an untouched package from the repository root with:
 
 ```bash
-python -B scripts/a5_offline_review.py
+{regenerate}
 ```
 
-The helper prohibits model subprocess calls and aborts if an exact validated stage
-cache is unavailable. It uses real saved outputs, not synthetic model responses.
+{verification_note}
 """
-    (REVIEW / "README.md").write_text(instructions, encoding="utf-8")
+    (review / "README.md").write_text(instructions, encoding="utf-8")
     return len(sample)
 
 
@@ -129,7 +162,7 @@ def resolve_output(value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=Path("compare/evaluations/a5-cache-replay-20261022"))
+    parser.add_argument("--out", type=Path, default=Path("compare/evaluations/a5-cache-replay-20261025-v2"))
     args = parser.parse_args()
     out = resolve_output(args.out)
     before = hashes()

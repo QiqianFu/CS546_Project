@@ -1,0 +1,3 @@
+model_role,model,expected,scored,failed,missing,zero_claim_responses,claims,S,C,U,support_rate,contradiction_rate,unverified_rate,mean_supported,mean_claims,mean_words_scored,mean_response_support_rate,mean_response_contradiction_rate,mean_response_unverified_rate
+strong,gpt-5.6-sol,1,1,0,0,0,18,14,0,4,0.7777777777777778,0.0,0.2222222222222222,14,18,128,0.7777777777777778,0.0,0.2222222222222222
+weak,qwen-flash,1,1,0,0,0,17,16,0,1,0.9411764705882353,0.0,0.058823529411764705,16,17,117,0.9411764705882353,0.0,0.058823529411764705

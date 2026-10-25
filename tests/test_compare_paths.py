@@ -3,7 +3,6 @@ import json
 import re
 import tempfile
 import unittest
-from contextlib import ExitStack
 from pathlib import Path, PurePosixPath, PureWindowsPath
 from unittest.mock import patch
 
@@ -108,16 +107,21 @@ class PortableEvaluationTests(unittest.TestCase):
 
     def test_existing_cache_resumes_without_calls_or_disk_mutation(self):
         out = BASE / "trial-20261020-v2-a4-v2"
-        old = BASE / "trial-20261020-v2-a4-v1"
-        self.assertEqual(read_json(out / "manifest.json")["protocol_sha256"], protocol_hash())
-        with ExitStack() as stack:
-            stack.enter_context(patch("compare.evaluate.save_json"))
-            stack.enter_context(patch("compare.evaluate.write_csv"))
-            stack.enter_context(patch.object(Path, "write_text"))
-            calls = stack.enter_context(patch("compare.evaluate.subprocess.run", side_effect=AssertionError("No model calls")))
-            report = evaluate(ROOT / "compare/outputs/trial-20261020-v2", out, judge=Judge(reuse_from=old))
+        self.assertEqual(read_json(out / "manifest.json")["protocol_sha256"],
+                         "d2b70a4ae43581a8687553028ccd91258836cbb4094129df1357c1f21eb638e4")
+        self.assertNotEqual(read_json(out / "manifest.json")["protocol_sha256"], protocol_hash())
+        original = semantic_snapshot(out)
+        scratch = ROOT / "work"
+        scratch.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=scratch) as temporary:
+            new_out = Path(temporary) / "replay"
+            with patch("compare.evaluate.subprocess.run", side_effect=AssertionError("No model calls")) as calls:
+                report = evaluate(ROOT / "compare/outputs/trial-20261020-v2", new_out,
+                                  judge=Judge(reuse_from=out))
+                calls.assert_not_called()
             self.assertEqual(report, read_json(out / "report.json"))
-            calls.assert_not_called()
+            self.assertEqual(read_json(new_out / "manifest.json")["protocol_sha256"], protocol_hash())
+        self.assertEqual(semantic_snapshot(out), original)
         entries, _ = load_plan(ROOT / "compare/outputs/trial-20261020-v2", INPUTS)
         self.assertEqual([e["answer_id"] for e in entries], ["R001", "R002"])
 

@@ -18,7 +18,7 @@ from statistics import mean
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from compare.generate import codex_command  # noqa: E402
+from compare.generate import codex_command, codex_environment  # noqa: E402
 from ragstudy.cli import run_lock  # noqa: E402
 from ragstudy.clients import CallError, inspect_events  # noqa: E402
 from ragstudy.common import canonical, digest, identifier, now, read_json, redact, save_json, validate, ratio  # noqa: E402
@@ -149,11 +149,7 @@ def check_judgments(output, claims, references):
 
 
 def child_environment():
-    allowed = {"PATH", "HOME", "USER", "LOGNAME", "LANG", "LC_ALL", "TMPDIR", "CODEX_HOME"}
-    if os.name == "nt":
-        allowed.update({"USERPROFILE", "APPDATA", "LOCALAPPDATA", "SYSTEMROOT", "SystemRoot",
-                        "WINDIR", "TEMP", "TMP", "HOMEDRIVE", "HOMEPATH"})
-    return {k: v for k, v in os.environ.items() if k in allowed}
+    return codex_environment()
 
 
 class Judge:
