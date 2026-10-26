@@ -44,6 +44,21 @@ class ReviewAppTest(unittest.TestCase):
         for term in ("qwen", "gpt-5.6", "model_role", '"label"', "coordinator"):
             self.assertNotIn(term, text)
 
+    def test_judge_only_alce_reference_is_never_served_or_accepted(self):
+        for name in self.store.names():
+            for task in self.store.tasks(name):
+                self.assertEqual([d["id"] for d in task["reference_documents"]], ["1", "2", "3", "4", "5"])
+        self.assertNotIn("alce_reference", json.dumps([self.store.tasks(n) for n in self.store.names()]))
+        context = json.loads((self.store.review_dir / "human_review_context.json").read_text(encoding="utf-8"))
+        reference = context["answers"][0]["reference_documents"][-1]
+        self.assertEqual(reference["id"], "alce_reference")
+        key = next(t["key"] for n in self.store.names() for t in self.store.tasks(n)
+                   if t["answer_id"] == context["answers"][0]["answer_id"])
+        owner = self.store.items[key]["reviewer"]
+        with self.assertRaisesRegex(ValueError, "段落 ID"):
+            self.store.save(owner, {"key": key, "label": "S",
+                                    "evidence": [{"document_id": "alce_reference", "quote": reference["text"][:30]}]})
+
     def test_s_requires_exact_quote_from_chosen_document(self):
         task = self.first("Qiqian")
         doc = task["reference_documents"][0]

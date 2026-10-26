@@ -24,12 +24,12 @@
 
 选自己的名字，逐条判断：
 
-- 判断依据是右侧 **6 份文档**：段落 1–5（模型回答时看到的原文）和 `alce_reference`（ALCE 参考答案）。任意一份能支持陈述的完整含义就是 S，**不要只看参考答案**。
+- 判断依据**只有右侧的段落 1–5**，也就是模型回答时看到的原文。任意一段能支持陈述的完整含义就是 S。ALCE 参考答案模型没看过，人工抽查也不用，界面里不显示。
 - **S** 支持 / **C** 反驳 / **U** 无法验证（U 不代表错误）/ **放弃**（自己拿不准）。
 - 选 S 或 C 时必须填写**段落 ID** 和 **evidence quote**（该段落中的原句）：在右侧段落里选中原句，点该段落上的「用选中文字」会自动填好。原句必须能在所选段落中逐字找到，否则保存不了。选 U 或放弃时这两栏不用填。
 - 快捷键：`1` S、`2` C、`3` U、`4` 放弃，`Ctrl/⌘ + Enter` 保存。
 
-每次保存都会写入 `review/submissions/<你的名字>.json`，可以随时关掉，下次接着做。审查时**不要打开** `arena/reviews/a6-formal-20261026-v1/coordinator_key.json`，也不要看 `compare/evaluations/` 和 A6 阶段报告里的自动标签。
+每次保存都会写入 `review/submissions/<你的名字>.json`，可以随时关掉，下次接着做。审查时**不要打开** `arena/reviews/a6-formal-20261026-v1/coordinator_key.json`，也不要看 `compare/evaluations/` 和 A6 阶段报告里的自动标签；`human_review_context.json` 和 `compare/inputs/topics.json` 里的 `alce_reference` 也不要参考。
 
 ## 3. 提交
 

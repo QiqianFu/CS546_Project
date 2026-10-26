@@ -31,6 +31,9 @@ APP_DIR = Path(__file__).resolve().parent
 ASSIGNMENTS = APP_DIR / "assignments.json"
 SUBMISSIONS = APP_DIR / "submissions"
 LABELS = {"S", "C", "U", "ABSTAIN"}
+# Human reviewers judge only against what the generators saw (passages 1-5); the judge-only
+# ALCE reference is never served. See arena/DECISIONS.md, 2026-10-26.
+HIDDEN_DOCUMENTS = {"alce_reference"}
 
 
 def read_text_tolerant(path):
@@ -70,7 +73,9 @@ class ReviewStore:
             self.items[key] = {"key": key, "answer_id": row["answer_id"], "claim_id": row["claim_id"],
                                "topic_id": topic_id, "reviewer": owner[topic_id], "claim": row["claim"],
                                "original_quote": row["original_quote"], "question": answer["question"],
-                               "answer": answer["answer"], "reference_documents": answer["reference_documents"]}
+                               "answer": answer["answer"],
+                               "reference_documents": [d for d in answer["reference_documents"]
+                                                       if d["id"] not in HIDDEN_DOCUMENTS]}
         self.assignment_sha256 = sha256_text(json.dumps(self.assignment, sort_keys=True, ensure_ascii=False))
 
     def names(self):
