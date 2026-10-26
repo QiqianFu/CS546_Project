@@ -1,0 +1,77 @@
+{
+  "scope": "A6 offline preparation only; no formal generation, labels or human reviews",
+  "executor": "Zhe",
+  "relay_source": "arena/handoffs/2026-10-26-a5-consolidated.zh-CN.md",
+  "base_commit": "8f4aa309dcf0cf05211fe4a688b0858a4130b5ee",
+  "topics": [
+    "alce_eli5_611",
+    "alce_eli5_750",
+    "alce_eli5_777",
+    "alce_eli5_909",
+    "alce_eli5_512",
+    "alce_eli5_18",
+    "alce_eli5_627",
+    "alce_eli5_363"
+  ],
+  "inputs_sha256": {
+    "topics.json": "4a59cf57488de93a05ef0c6ee8de2cc2166aa89741fa8b21e182cc95b7d88d24",
+    "generation_inputs.json": "06688f7d292d5f73eaa3ccff8adc9b66ec2f6229081c0fb3fc4d221a618f4d0e"
+  },
+  "protocol_sha256": "a15bda736a8da959f421533d505fe95936d2871f80f0db87c24002ea5373de21",
+  "generation_script_sha256": "3b9423fbdcf056184af0f5dcf0bad07ffe319d890d9e7b69e14026f64b4efb82",
+  "models": {
+    "weak": {
+      "provider": "dashscope",
+      "model": "qwen-flash",
+      "url": "https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions",
+      "params": {
+        "enable_thinking": false,
+        "temperature": 0,
+        "seed": 546,
+        "max_tokens": 400
+      },
+      "timeout_seconds": 120
+    },
+    "strong": {
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "low",
+      "timeout_seconds": 300
+    }
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "timeout_seconds": 300,
+    "max_attempts": 3
+  },
+  "a5_saved_checks": {
+    "answers": 2,
+    "claims": 35,
+    "labels": {
+      "S": 30,
+      "C": 0,
+      "U": 5
+    },
+    "failed_stage_attempts": 0,
+    "report_sha256": "2c6d592497ffce45125478d580a387fe30edca03c832d0bb3e330d5f87a497d0",
+    "model_calls": 0
+  },
+  "planned_run": "compare/outputs/a6-main-20261026-v1",
+  "planned_evaluation": "compare/evaluations/a6-main-20261026-v1",
+  "expected_answers": 16,
+  "initial_generation_calls": 16,
+  "initial_judge_stage_calls_up_to": 32,
+  "single_pass_attempt_upper_bound": 144,
+  "authorization": "Formal paid calls require explicit confirmation before these commands are executed",
+  "commands_after_authorization_only": [
+    "python -B compare/generate.py --run compare/outputs/a6-main-20261026-v1 --topics alce_eli5_611 alce_eli5_750 alce_eli5_777 alce_eli5_909 alce_eli5_512 alce_eli5_18 alce_eli5_627 alce_eli5_363 --models weak strong",
+    "python -B compare/evaluate.py --run compare/outputs/a6-main-20261026-v1 --out compare/evaluations/a6-main-20261026-v1 --topics alce_eli5_611 alce_eli5_750 alce_eli5_777 alce_eli5_909 alce_eli5_512 alce_eli5_18 alce_eli5_627 alce_eli5_363"
+  ],
+  "notes": [
+    "Generate all 16 answers afresh; never reuse A4/A5 trial answers as formal answers.",
+    "Explicitly list all eight expected topics, so wholly missing topics are not silently omitted.",
+    "The generation script resets failed-attempt counters on a new invocation; do not retry indefinitely.",
+    "Each model requires at least 20% actual human review; blank forms and agent checks do not satisfy it."
+  ]
+}
