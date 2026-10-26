@@ -1,0 +1,3 @@
+review/*.bat text eol=crlf
+review/*.sh text eol=lf
+review/*.command text eol=lf

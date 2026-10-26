@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A6 人工抽查</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --ink: #1d2330; --muted: #5d6677; --line: #dde1e8;
+  --accent: #2f5bd3; --accent-soft: #e8eefc; --mark: #fff1a8;
+  --s: #1f8a4c; --s-soft: #e3f4ea; --c: #c2372f; --c-soft: #fbe6e4;
+  --u: #8a6a12; --u-soft: #f8f0d9; --x: #5d6677; --x-soft: #eceef2;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171d; --panel: #1c2028; --ink: #e6e9ef; --muted: #9aa3b2; --line: #2d333e;
+    --accent: #7c9cf5; --accent-soft: #232c45; --mark: #5a4d12;
+    --s: #5cc98a; --s-soft: #1b3326; --c: #f08a82; --c-soft: #3a2220;
+    --u: #e3c566; --u-soft: #352d16; --x: #a3abb9; --x-soft: #2a2f39;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: var(--panel);
+  border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; flex-wrap: wrap; }
+header h1 { font-size: 17px; margin: 0; }
+header .who { color: var(--muted); }
+header .spacer { flex: 1; }
+button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--ink); padding: 7px 14px; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+main { max-width: 1400px; margin: 0 auto; padding: 20px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+h2 { font-size: 15px; margin: 0 0 8px; color: var(--muted); font-weight: 600; }
+
+/* name picker */
+.picker { max-width: 760px; margin: 40px auto; }
+.picker .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 16px; }
+.picker .name { text-align: left; padding: 16px; }
+.picker .name b { display: block; font-size: 18px; margin-bottom: 4px; }
+.guide { margin-top: 20px; }
+.guide li { margin: 4px 0; }
+
+/* progress chips */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.chip { min-width: 72px; padding: 4px 8px; font-size: 12px; border-radius: 6px; text-align: center; }
+.chip.current { outline: 2px solid var(--accent); }
+.chip[data-label="S"] { background: var(--s-soft); color: var(--s); border-color: transparent; }
+.chip[data-label="C"] { background: var(--c-soft); color: var(--c); border-color: transparent; }
+.chip[data-label="U"] { background: var(--u-soft); color: var(--u); border-color: transparent; }
+.chip[data-label="ABSTAIN"] { background: var(--x-soft); color: var(--x); border-color: transparent; }
+.bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; width: 180px; }
+.bar > div { height: 100%; background: var(--accent); }
+
+/* workspace */
+.work { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 18px; align-items: start; }
+.left { display: flex; flex-direction: column; gap: 14px; }
+.claim { font-size: 18px; font-weight: 600; line-height: 1.45; }
+.quote { border-left: 3px solid var(--accent); padding: 4px 10px; background: var(--accent-soft); border-radius: 0 6px 6px 0; }
+details summary { cursor: pointer; color: var(--accent); }
+.answer { white-space: pre-wrap; margin-top: 8px; }
+mark { background: var(--mark); color: inherit; padding: 0 1px; border-radius: 2px; }
+.labels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.labels button { padding: 10px 6px; text-align: center; }
+.labels button b { display: block; font-size: 17px; }
+.labels button span { font-size: 12px; color: var(--muted); }
+.labels button.on[data-l="S"] { background: var(--s-soft); border-color: var(--s); color: var(--s); }
+.labels button.on[data-l="C"] { background: var(--c-soft); border-color: var(--c); color: var(--c); }
+.labels button.on[data-l="U"] { background: var(--u-soft); border-color: var(--u); color: var(--u); }
+.labels button.on[data-l="ABSTAIN"] { background: var(--x-soft); border-color: var(--x); color: var(--x); }
+label.field { display: block; margin-top: 10px; font-size: 13px; color: var(--muted); }
+select, textarea { width: 100%; font: inherit; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; margin-top: 4px; }
+textarea { min-height: 64px; resize: vertical; }
+.evidence { display: none; }
+.evidence.show { display: block; }
+.actions { display: flex; gap: 8px; justify-content: space-between; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+.error { color: var(--c); font-size: 13px; min-height: 18px; }
+.saved { color: var(--s); font-size: 13px; }
+.docs { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 74px;
+  max-height: calc(100vh - 94px); overflow: auto; padding-right: 4px; }
+.doc { padding: 12px 14px; }
+.doc.picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.doc .head { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.doc .id { font-weight: 700; background: var(--accent-soft); color: var(--accent); border-radius: 6px; padding: 1px 8px; font-size: 13px; white-space: nowrap; }
+.doc .title { font-size: 13px; color: var(--muted); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc .text { white-space: pre-wrap; font-size: 14px; }
+.doc.ref { border-style: dashed; }
+.done { max-width: 720px; margin: 40px auto; text-align: center; }
+.done h2 { font-size: 22px; color: var(--s); }
+pre.cmd { text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; }
+kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: 12px; }
+@media (max-width: 900px) {
+  .work { grid-template-columns: 1fr; }
+  .docs { position: static; max-height: none; }
+  .labels { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>A6 人工抽查</h1>
+  <span class="who" id="who"></span>
+  <span class="spacer"></span>
+  <div class="bar" id="barWrap" hidden><div id="bar"></div></div>
+  <span class="small muted" id="count"></span>
+  <button id="switch" hidden>换人</button>
+</header>
+<main id="app"></main>
+
+<script>
+const app = document.getElementById("app");
+const LABELS = [
+  ["S", "支持", "材料支持陈述的完整含义"],
+  ["C", "反驳", "材料明确与陈述冲突"],
+  ["U", "无法验证", "材料既不支持也不反驳"],
+  ["ABSTAIN", "放弃", "自己拿不准，不打分"],
+];
+const LABEL_TEXT = {S: "S", C: "C", U: "U", ABSTAIN: "放弃"};
+let state = {name: null, tasks: [], results: {}, index: 0, platform: ""};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+
+async function api(path, body) {
+  const res = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {});
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+
+function remember(name) { try { localStorage.setItem("a6-reviewer", name || ""); } catch (e) {} }
+function recalled() { try { return localStorage.getItem("a6-reviewer"); } catch (e) { return null; } }
+
+async function showPicker() {
+  state.name = null; remember("");
+  document.getElementById("who").textContent = "";
+  document.getElementById("switch").hidden = true;
+  document.getElementById("barWrap").hidden = true;
+  document.getElementById("count").textContent = "";
+  const {reviewers, platform} = await api("/api/reviewers");
+  state.platform = platform;
+  app.innerHTML = `
+    <div class="picker">
+      <div class="card">
+        <h2>请选择你的名字</h2>
+        <div class="grid">${reviewers.map(r => `
+          <button class="name" data-name="${esc(r.name)}"><b>${esc(r.name)}</b>
+            <span class="small muted">已完成 ${r.done} / ${r.total} 条 · ${r.topics.length} 道题</span></button>`).join("")}
+        </div>
+        <div class="guide small">
+          <h2 style="margin-top:18px">怎么判</h2>
+          <ul>
+            <li>判断依据是右侧的 <b>6 份文档</b>：段落 1–5（模型回答时看到的原文）和 <code>alce_reference</code>（ALCE 参考答案）。任意一份能支持陈述的完整含义就是 S，不要只看参考答案。</li>
+            <li><b>S</b> 支持：材料支持陈述的完整含义，包括限定条件和因果关系。<b>C</b> 反驳：材料明确与陈述冲突。<b>U</b> 无法验证：材料里找不到充分依据，<b>U 不代表陈述是错的</b>。</li>
+            <li>不要用自己的常识把 U 改成 S 或 C。实在拿不准就选 <b>放弃</b>。</li>
+            <li>选 S 或 C 时，在右侧文档中选中证据原文，点该文档上的「用选中文字」。</li>
+            <li>如果这条陈述拆得不对（重复、改写失真、漏了限定条件），写在「拆分问题」里。</li>
+            <li>每次点「保存」都会写入本地文件，可以随时关掉，下次继续。</li>
+          </ul>
+        </div>
+      </div>
+    </div>`;
+  app.querySelectorAll("button.name").forEach(b => b.onclick = () => openReviewer(b.dataset.name));
+}
+
+async function openReviewer(name) {
+  const data = await api("/api/tasks?name=" + encodeURIComponent(name));
+  state = {...state, name, tasks: data.tasks, results: data.results};
+  remember(name);
+  document.getElementById("who").textContent = "审查者：" + name;
+  document.getElementById("switch").hidden = false;
+  document.getElementById("barWrap").hidden = false;
+  const first = state.tasks.findIndex(t => !state.results[t.key]);
+  if (first === -1) return showDone();
+  state.index = first;
+  render();
+}
+
+function progress() {
+  const done = state.tasks.filter(t => state.results[t.key]).length;
+  document.getElementById("bar").style.width = (100 * done / state.tasks.length) + "%";
+  document.getElementById("count").textContent = `${done} / ${state.tasks.length}`;
+  return done;
+}
+
+function highlight(answer, quote) {
+  const i = answer.indexOf(quote);
+  if (i < 0) return esc(answer);
+  return esc(answer.slice(0, i)) + "<mark>" + esc(quote) + "</mark>" + esc(answer.slice(i + quote.length));
+}
+
+function render() {
+  progress();
+  const t = state.tasks[state.index];
+  const saved = state.results[t.key] || {};
+  const ev = (saved.evidence || [])[0] || {};
+  const docs = t.reference_documents;
+  app.innerHTML = `
+    <div class="chips">${state.tasks.map((x, i) => {
+      const r = state.results[x.key];
+      return `<button class="chip ${i === state.index ? "current" : ""}" data-i="${i}" data-label="${r ? r.label : ""}"
+        title="${esc(x.topic_id)}">${esc(x.key)}${r ? " · " + LABEL_TEXT[r.label] : ""}</button>`;
+    }).join("")}</div>
+    <div class="work">
+      <div class="left">
+        <div class="card">
+          <h2>第 ${state.index + 1} / ${state.tasks.length} 条 · 回答 ${esc(t.answer_id)} · 陈述 ${esc(t.claim_id)}</h2>
+          <div class="small muted">题目：${esc(t.question)}</div>
+        </div>
+        <div class="card">
+          <h2>要判断的陈述</h2>
+          <div class="claim">${esc(t.claim)}</div>
+          <h2 style="margin-top:14px">它在回答里的原句</h2>
+          <div class="quote">${esc(t.original_quote)}</div>
+          <details style="margin-top:10px"><summary>查看完整回答（原句已高亮）</summary>
+            <div class="answer">${highlight(t.answer, t.original_quote)}</div></details>
+        </div>
+        <div class="card">
+          <h2>你的判断</h2>
+          <div class="labels">${LABELS.map(([l, n, d]) => `
+            <button data-l="${l}" class="${saved.label === l ? "on" : ""}" title="${d}">
+              <b>${l === "ABSTAIN" ? "放弃" : l}</b><span>${l === "ABSTAIN" ? d : n}</span></button>`).join("")}
+          </div>
+          <div class="evidence ${saved.label === "S" || saved.label === "C" ? "show" : ""}" id="evidence">
+            <label class="field">证据所在文档
+              <select id="doc"><option value="">请选择</option>${docs.map(d =>
+                `<option value="${esc(d.id)}" ${ev.document_id === d.id ? "selected" : ""}>${esc(d.id)}${d.id === "alce_reference" ? "（ALCE 参考答案）" : "（段落）"}</option>`).join("")}</select></label>
+            <label class="field">证据原文（必须能在该文档中逐字找到；可在右侧选中文字后点「用选中文字」）
+              <textarea id="quote">${esc(ev.quote || "")}</textarea></label>
+          </div>
+          <label class="field">拆分问题（可选：重复、改写失真、漏了限定条件、不是事实陈述等）
+            <textarea id="split">${esc(saved.split_issue || "")}</textarea></label>
+          <label class="field">备注（可选）
+            <textarea id="notes">${esc(saved.notes || "")}</textarea></label>
+          <div class="error" id="err"></div>
+          <div class="actions">
+            <button id="prev" ${state.index === 0 ? "disabled" : ""}>← 上一条</button>
+            <span class="saved" id="ok">${saved.saved_at ? "已保存" : ""}</span>
+            <button class="primary" id="save">保存并下一条 →</button>
+          </div>
+          <div class="small muted" style="margin-top:8px">快捷键：<kbd>1</kbd> S <kbd>2</kbd> C <kbd>3</kbd> U <kbd>4</kbd> 放弃 <kbd>Ctrl/⌘ + Enter</kbd> 保存</div>
+        </div>
+      </div>
+      <div class="docs">
+        <div class="small muted">参考材料：6 份文档都可以作为依据。</div>
+        ${docs.map(d => `
+          <div class="card doc ${d.id === "alce_reference" ? "ref" : ""} ${ev.document_id === d.id ? "picked" : ""}" data-doc="${esc(d.id)}">
+            <div class="head"><span class="id">${d.id === "alce_reference" ? "alce_reference" : "段落 " + esc(d.id)}</span>
+              <span class="title" title="${esc(d.title || "")}">${esc(d.title || "ALCE 参考答案与 claims")}</span>
+              <button class="small use" data-doc="${esc(d.id)}">用选中文字</button></div>
+            <div class="text">${esc(d.text)}</div>
+          </div>`).join("")}
+      </div>
+    </div>`;
+
+  let label = saved.label || null;
+  const evBox = document.getElementById("evidence");
+  const setLabel = l => {
+    label = l;
+    app.querySelectorAll(".labels button").forEach(b => b.classList.toggle("on", b.dataset.l === l));
+    evBox.classList.toggle("show", l === "S" || l === "C");
+    document.getElementById("err").textContent = "";
+  };
+  app.querySelectorAll(".labels button").forEach(b => b.onclick = () => setLabel(b.dataset.l));
+  app.querySelectorAll(".chip").forEach(b => b.onclick = () => { state.index = +b.dataset.i; render(); });
+  const pick = id => app.querySelectorAll(".doc").forEach(d => d.classList.toggle("picked", d.dataset.doc === id));
+  document.getElementById("doc").onchange = e => pick(e.target.value);
+  app.querySelectorAll("button.use").forEach(b => b.onclick = () => {
+    const sel = window.getSelection();
+    const docEl = b.closest(".doc");
+    const text = sel ? sel.toString().trim() : "";
+    if (!text || !docEl.contains(sel.anchorNode)) {
+      document.getElementById("err").textContent = "请先在这份文档的正文里选中证据文字，再点「用选中文字」。";
+      return;
+    }
+    if (label !== "S" && label !== "C") setLabel("S");
+    document.getElementById("doc").value = b.dataset.doc;
+    document.getElementById("quote").value = text;
+    pick(b.dataset.doc);
+  });
+  document.getElementById("prev").onclick = () => { state.index--; render(); };
+  const save = async () => {
+    const err = document.getElementById("err");
+    if (!label) { err.textContent = "请先选择 S、C、U 或放弃。"; return; }
+    const payload = {name: state.name, key: t.key, label,
+      evidence: [{document_id: document.getElementById("doc").value, quote: document.getElementById("quote").value}],
+      split_issue: document.getElementById("split").value, notes: document.getElementById("notes").value};
+    try {
+      const {result} = await api("/api/save", payload);
+      state.results[t.key] = result;
+    } catch (e) { err.textContent = e.message; return; }
+    const next = state.tasks.findIndex((x, i) => i > state.index && !state.results[x.key]);
+    const anyLeft = state.tasks.findIndex(x => !state.results[x.key]);
+    if (anyLeft === -1) return showDone();
+    state.index = next !== -1 ? next : anyLeft;
+    render();
+    window.scrollTo(0, 0);
+  };
+  document.getElementById("save").onclick = save;
+  if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+  document.onkeydown = e => {
+    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); save(); return; }
+    if (/^(TEXTAREA|SELECT|INPUT)$/.test(document.activeElement.tagName)) return;
+    const m = {"1": "S", "2": "C", "3": "U", "4": "ABSTAIN"}[e.key];
+    if (m) setLabel(m);
+  };
+}
+
+function showDone() {
+  progress();
+  document.onkeydown = null;
+  const n = state.name;
+  const counts = {};
+  Object.values(state.results).forEach(r => counts[r.label] = (counts[r.label] || 0) + 1);
+  const win = state.platform.startsWith("win");
+  app.innerHTML = `
+    <div class="done card">
+      <h2>答题完成 🎉</h2>
+      <p>你已完成全部 ${state.tasks.length} 条：S ${counts.S || 0}、C ${counts.C || 0}、U ${counts.U || 0}、放弃 ${counts.ABSTAIN || 0}。<br>
+        结果已保存在 <code>review/submissions/${esc(n)}.json</code>。</p>
+      <p><b>请使用以下指令提交：</b></p>
+      ${win ? "" : `<p class="small muted">macOS：在终端中运行（也可以双击 <code>review/submit_review.command</code> 后输入名字）</p>
+      <pre class="cmd">review/submit_review.sh ${esc(n)}</pre>`}
+      <p class="small muted">Windows：在项目文件夹的命令提示符中运行（也可以双击 <code>review\\submit_review.bat</code> 后输入名字）</p>
+      <pre class="cmd">review\\submit_review.bat ${esc(n)}</pre>
+      ${win ? `<p class="small muted">macOS / Linux：</p><pre class="cmd">review/submit_review.sh ${esc(n)}</pre>` : ""}
+      <p class="small muted">提交会把你的结果文件提交并推送到 GitHub。提交前还可以返回修改。</p>
+      <button id="back">返回检查我的判断</button>
+    </div>`;
+  document.getElementById("back").onclick = () => { state.index = 0; render(); };
+}
+
+document.getElementById("switch").onclick = showPicker;
+(async () => {
+  const name = recalled();
+  try {
+    if (name) {
+      const {reviewers, platform} = await api("/api/reviewers");
+      state.platform = platform;
+      if (reviewers.some(r => r.name === name)) return openReviewer(name);
+    }
+  } catch (e) {}
+  showPicker();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "review_set": "a6-formal-20261026-v1",
+  "rule": "Split the 65 sampled claims by topic so each reviewer reads one set of reference documents per topic and sees both models' answers for it. Pairs chosen to balance rows (17/16/16/16). Yuqing keeps alce_eli5_611 because she had already reviewed R001 there. No reviewer is assigned a topic based on automated labels; none of the claims quoted in REPORT.md is in the sample.",
+  "reviewers": {
+    "Yuqing": ["alce_eli5_611", "alce_eli5_777"],
+    "Qiqian": ["alce_eli5_18", "alce_eli5_512"],
+    "Chengwei": ["alce_eli5_363", "alce_eli5_627"],
+    "Zhe": ["alce_eli5_750", "alce_eli5_909"]
+  }
+}

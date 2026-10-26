@@ -2,7 +2,7 @@
 
 Last updated: 2026-10-26. Team members take turns; task ownership is not fixed.
 
-**当前接力棒：已释放；A6 待人工抽查。** Zhe 于 2026-10-26 完成离线准备；用户随后在本任务要求开始 A6，Yuqing (Codex) 完成八题正式生成、统一自动评测、结构核验、配对统计和[阶段报告](../reports/a6-formal-20261026/REPORT.md)。两模型各 8/8 条回答完成自动评分，正式盲审包抽取 65 条陈述（Qwen 33/143、Sol 32/141）。用户决定等与组员分工后再做人工抽查；目前人工判断为 0。A6 保持`待复核`，不标已完成。见[A6 合并交接](handoffs/2026-10-26-a6-consolidated.zh-CN.md)。
+**当前接力棒：A6 人工抽查进行中（四人并行）。** 自动部分已完成，见[阶段报告](../reports/a6-formal-20261026/REPORT.md)。2026-10-26 Qiqian（Claude Code）按题目把 65 条抽查分给 Yuqing、Qiqian、Chengwei、Zhe 四人（16/17/16/16），并提供本地[人工抽查界面](../review/README.md)；各人填写后用提交指令推送 `review/submissions/<名字>.json`。目前完成 2/65（Yuqing 迁移的 R001 两条）。四份结果齐后再做人机对比并验收 A6，A6 保持`待复核`。见[A6 合并交接](handoffs/2026-10-26-a6-consolidated.zh-CN.md)。
 
 | ID | 任务 | 状态 | 本轮执行者 / 开始时间 | 完成验收条件 | 最新交接 |
 |---|---|---|---|---|---|

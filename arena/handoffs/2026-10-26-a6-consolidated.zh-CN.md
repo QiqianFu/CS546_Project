@@ -49,7 +49,7 @@ git diff --check
 
 ## 交给下一位组员
 
-- **下一步第一件事：**等组员分工后，将 [`human_review.csv`](../reviews/a6-formal-20261026-v1/human_review.csv) 和 [`human_review_context.json`](../reviews/a6-formal-20261026-v1/human_review_context.json) 交给审查者，先独立填写至少现有 65 行，并检查完整回答有无遗漏/重复拆分；填写完成前不要打开协调者 `coordinator_key.json`。之后对照自动标签单独记录分歧，补充阶段报告与 A6 验收记录。用户明确允许暂缓这一步。
-- 当前待办：人工 S/C/U 与拆分审查 0/65，分歧记录和可靠性结论尚无；因此 A6 保持待复核，不标已完成。自动主表保持原始标签，不悄悄替换。
+- **下一步第一件事（2026-10-26 更新）：**四人各自运行 `review/start_review.command`（macOS）或 `review\start_review.bat`（Windows），在[人工抽查界面](../../review/README.md)里完成分到的陈述，再用界面给出的提交指令推送 `review/submissions/<名字>.json`。分配：Yuqing 611/777、Qiqian 18/512、Chengwei 363/627、Zhe 750/909。判断依据是段落 1–5 加 `alce_reference` 共 6 份文档；可选「放弃」。填写完成前不要打开 `coordinator_key.json`。
+- 当前待办：人工 S/C/U 与拆分审查 2/65（Yuqing 的 R001/C1、C2 已从旧 CSV 迁移到 `review/submissions/Yuqing.json`）；四份结果齐后需要写一个人机对比脚本（读 `review/submissions/*.json` 与 `coordinator_key.json`，算一致率与混淆表，「放弃」不计入分母）。分歧记录和可靠性结论尚无；因此 A6 保持待复核，不标已完成。自动主表保持原始标签，不悄悄替换。
 - 所需输入与哈希：见上文 v2 生成 manifest、评测 manifest、`report.json`、空白审查表；正式非秘密产物已纳入本轮 `main` 提交，组员从同步后的 `main` 获取。被忽略的 `work/a6-temp/` 只存测试与临时文件，无须跨电脑移交；`.env` 与 API key 未放入 Arena，也不移交。继续运行模型需由执行者自行配置授权访问。
 - 下一项仍为 A6 的人工抽查与最终验收，条件是八题配对结果、抽查记录、S/C/U 表、复现信息与结论全部齐全。

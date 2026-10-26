@@ -1,0 +1,33 @@
+{
+  "assignment_sha256": "5e665020f157b535aa7de8534e0c6ff5ef8591aeb32bcc53449e54a8b9982146",
+  "results": {
+    "R001/C1": {
+      "answer_id": "R001",
+      "claim_id": "C1",
+      "evidence": [],
+      "label": "U",
+      "migrated_from": "arena/reviews/a6-formal-20261026-v1/human_review.csv (commit fd6fcbe)",
+      "notes": "",
+      "saved_at": "2026-10-26T20:33:01+00:00",
+      "split_issue": ""
+    },
+    "R001/C2": {
+      "answer_id": "R001",
+      "claim_id": "C2",
+      "evidence": [
+        {
+          "document_id": "4",
+          "quote": "That the company is called a “club” reinforces this. Which is why ventures such as Dollar Shave Club are so effectively disrupting the traditional manufacturing supply chain. With its monthly shipments, Dollar Shave Club is merely delivering into men’s hands the convenience they had already wanted."
+        }
+      ],
+      "label": "S",
+      "migrated_from": "arena/reviews/a6-formal-20261026-v1/human_review.csv (commit fd6fcbe)",
+      "notes": "",
+      "saved_at": "2026-10-26T20:33:01+00:00",
+      "split_issue": ""
+    }
+  },
+  "review_set": "a6-formal-20261026-v1",
+  "reviewer": "Yuqing",
+  "updated_at": "2026-10-26T20:33:01+00:00"
+}

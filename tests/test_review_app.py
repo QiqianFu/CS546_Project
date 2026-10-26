@@ -1,0 +1,113 @@
+import json
+import shutil
+import sys
+import tempfile
+import threading
+import unittest
+import urllib.request
+from collections import Counter
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "review"))
+import server  # noqa: E402
+
+
+class ReviewAppTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.store = server.ReviewStore(submissions=self.tmp)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def first(self, name):
+        return self.store.tasks(name)[0]
+
+    def test_assignment_covers_every_sampled_claim_once(self):
+        assigned = [t["key"] for n in self.store.names() for t in self.store.tasks(n)]
+        self.assertEqual(len(assigned), 65)
+        self.assertEqual(len(set(assigned)), 65)
+        self.assertEqual(set(assigned), set(self.store.items))
+        sizes = sorted(len(self.store.tasks(n)) for n in self.store.names())
+        self.assertLessEqual(sizes[-1] - sizes[0], 1)
+
+    def test_each_reviewer_sees_both_answers_of_their_topics(self):
+        for name in self.store.names():
+            answers = Counter((t["topic_id"], t["answer_id"]) for t in self.store.tasks(name))
+            per_topic = Counter(topic for topic, _ in answers)
+            self.assertTrue(all(count == 2 for count in per_topic.values()), name)
+
+    def test_reviewer_materials_never_include_automated_labels_or_identity(self):
+        text = json.dumps([self.store.tasks(n) for n in self.store.names()]).lower()
+        for term in ("qwen", "gpt-5.6", "model_role", '"label"', "coordinator"):
+            self.assertNotIn(term, text)
+
+    def test_s_requires_exact_quote_from_chosen_document(self):
+        task = self.first("Qiqian")
+        doc = task["reference_documents"][0]
+        with self.assertRaisesRegex(ValueError, "证据"):
+            self.store.save("Qiqian", {"key": task["key"], "label": "S", "evidence": []})
+        with self.assertRaisesRegex(ValueError, "逐字"):
+            self.store.save("Qiqian", {"key": task["key"], "label": "S",
+                                       "evidence": [{"document_id": doc["id"], "quote": "not in the document xyz"}]})
+        saved = self.store.save("Qiqian", {"key": task["key"], "label": "S",
+                                           "evidence": [{"document_id": doc["id"], "quote": doc["text"][:40]}]})
+        self.assertEqual(saved["label"], "S")
+        data = json.loads(self.store.path("Qiqian").read_text(encoding="utf-8"))
+        self.assertEqual(data["results"][task["key"]]["evidence"][0]["document_id"], doc["id"])
+
+    def test_abstain_and_u_need_no_evidence_and_drop_stray_evidence(self):
+        task = self.first("Zhe")
+        doc = task["reference_documents"][0]
+        saved = self.store.save("Zhe", {"key": task["key"], "label": "ABSTAIN",
+                                        "evidence": [{"document_id": doc["id"], "quote": doc["text"][:20]}],
+                                        "notes": "拿不准"})
+        self.assertEqual(saved["evidence"], [])
+        self.assertEqual(saved["notes"], "拿不准")
+        self.assertEqual(self.store.save("Zhe", {"key": task["key"], "label": "U"})["label"], "U")
+
+    def test_cannot_save_unknown_label_or_someone_elses_claim(self):
+        task = self.first("Chengwei")
+        with self.assertRaises(ValueError):
+            self.store.save("Chengwei", {"key": task["key"], "label": "maybe"})
+        with self.assertRaisesRegex(ValueError, "分配"):
+            self.store.save("Zhe", {"key": task["key"], "label": "U"})
+
+    def test_tolerant_reader_handles_excel_windows_1252_line(self):
+        path = self.tmp / "mixed.csv"
+        path.write_bytes("a,b\n“utf8”,x\n".encode("utf-8") + b"\x93cp1252\x94,y\n")
+        self.assertEqual(server.read_text_tolerant(path).splitlines()[2], "“cp1252”,y")
+
+    def test_http_api_saves_and_refuses_cross_origin(self):
+        httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.make_handler(self.store))
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        base = f"http://127.0.0.1:{httpd.server_address[1]}"
+        try:
+            with urllib.request.urlopen(base + "/") as resp:
+                page = resp.read().decode("utf-8")
+            self.assertIn("A6 人工抽查", page)
+            with urllib.request.urlopen(base + "/api/tasks?name=Yuqing") as resp:
+                tasks = json.load(resp)["tasks"]
+            body = json.dumps({"name": "Yuqing", "key": tasks[0]["key"], "label": "U"}).encode()
+            with urllib.request.urlopen(urllib.request.Request(base + "/api/save", body,
+                                                               {"Content-Type": "application/json"})) as resp:
+                self.assertEqual(json.load(resp)["result"]["label"], "U")
+            evil = urllib.request.Request(base + "/api/save", body, {"Content-Type": "application/json",
+                                                                       "Origin": "http://evil.example"})
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                urllib.request.urlopen(evil)
+            self.assertEqual(ctx.exception.code, 403)
+            ctx.exception.close()
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                urllib.request.urlopen(base + "/coordinator_key.json")
+            self.assertEqual(ctx.exception.code, 404)
+            ctx.exception.close()
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+
+
+if __name__ == "__main__":
+    unittest.main()

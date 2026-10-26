@@ -142,6 +142,10 @@ Gold labels、解释及正确/错误 counterpart 不发送给裁判；HaluEval �
 
 历史设计与复核材料见 [评测修复计划](EVALUATION_FIX_PLAN.zh-CN.md)、[三题试跑交接](HANDOFF_2026-10-12.zh-CN.md)、[12 段对话正文](reports/pilot-alce3-20261012/DIALOGUES.md)和[历史实现状态](IMPLEMENTATION_STATUS.md)。
 
+## A6 人工抽查
+
+四位组员用本地界面完成 65 条人工抽查，启动、打分和提交方法见 [review/README.md](review/README.md)。
+
 ## Arena 接力协作
 
 四位组员通过 [Agent Arena](arena/README.md) 轮流接力，不预先固定分工。每轮从 [进度表](arena/PROGRESS.md) 领取一个可执行任务，先核验上轮产物，完成后按 [交接模板](arena/handoffs/TEMPLATE.md) 留下文件、检查结果和下一步；影响实验协议的决定记入 [决策记录](arena/DECISIONS.md)。
