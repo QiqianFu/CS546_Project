@@ -47,7 +47,7 @@ class ReviewAppTest(unittest.TestCase):
     def test_s_requires_exact_quote_from_chosen_document(self):
         task = self.first("Qiqian")
         doc = task["reference_documents"][0]
-        with self.assertRaisesRegex(ValueError, "证据"):
+        with self.assertRaisesRegex(ValueError, "段落 ID"):
             self.store.save("Qiqian", {"key": task["key"], "label": "S", "evidence": []})
         with self.assertRaisesRegex(ValueError, "逐字"):
             self.store.save("Qiqian", {"key": task["key"], "label": "S",

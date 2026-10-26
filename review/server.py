@@ -117,12 +117,12 @@ class ReviewStore:
                 continue
             docs = {d["id"]: d for d in item["reference_documents"]}
             if doc_id not in docs:
-                raise ValueError("请选择证据所在的文档")
+                raise ValueError("请选择段落 ID")
             if not quote or not (quote in docs[doc_id]["text"] or quote in docs[doc_id].get("title", "")):
-                raise ValueError(f"证据原文必须能在文档 {doc_id} 中逐字找到")
+                raise ValueError(f"evidence quote 必须是段落 {doc_id} 中的原句（逐字一致）")
             evidence.append({"document_id": doc_id, "quote": quote})
         if label in {"S", "C"} and not evidence:
-            raise ValueError("S 或 C 需要至少一条证据：选择文档并填入逐字原文")
+            raise ValueError("选 S 或 C 时必须填写段落 ID 和 evidence quote")
         return {"answer_id": item["answer_id"], "claim_id": item["claim_id"], "label": label,
                 "evidence": evidence if label in {"S", "C"} else [],
                 "split_issue": (payload.get("split_issue") or "").strip(),
