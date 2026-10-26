@@ -1,0 +1,210 @@
+{
+  "fingerprint": "eb3253c5ae951f7893c23b073ca78946c9781ab76686723bbc1713002860bf6a",
+  "output": {
+    "judgments": [
+      {
+        "id": "C1",
+        "label": "U",
+        "reason": "The references describe Napoleon's military abilities but do not establish their contribution to his rise.",
+        "evidence": []
+      },
+      {
+        "id": "C2",
+        "label": "U",
+        "reason": "The references do not establish ambition as a cause of Napoleon's rise.",
+        "evidence": []
+      },
+      {
+        "id": "C3",
+        "label": "U",
+        "reason": "The references do not establish that post-revolutionary political instability contributed to his rise.",
+        "evidence": []
+      },
+      {
+        "id": "C4",
+        "label": "S",
+        "reason": "The reference explicitly connects his propaganda to his rise to power.",
+        "evidence": [
+          {
+            "document_id": "3",
+            "quote": "Napoleon's masterful use of propaganda contributed to his rise to power"
+          }
+        ]
+      },
+      {
+        "id": "C5",
+        "label": "U",
+        "reason": "The references do not establish that victories and promises of order enabled his seizure of power.",
+        "evidence": []
+      },
+      {
+        "id": "C6",
+        "label": "U",
+        "reason": "Reforms are mentioned, but their causal connection to victories and promises of order is not established.",
+        "evidence": []
+      },
+      {
+        "id": "C7",
+        "label": "U",
+        "reason": "The references do not establish his self-coronation or the claimed causes enabling it.",
+        "evidence": []
+      },
+      {
+        "id": "C8",
+        "label": "U",
+        "reason": "Economic damage is discussed, but military overstretch as a cause of his fall is not established.",
+        "evidence": []
+      },
+      {
+        "id": "C9",
+        "label": "U",
+        "reason": "The invasion of Russia is mentioned only as a video topic; its devastation and contribution to his fall are not established.",
+        "evidence": []
+      },
+      {
+        "id": "C10",
+        "label": "U",
+        "reason": "The references mention coalitions but do not establish his defeat in 1814.",
+        "evidence": []
+      },
+      {
+        "id": "C11",
+        "label": "U",
+        "reason": "The references do not establish the Waterloo defeat or its contribution to his fall.",
+        "evidence": []
+      },
+      {
+        "id": "C12",
+        "label": "S",
+        "reason": "The references identify beneficial, lasting religious reforms.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "His religious policy emancipated Protestants to an equal status with Catholics, and the Concordat of 1801 contained principles workable enough for France for the next one hundred years."
+          }
+        ]
+      },
+      {
+        "id": "C13",
+        "label": "S",
+        "reason": "The references describe lasting economic damage associated with his wars.",
+        "evidence": [
+          {
+            "document_id": "3",
+            "quote": "He can be viewed as the man who set back European economic life for a generation by the dislocating impact of his wars."
+          }
+        ]
+      },
+      {
+        "id": "C14",
+        "label": "U",
+        "reason": "The references mention reforms but not strengthened centralized administration.",
+        "evidence": []
+      },
+      {
+        "id": "C15",
+        "label": "U",
+        "reason": "The Concordat's workable principles are noted, but stabilization of relations with the Catholic Church is not established.",
+        "evidence": []
+      },
+      {
+        "id": "C16",
+        "label": "U",
+        "reason": "The references mention the Code's European adoption but do not establish its creation by Napoleon in France.",
+        "evidence": []
+      },
+      {
+        "id": "C17",
+        "label": "U",
+        "reason": "The references do not describe the Napoleonic Code's provisions concerning legal equality.",
+        "evidence": []
+      },
+      {
+        "id": "C18",
+        "label": "S",
+        "reason": "Adoption throughout much of Europe establishes its European influence.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "The Napoleonic Code was adopted throughout much of Europe"
+          }
+        ]
+      },
+      {
+        "id": "C19",
+        "label": "U",
+        "reason": "The references do not establish the scale of human losses from his wars.",
+        "evidence": []
+      },
+      {
+        "id": "C20",
+        "label": "S",
+        "reason": "The reference describes extensive, long-lasting economic damage from his wars.",
+        "evidence": [
+          {
+            "document_id": "3",
+            "quote": "He can be viewed as the man who set back European economic life for a generation by the dislocating impact of his wars."
+          }
+        ]
+      },
+      {
+        "id": "C21",
+        "label": "S",
+        "reason": "The reference describes his wars as exporting the Revolution to Europe.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "the wars he fought as having served to export the Revolution to the rest of Europe"
+          }
+        ]
+      },
+      {
+        "id": "C22",
+        "label": "S",
+        "reason": "Military reorganization is identified among changes following the Napoleonic Wars.",
+        "evidence": [
+          {
+            "document_id": "4",
+            "quote": "including upheavals following the Napoleonic Wars, the redrawing of the map of Europe through the Second Treaty of Paris, the rise of new concepts of nationalism and the reorganization in military forces."
+          }
+        ]
+      },
+      {
+        "id": "C23",
+        "label": "S",
+        "reason": "The reference links the aftermath of the wars to redrawing Europe's map.",
+        "evidence": [
+          {
+            "document_id": "4",
+            "quote": "including upheavals following the Napoleonic Wars, the redrawing of the map of Europe through the Second Treaty of Paris"
+          }
+        ]
+      },
+      {
+        "id": "C24",
+        "label": "U",
+        "reason": "The references associate the wars with new nationalism, but only tentatively connect Napoleonic rule to national developments specifically in Germany and Italy.",
+        "evidence": []
+      },
+      {
+        "id": "C25",
+        "label": "U",
+        "reason": "The reference says unification movements may have been precipitated by Napoleonic rule, rather than establishing the claimed causal connection.",
+        "evidence": []
+      }
+    ]
+  },
+  "at": "2026-10-26T17:13:46.252059+00:00",
+  "usage": [
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 7267,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1300,
+        "reasoning_output_tokens": 236
+      }
+    }
+  ]
+}

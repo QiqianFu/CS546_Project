@@ -1,0 +1,112 @@
+{
+  "fingerprint": "d1759a24df29fb05ffbe430fa2c849dc1e690ec48ff7c6f0701d2db2395d34d0",
+  "output": {
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Windows Registry cleaners scan registry entries.",
+        "quote": "Windows Registry cleaners scan registry entries"
+      },
+      {
+        "id": "C2",
+        "text": "Windows Registry cleaners use predefined rules to flag entries they consider obsolete, invalid, or corrupted.",
+        "quote": "use predefined rules to flag items they consider obsolete, invalid, or corrupted."
+      },
+      {
+        "id": "C3",
+        "text": "Typical targets of Windows Registry cleaners include references to files that no longer exist.",
+        "quote": "Typical targets include references to files that no longer exist"
+      },
+      {
+        "id": "C4",
+        "text": "Typical targets of Windows Registry cleaners include settings left behind by uninstalled software.",
+        "quote": "Typical targets include references to files that no longer exist, settings left behind by uninstalled software, broken links, and malformed keys."
+      },
+      {
+        "id": "C5",
+        "text": "Typical targets of Windows Registry cleaners include broken links.",
+        "quote": "Typical targets include references to files that no longer exist, settings left behind by uninstalled software, broken links, and malformed keys."
+      },
+      {
+        "id": "C6",
+        "text": "Typical targets of Windows Registry cleaners include malformed keys.",
+        "quote": "Typical targets include references to files that no longer exist, settings left behind by uninstalled software, broken links, and malformed keys."
+      },
+      {
+        "id": "C7",
+        "text": "Some Windows Registry cleaners present suspected entries to the user for approval.",
+        "quote": "Some cleaners present the suspected entries to the user for approval"
+      },
+      {
+        "id": "C8",
+        "text": "Some Windows Registry cleaners automatically delete or “repair” suspected entries.",
+        "quote": "while others automatically delete or “repair” them."
+      },
+      {
+        "id": "C9",
+        "text": "Windows Registry cleaners' judgments about entries are largely heuristic.",
+        "quote": "These judgments are largely heuristic"
+      },
+      {
+        "id": "C10",
+        "text": "A Windows Registry cleaner may infer that an entry is unnecessary because its referenced file or program cannot be found.",
+        "quote": "a cleaner may infer that an entry is unnecessary because its referenced file or program cannot be found"
+      },
+      {
+        "id": "C11",
+        "text": "A Windows Registry cleaner cannot always know whether a registry key is still needed.",
+        "quote": "it cannot always know whether the key is still needed."
+      },
+      {
+        "id": "C12",
+        "text": "Windows Registry cleaners' heuristic judgments can lead to valid entries being removed.",
+        "quote": "This can lead to valid entries being removed"
+      },
+      {
+        "id": "C13",
+        "text": "Removal of valid registry entries by Windows Registry cleaners can cause system problems.",
+        "quote": "This can lead to valid entries being removed and cause system problems."
+      },
+      {
+        "id": "C14",
+        "text": "Microsoft considers registry cleaners unnecessary.",
+        "quote": "Microsoft therefore considers registry cleaners unnecessary"
+      },
+      {
+        "id": "C15",
+        "text": "Microsoft does not support registry cleaners.",
+        "quote": "Microsoft therefore considers registry cleaners unnecessary, does not support them"
+      },
+      {
+        "id": "C16",
+        "text": "Microsoft warns that improper use of registry cleaners can seriously damage Windows.",
+        "quote": "warns that improper use can seriously damage Windows."
+      },
+      {
+        "id": "C17",
+        "text": "The risk of valid registry entries being removed and system problems resulting is presented as the reason for Microsoft's stance on registry cleaners.",
+        "quote": "This can lead to valid entries being removed and cause system problems. Microsoft therefore considers registry cleaners unnecessary, does not support them, and warns that improper use can seriously damage Windows."
+      },
+      {
+        "id": "C18",
+        "text": "Backing up the registry does not eliminate the risk of damage from registry cleaner use.",
+        "quote": "Backing up the registry does not eliminate this risk."
+      }
+    ],
+    "excluded": [],
+    "rationale": "Extracted asserted object-level facts, preserving qualifications, causal relationships, and disjunctions. No purely hypothetical examples or discourse-only statements required exclusion."
+  },
+  "at": "2026-10-26T16:59:40.858148+00:00",
+  "usage": [
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 5189,
+        "cached_input_tokens": 3456,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1140,
+        "reasoning_output_tokens": 176
+      }
+    }
+  ]
+}

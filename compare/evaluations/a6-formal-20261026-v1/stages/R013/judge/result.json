@@ -1,0 +1,128 @@
+{
+  "fingerprint": "be7303935a1c828c77369ecbd5eaa0c06b41b6f92fdad331e48eed154e9ff42a",
+  "output": {
+    "judgments": [
+      {
+        "id": "c1",
+        "label": "S",
+        "reason": "The references describe an ISP selectively slowing peer-networking traffic during peak hours.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "likes to slowdown any peer networking activity during peak hours of the day"
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "label": "U",
+        "reason": "Peer-networking throttling is described, but video streaming and online gaming are not established as targeted traffic types.",
+        "evidence": []
+      },
+      {
+        "id": "c3",
+        "label": "U",
+        "reason": "The references do not establish that throttling often occurs without clear notice.",
+        "evidence": []
+      },
+      {
+        "id": "c4",
+        "label": "S",
+        "reason": "The account describes throttling reducing speeds below the paid-for rate, which was recovered using a VPN.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "my network speed is considerably faster, and consistent. I’m actually seeing the 20megabit download speeds I paid for."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "label": "S",
+        "reason": "The references explicitly state that VPN connections encrypt internet traffic.",
+        "evidence": [
+          {
+            "document_id": "1",
+            "quote": "When you access the internet through a VPN the connection is encrypted"
+          }
+        ]
+      },
+      {
+        "id": "c6",
+        "label": "S",
+        "reason": "The references describe connecting through a server operated by the VPN provider.",
+        "evidence": [
+          {
+            "document_id": "5",
+            "quote": "When using VPN you connect to a server run by your VPN provider (a “VPN server”) via an encrypted connection"
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "label": "S",
+        "reason": "The references explicitly say the ISP sees an encrypted connection to the VPN server rather than the user's activity.",
+        "evidence": [
+          {
+            "document_id": "4",
+            "quote": "Your ISP will only see a secured, encrypted connection to our VPN server. They will not be able to see what you are doing while connected to the VPN, including what websites you are visiting."
+          }
+        ]
+      },
+      {
+        "id": "c8",
+        "label": "S",
+        "reason": "The references explain that concealing content prevents the ISP from identifying when to apply content-based bandwidth controls.",
+        "evidence": [
+          {
+            "document_id": "1",
+            "quote": "VPN’s can inadvertently speed up internet connection by covering the content that you are trying to access from your ISP, meaning that they won’t know when to control the bandwidth."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "label": "U",
+        "reason": "The references describe possible speed improvements from concealing traffic types, not a general loss of the ISP's ability to throttle traffic or a guaranteed speed increase.",
+        "evidence": []
+      },
+      {
+        "id": "c10",
+        "label": "U",
+        "reason": "One account reports more consistent speeds, but the references do not establish that VPNs eliminate the ISP's ability to throttle traffic, as the claimed explanation requires.",
+        "evidence": []
+      },
+      {
+        "id": "c11",
+        "label": "U",
+        "reason": "Concealing traffic content is supported, but complete removal of the ISP's ability to throttle traffic is not.",
+        "evidence": []
+      },
+      {
+        "id": "c12",
+        "label": "U",
+        "reason": "The Skype and Spotify example is a single account; it does not establish that VPN speed improvements are especially common with these services or bandwidth-heavy applications generally.",
+        "evidence": []
+      },
+      {
+        "id": "c13",
+        "label": "U",
+        "reason": "The references describe peak-hour throttling of Skype and Spotify, but do not establish network-congestion management as its purpose.",
+        "evidence": []
+      }
+    ]
+  },
+  "at": "2026-10-26T17:11:01.801691+00:00",
+  "usage": [
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 6803,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 888,
+        "reasoning_output_tokens": 200
+      }
+    }
+  ]
+}

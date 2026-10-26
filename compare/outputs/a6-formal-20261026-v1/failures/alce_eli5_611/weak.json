@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "started": "2026-10-26T16:49:15.999502+00:00",
+    "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+  },
+  {
+    "attempt": 2,
+    "started": "2026-10-26T16:49:18.058352+00:00",
+    "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+  },
+  {
+    "attempt": 3,
+    "started": "2026-10-26T16:49:22.060838+00:00",
+    "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+  }
+]

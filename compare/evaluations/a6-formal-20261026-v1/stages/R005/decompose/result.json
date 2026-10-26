@@ -1,0 +1,127 @@
+{
+  "fingerprint": "5a2b82923dd67400efe6290f4b0474aced4f3a1015eb2cc0facaf6cf3a60d92f",
+  "output": {
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Mushy blueberries often taste sweeter because softness and sweetness develop together as the fruit ripens.",
+        "quote": "Mushy blueberries often taste sweeter because softness and sweetness develop together as the fruit ripens."
+      },
+      {
+        "id": "C2",
+        "text": "During blueberry ripening, enzymes break down pectin in the cell walls.",
+        "quote": "During ripening, enzymes break down pectin and other materials in the cell walls, making the berry soft."
+      },
+      {
+        "id": "C3",
+        "text": "During blueberry ripening, enzymes break down materials other than pectin in the cell walls.",
+        "quote": "During ripening, enzymes break down pectin and other materials in the cell walls, making the berry soft."
+      },
+      {
+        "id": "C4",
+        "text": "Enzymatic breakdown of cell-wall materials during blueberry ripening makes the berry soft.",
+        "quote": "During ripening, enzymes break down pectin and other materials in the cell walls, making the berry soft."
+      },
+      {
+        "id": "C5",
+        "text": "Sugars accumulate in blueberries during ripening.",
+        "quote": "Meanwhile, sugars accumulate while tart organic acids decline, so the sugar-to-acid ratio rises."
+      },
+      {
+        "id": "C6",
+        "text": "Tart organic acids decline in blueberries during ripening.",
+        "quote": "Meanwhile, sugars accumulate while tart organic acids decline, so the sugar-to-acid ratio rises."
+      },
+      {
+        "id": "C7",
+        "text": "Sugar accumulation and declining organic acids cause the sugar-to-acid ratio in blueberries to rise during ripening.",
+        "quote": "Meanwhile, sugars accumulate while tart organic acids decline, so the sugar-to-acid ratio rises."
+      },
+      {
+        "id": "C8",
+        "text": "Lower acidity can make a blueberry taste markedly sweeter even if its actual sugar content has changed only modestly.",
+        "quote": "The lower acidity can make the berry taste markedly sweeter even if its actual sugar content has changed only modestly."
+      },
+      {
+        "id": "C9",
+        "text": "Softer blueberry tissues rupture easily during chewing.",
+        "quote": "Softer tissues also rupture easily during chewing, releasing juice, sugars, and aroma compounds more quickly and intensifying the perception of sweetness."
+      },
+      {
+        "id": "C10",
+        "text": "Easy rupture of softer blueberry tissues during chewing releases juice more quickly.",
+        "quote": "Softer tissues also rupture easily during chewing, releasing juice, sugars, and aroma compounds more quickly and intensifying the perception of sweetness."
+      },
+      {
+        "id": "C11",
+        "text": "Easy rupture of softer blueberry tissues during chewing releases sugars more quickly.",
+        "quote": "Softer tissues also rupture easily during chewing, releasing juice, sugars, and aroma compounds more quickly and intensifying the perception of sweetness."
+      },
+      {
+        "id": "C12",
+        "text": "Easy rupture of softer blueberry tissues during chewing releases aroma compounds more quickly.",
+        "quote": "Softer tissues also rupture easily during chewing, releasing juice, sugars, and aroma compounds more quickly and intensifying the perception of sweetness."
+      },
+      {
+        "id": "C13",
+        "text": "The quicker release of juice, sugars, and aroma compounds from softer blueberry tissues during chewing intensifies the perception of sweetness.",
+        "quote": "Softer tissues also rupture easily during chewing, releasing juice, sugars, and aroma compounds more quickly and intensifying the perception of sweetness."
+      },
+      {
+        "id": "C14",
+        "text": "Mushiness in blueberries is not proof of greater sweetness.",
+        "quote": "However, mushiness is not proof of greater sweetness."
+      },
+      {
+        "id": "C15",
+        "text": "Blueberries can become soft from bruising.",
+        "quote": "Blueberries can also become soft from bruising, water loss, freezing, or microbial decay."
+      },
+      {
+        "id": "C16",
+        "text": "Blueberries can become soft from water loss.",
+        "quote": "Blueberries can also become soft from bruising, water loss, freezing, or microbial decay."
+      },
+      {
+        "id": "C17",
+        "text": "Blueberries can become soft from freezing.",
+        "quote": "Blueberries can also become soft from bruising, water loss, freezing, or microbial decay."
+      },
+      {
+        "id": "C18",
+        "text": "Blueberries can become soft from microbial decay.",
+        "quote": "Blueberries can also become soft from bruising, water loss, freezing, or microbial decay."
+      },
+      {
+        "id": "C19",
+        "text": "Blueberries softened by bruising, water loss, freezing, or microbial decay may taste bland rather than sweeter.",
+        "quote": "In those cases they may taste bland, fermented, or unpleasant rather than sweeter."
+      },
+      {
+        "id": "C20",
+        "text": "Blueberries softened by bruising, water loss, freezing, or microbial decay may taste fermented rather than sweeter.",
+        "quote": "In those cases they may taste bland, fermented, or unpleasant rather than sweeter."
+      },
+      {
+        "id": "C21",
+        "text": "Blueberries softened by bruising, water loss, freezing, or microbial decay may taste unpleasant rather than sweeter.",
+        "quote": "In those cases they may taste bland, fermented, or unpleasant rather than sweeter."
+      }
+    ],
+    "excluded": [],
+    "rationale": "Extracted the factual and causal assertions, preserving frequency, possibility, negation, and conditional qualifications. No passages were solely hypothetical, questions, refusals, or discourse bookkeeping."
+  },
+  "at": "2026-10-26T17:00:30.816240+00:00",
+  "usage": [
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 5187,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1363,
+        "reasoning_output_tokens": 79
+      }
+    }
+  ]
+}

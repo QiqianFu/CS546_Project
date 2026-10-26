@@ -186,14 +186,18 @@ def generate(run, topic_ids, model_names):
                 print(f"skip  {item['topic_id']} / {name} (already saved)")
                 continue
             cfg = MODELS[name]
-            attempts = []
-            for attempt in range(1, MAX_ATTEMPTS + 1):
+            failure_path = run / "failures" / item["topic_id"] / f"{name}.json"
+            attempts = json.loads(failure_path.read_text(encoding="utf-8")) if failure_path.exists() else []
+            if len(attempts) >= MAX_ATTEMPTS:
+                print(f"GAVE UP {item['topic_id']} / {name} after {len(attempts)} saved attempts")
+                continue
+            for attempt in range(len(attempts) + 1, MAX_ATTEMPTS + 1):
                 started = now()
                 try:
                     result = call_qwen(cfg, item, key) if cfg["provider"] == "dashscope" else call_sol(cfg, item)
                 except CallError as exc:
                     attempts.append({"attempt": attempt, "started": started, "error": str(exc)[:2000]})
-                    save(run / "failures" / item["topic_id"] / f"{name}.json", attempts)
+                    save(failure_path, attempts)
                     print(f"fail  {item['topic_id']} / {name} attempt {attempt}: {str(exc)[:200]}")
                     # Rate limits (HTTP 429) need a longer pause than transient network errors.
                     time.sleep(60 * attempt if "429" in str(exc) else min(2 ** attempt, 8))

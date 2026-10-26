@@ -1,0 +1,24 @@
+{
+  "scope": "A6 structural validation; automatic labels not semantically confirmed",
+  "source_manifest_sha256": "6c1cbf2d71a01e9e9dff5eeeecf8c6f669c9544e4ee556d361e08e5a43b641a9",
+  "evaluation_manifest_sha256": "6f43ed92293d14b21a894213e592a3842e17c895defee38bc668ccaa7db94979",
+  "report_sha256": "778822cfc31e0384f74e8c03a0560bb35cb562ac5f5134b660dba2d8ce7bc9e9",
+  "answers": 16,
+  "claims": 284,
+  "stage_results": 32,
+  "judge_attempts": 33,
+  "judge_stage_failures": 1,
+  "exact_source_evidence_quotes": 106,
+  "blind_review_rows_prepared": 65,
+  "review_coverage": {
+    "weak": {
+      "sampled": 33,
+      "claims": 143
+    },
+    "strong": {
+      "sampled": 32,
+      "claims": 141
+    }
+  },
+  "human_reviews_completed": 0
+}

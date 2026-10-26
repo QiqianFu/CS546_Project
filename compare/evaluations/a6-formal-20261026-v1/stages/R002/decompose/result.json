@@ -1,0 +1,97 @@
+{
+  "fingerprint": "2c7a4537c861d9c4d167434371218510ed94c09d985405168286e3ed61c4df68",
+  "output": {
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Comparisons between 4K and 1080p are possible on non-4K monitors.",
+        "quote": "Comparisons between 4K and 1080p are not impossible on non-4K monitors"
+      },
+      {
+        "id": "C2",
+        "text": "The visual difference between 4K and 1080p depends on how the content is displayed.",
+        "quote": "the visual difference depends on how the content is displayed."
+      },
+      {
+        "id": "C3",
+        "text": "A 1080p image shown on a 4K monitor is typically upscaled to fit the screen.",
+        "quote": "When a 1080p image is shown on a 4K monitor, it’s typically upscaled to fit the screen"
+      },
+      {
+        "id": "C4",
+        "text": "Upscaling a 1080p image on a 4K monitor can make it appear sharper due to the monitor’s higher pixel density and processing.",
+        "quote": "When a 1080p image is shown on a 4K monitor, it’s typically upscaled to fit the screen, which can make it appear sharper or smoother due to the monitor’s higher pixel density and processing."
+      },
+      {
+        "id": "C5",
+        "text": "Upscaling a 1080p image on a 4K monitor can make it appear smoother due to the monitor’s higher pixel density and processing.",
+        "quote": "When a 1080p image is shown on a 4K monitor, it’s typically upscaled to fit the screen, which can make it appear sharper or smoother due to the monitor’s higher pixel density and processing."
+      },
+      {
+        "id": "C6",
+        "text": "A 4K image viewed on a 1080p monitor must be downscaled.",
+        "quote": "a 4K image viewed on a 1080p monitor must be downscaled"
+      },
+      {
+        "id": "C7",
+        "text": "Downscaling a 4K image for viewing on a 1080p monitor causes some detail to be lost.",
+        "quote": "a 4K image viewed on a 1080p monitor must be downscaled, meaning some detail is lost."
+      },
+      {
+        "id": "C8",
+        "text": "Resolution is a key factor in the visual difference between 4K and 1080p.",
+        "quote": "The key factor is not just resolution but also screen size, viewing distance, and display quality."
+      },
+      {
+        "id": "C9",
+        "text": "Screen size is a key factor in the visual difference between 4K and 1080p.",
+        "quote": "The key factor is not just resolution but also screen size, viewing distance, and display quality."
+      },
+      {
+        "id": "C10",
+        "text": "Viewing distance is a key factor in the visual difference between 4K and 1080p.",
+        "quote": "The key factor is not just resolution but also screen size, viewing distance, and display quality."
+      },
+      {
+        "id": "C11",
+        "text": "Display quality is a key factor in the visual difference between 4K and 1080p.",
+        "quote": "The key factor is not just resolution but also screen size, viewing distance, and display quality."
+      },
+      {
+        "id": "C12",
+        "text": "On smaller screens or from a distance, the human eye may not perceive the extra detail in 4K.",
+        "quote": "On smaller screens or from a distance, the human eye may not perceive the extra detail in 4K"
+      },
+      {
+        "id": "C13",
+        "text": "The possible inability to perceive extra 4K detail on smaller screens or from a distance makes the upgrade less noticeable.",
+        "quote": "On smaller screens or from a distance, the human eye may not perceive the extra detail in 4K, making the upgrade less noticeable."
+      },
+      {
+        "id": "C14",
+        "text": "Native 4K content looks best on a 4K display.",
+        "quote": "native 4K content looks best on a 4K display"
+      },
+      {
+        "id": "C15",
+        "text": "Comparisons between 4K and other resolutions can yield varying results based on the display’s capabilities and context.",
+        "quote": "comparisons can still be made—just with varying results based on the display’s capabilities and context."
+      }
+    ],
+    "excluded": [],
+    "rationale": "Extracted the factual assertions, preserving qualifications and causal claims. No standalone hypothetical examples, refusals, questions, or bookkeeping statements required exclusion."
+  },
+  "at": "2026-10-26T16:52:55.213026+00:00",
+  "usage": [
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 5242,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1103,
+        "reasoning_output_tokens": 39
+      }
+    }
+  ]
+}

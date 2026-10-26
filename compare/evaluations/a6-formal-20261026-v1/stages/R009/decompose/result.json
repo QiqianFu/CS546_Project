@@ -1,0 +1,112 @@
+{
+  "fingerprint": "eeda09461ead43514ba22a6ae0ec602531739e39a67f7dece66c065a1974d790",
+  "output": {
+    "claims": [
+      {
+        "id": "C1",
+        "text": "A 4K monitor is not strictly required to compare 4K with 1080p.",
+        "quote": "A 4K monitor is not strictly required to compare 4K with 1080p"
+      },
+      {
+        "id": "C2",
+        "text": "A 4K monitor is required to display an entire 4K image pixel-for-pixel at once.",
+        "quote": "but it is required to display an entire 4K image pixel-for-pixel at once."
+      },
+      {
+        "id": "C3",
+        "text": "On a 1080p monitor, a full 4K frame must be downsampled.",
+        "quote": "On a 1080p monitor, a full 4K frame must be downsampled"
+      },
+      {
+        "id": "C4",
+        "text": "Downsampling a full 4K frame for a 1080p monitor combines information from multiple source pixels into each display pixel.",
+        "quote": "On a 1080p monitor, a full 4K frame must be downsampled, combining information from multiple source pixels into each display pixel."
+      },
+      {
+        "id": "C5",
+        "text": "Downsampling a full 4K frame for a 1080p monitor may still produce a cleaner image because of better sampling.",
+        "quote": "This may still produce a cleaner image—because of better sampling, reduced aliasing, or compression—but it cannot reveal the full 4K detail."
+      },
+      {
+        "id": "C6",
+        "text": "Downsampling a full 4K frame for a 1080p monitor may still produce a cleaner image because of reduced aliasing.",
+        "quote": "This may still produce a cleaner image—because of better sampling, reduced aliasing, or compression—but it cannot reveal the full 4K detail."
+      },
+      {
+        "id": "C7",
+        "text": "Downsampling a full 4K frame for a 1080p monitor may still produce a cleaner image because of compression.",
+        "quote": "This may still produce a cleaner image—because of better sampling, reduced aliasing, or compression—but it cannot reveal the full 4K detail."
+      },
+      {
+        "id": "C8",
+        "text": "A full 4K frame downsampled for a 1080p monitor cannot reveal the full 4K detail.",
+        "quote": "This may still produce a cleaner image—because of better sampling, reduced aliasing, or compression—but it cannot reveal the full 4K detail."
+      },
+      {
+        "id": "C9",
+        "text": "Comparisons between 4K and 1080p can use magnified, pixel-for-pixel crops.",
+        "quote": "Comparisons can also use magnified, pixel-for-pixel crops"
+      },
+      {
+        "id": "C10",
+        "text": "A 1080p display can show a small portion of a 4K frame at native resolution alongside the corresponding enlarged 1080p portion.",
+        "quote": "a 1080p display can show a small portion of the 4K frame at native resolution alongside the corresponding enlarged 1080p portion."
+      },
+      {
+        "id": "C11",
+        "text": "A 4K television can upscale 1080p to fill its screen.",
+        "quote": "a 4K television can upscale 1080p to fill its screen"
+      },
+      {
+        "id": "C12",
+        "text": "Upscaling estimates additional pixels.",
+        "quote": "upscaling estimates additional pixels rather than restoring genuine detail."
+      },
+      {
+        "id": "C13",
+        "text": "Upscaling does not restore genuine detail.",
+        "quote": "upscaling estimates additional pixels rather than restoring genuine detail."
+      },
+      {
+        "id": "C14",
+        "text": "Screen size is a factor determining whether the resolution difference between 4K and 1080p is perceptible.",
+        "quote": "Screen size, viewing distance, eyesight, source quality, and compression also determine whether the resolution difference is perceptible."
+      },
+      {
+        "id": "C15",
+        "text": "Viewing distance is a factor determining whether the resolution difference between 4K and 1080p is perceptible.",
+        "quote": "Screen size, viewing distance, eyesight, source quality, and compression also determine whether the resolution difference is perceptible."
+      },
+      {
+        "id": "C16",
+        "text": "Eyesight is a factor determining whether the resolution difference between 4K and 1080p is perceptible.",
+        "quote": "Screen size, viewing distance, eyesight, source quality, and compression also determine whether the resolution difference is perceptible."
+      },
+      {
+        "id": "C17",
+        "text": "Source quality is a factor determining whether the resolution difference between 4K and 1080p is perceptible.",
+        "quote": "Screen size, viewing distance, eyesight, source quality, and compression also determine whether the resolution difference is perceptible."
+      },
+      {
+        "id": "C18",
+        "text": "Compression is a factor determining whether the resolution difference between 4K and 1080p is perceptible.",
+        "quote": "Screen size, viewing distance, eyesight, source quality, and compression also determine whether the resolution difference is perceptible."
+      }
+    ],
+    "excluded": [],
+    "rationale": "The answer consists of factual assertions about display capabilities and perceptibility. Capability and causal claims retain their qualifications; separately checkable assertions are split."
+  },
+  "at": "2026-10-26T17:07:05.376097+00:00",
+  "usage": [
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 5255,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1316,
+        "reasoning_output_tokens": 64
+      }
+    }
+  ]
+}

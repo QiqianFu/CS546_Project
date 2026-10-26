@@ -1,0 +1,214 @@
+{
+  "fingerprint": "61aa73bbfd45d92c7de729c0a9863b8a5a2c6ef01ec6189dd9b104609edc86ad",
+  "output": {
+    "judgments": [
+      {
+        "id": "C1",
+        "label": "U",
+        "reason": "The references do not establish that Napoleon rose to power amid post-Revolutionary chaos.",
+        "evidence": []
+      },
+      {
+        "id": "C2",
+        "label": "U",
+        "reason": "Military brilliance is mentioned, but its role in establishing a strong, centralized regime is not established.",
+        "evidence": []
+      },
+      {
+        "id": "C3",
+        "label": "U",
+        "reason": "Propaganda supported his rise and legitimated his regime, but the references do not establish the regime's strength and centralization.",
+        "evidence": []
+      },
+      {
+        "id": "C4",
+        "label": "S",
+        "reason": "The reference identifies ending French disorder as an assessment of Napoleon's rule.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "In France, Napoleon is seen by some as having ended lawlessness and disorder in France"
+          }
+        ]
+      },
+      {
+        "id": "C5",
+        "label": "U",
+        "reason": "The references do not explicitly connect ending disorder to stabilizing France.",
+        "evidence": []
+      },
+      {
+        "id": "C6",
+        "label": "S",
+        "reason": "The references describe Napoleon's reforms in France and the adoption of the Napoleonic Code.",
+        "evidence": [
+          {
+            "document_id": "1",
+            "quote": "Napoleon also introduced a series of reforms in France"
+          },
+          {
+            "document_id": "2",
+            "quote": "The Napoleonic Code was adopted throughout much of Europe"
+          }
+        ]
+      },
+      {
+        "id": "C7",
+        "label": "U",
+        "reason": "The references do not establish that legal reforms stabilized France.",
+        "evidence": []
+      },
+      {
+        "id": "C8",
+        "label": "U",
+        "reason": "The Concordat's durability is described, but restoration of religious peace is not established.",
+        "evidence": []
+      },
+      {
+        "id": "C9",
+        "label": "U",
+        "reason": "The references do not establish that religious peace through the Concordat stabilized France.",
+        "evidence": []
+      },
+      {
+        "id": "C10",
+        "label": "S",
+        "reason": "The reference describes Napoleon's wars as exporting the Revolution to Europe.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "the wars he fought as having served to export the Revolution to the rest of Europe"
+          }
+        ]
+      },
+      {
+        "id": "C11",
+        "label": "U",
+        "reason": "The references do not establish that his conquests promoted secularism across Europe.",
+        "evidence": []
+      },
+      {
+        "id": "C12",
+        "label": "U",
+        "reason": "The Code's adoption is mentioned, but promotion of legal equality across Europe is not established.",
+        "evidence": []
+      },
+      {
+        "id": "C13",
+        "label": "U",
+        "reason": "The references do not describe administrative efficiency resulting from his conquests.",
+        "evidence": []
+      },
+      {
+        "id": "C14",
+        "label": "U",
+        "reason": "The reference suggests only that Napoleonic rule may have precipitated Italian national unification movements, rather than establishing the claimed causal connection.",
+        "evidence": []
+      },
+      {
+        "id": "C15",
+        "label": "U",
+        "reason": "The reference suggests only that Napoleonic rule may have precipitated German national unification movements, rather than establishing the claimed causal connection.",
+        "evidence": []
+      },
+      {
+        "id": "C16",
+        "label": "U",
+        "reason": "The references mention multiple wars but do not establish that they were relentless.",
+        "evidence": []
+      },
+      {
+        "id": "C17",
+        "label": "U",
+        "reason": "The references do not identify ambition as a driver of Napoleon's wars.",
+        "evidence": []
+      },
+      {
+        "id": "C18",
+        "label": "S",
+        "reason": "The reference presents France as the victim of coalitions targeting the Revolution, supporting a defensive explanation for the wars.",
+        "evidence": [
+          {
+            "document_id": "3",
+            "quote": "France was the victim of a series of coalitions which aimed to destroy the ideals of the Revolution."
+          }
+        ]
+      },
+      {
+        "id": "C19",
+        "label": "S",
+        "reason": "The reference attributes substantial economic depletion to Napoleon's wars.",
+        "evidence": [
+          {
+            "document_id": "3",
+            "quote": "He can be viewed as the man who set back European economic life for a generation by the dislocating impact of his wars."
+          }
+        ]
+      },
+      {
+        "id": "C20",
+        "label": "U",
+        "reason": "Economic disruption is described, but widespread destruction is not established.",
+        "evidence": []
+      },
+      {
+        "id": "C21",
+        "label": "U",
+        "reason": "The references do not explain Napoleon's downfall or establish that his wars caused it.",
+        "evidence": []
+      },
+      {
+        "id": "C22",
+        "label": "U",
+        "reason": "The references do not mention Napoleon's defeat at Waterloo.",
+        "evidence": []
+      },
+      {
+        "id": "C23",
+        "label": "U",
+        "reason": "The references do not establish that Waterloo ended Napoleon's empire.",
+        "evidence": []
+      },
+      {
+        "id": "C24",
+        "label": "S",
+        "reason": "The references identify enduring effects of Napoleon's reforms and widespread adoption of his legal code.",
+        "evidence": [
+          {
+            "document_id": "1",
+            "quote": "Napoleon also introduced a series of reforms in France, which spread over the entire continent and have had an extraordinary impact up until the present day."
+          },
+          {
+            "document_id": "2",
+            "quote": "The Napoleonic Code was adopted throughout much of Europe"
+          }
+        ]
+      },
+      {
+        "id": "C25",
+        "label": "U",
+        "reason": "The references describe enduring reforms generally but do not identify lasting institutional reforms specifically.",
+        "evidence": []
+      },
+      {
+        "id": "C26",
+        "label": "U",
+        "reason": "The references establish broad European effects of reforms, but not the full claim about lasting legal and institutional reforms together.",
+        "evidence": []
+      }
+    ]
+  },
+  "at": "2026-10-26T17:05:41.053328+00:00",
+  "usage": [
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 7218,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1612,
+        "reasoning_output_tokens": 562
+      }
+    }
+  ]
+}

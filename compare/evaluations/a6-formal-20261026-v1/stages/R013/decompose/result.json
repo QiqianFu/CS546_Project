@@ -1,0 +1,87 @@
+{
+  "fingerprint": "3d2f2ca8a9b23046c12409f5978b20e53b1bc6b4b32b666b3a928fc8aba6c88f",
+  "output": {
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Your ISP may slow your internet connection, especially during peak hours, by throttling specific types of traffic.",
+        "quote": "Your ISP may be slowing down your internet connection—especially during peak hours—by throttling specific types of traffic, such as video streaming, online gaming, or peer-to-peer activities."
+      },
+      {
+        "id": "c2",
+        "text": "Traffic your ISP may throttle includes video streaming, online gaming, and peer-to-peer activities.",
+        "quote": "by throttling specific types of traffic, such as video streaming, online gaming, or peer-to-peer activities."
+      },
+      {
+        "id": "c3",
+        "text": "ISP traffic throttling is often done without clear notice.",
+        "quote": "This practice is often done without clear notice"
+      },
+      {
+        "id": "c4",
+        "text": "ISP traffic throttling can prevent you from getting the full internet speed you pay for.",
+        "quote": "can prevent you from getting the full speed you're paying for."
+      },
+      {
+        "id": "c5",
+        "text": "When you use a VPN, your internet traffic is encrypted.",
+        "quote": "When you use a VPN, your internet traffic is encrypted and routed through a remote server"
+      },
+      {
+        "id": "c6",
+        "text": "When you use a VPN, your internet traffic is routed through a remote server.",
+        "quote": "When you use a VPN, your internet traffic is encrypted and routed through a remote server"
+      },
+      {
+        "id": "c7",
+        "text": "A VPN's encryption and routing through a remote server make it impossible for your ISP to see what you are doing online.",
+        "quote": "your internet traffic is encrypted and routed through a remote server, making it impossible for your ISP to see what you're doing online."
+      },
+      {
+        "id": "c8",
+        "text": "Without visibility into your online activity when you use a VPN, your ISP cannot selectively slow your connection based on content type.",
+        "quote": "Without this visibility, they can't selectively slow down your connection based on content type."
+      },
+      {
+        "id": "c9",
+        "text": "Using a VPN makes your internet speeds faster because your ISP no longer has the ability to throttle your traffic.",
+        "quote": "As a result, your speeds become faster and more consistent because the ISP no longer has the ability to throttle your traffic."
+      },
+      {
+        "id": "c10",
+        "text": "Using a VPN makes your internet speeds more consistent because your ISP no longer has the ability to throttle your traffic.",
+        "quote": "As a result, your speeds become faster and more consistent because the ISP no longer has the ability to throttle your traffic."
+      },
+      {
+        "id": "c11",
+        "text": "When you use a VPN, your ISP no longer has the ability to throttle your traffic.",
+        "quote": "the ISP no longer has the ability to throttle your traffic."
+      },
+      {
+        "id": "c12",
+        "text": "The described VPN-related speed improvement is especially common with services like Skype, Spotify, or other bandwidth-heavy applications.",
+        "quote": "This is especially common with services like Skype, Spotify, or other bandwidth-heavy applications"
+      },
+      {
+        "id": "c13",
+        "text": "ISPs may target services like Skype, Spotify, or other bandwidth-heavy applications for throttling to manage network congestion.",
+        "quote": "services like Skype, Spotify, or other bandwidth-heavy applications that ISPs may target to manage network congestion."
+      }
+    ],
+    "excluded": [],
+    "rationale": "All substantive statements assert factual or causal claims. Qualified assertions are retained with their qualifications; no hypothetical examples or pure discourse require exclusion."
+  },
+  "at": "2026-10-26T17:10:35.887098+00:00",
+  "usage": [
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 5200,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 990,
+        "reasoning_output_tokens": 142
+      }
+    }
+  ]
+}

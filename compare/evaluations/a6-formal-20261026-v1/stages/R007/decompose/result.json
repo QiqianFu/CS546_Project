@@ -1,0 +1,152 @@
+{
+  "fingerprint": "37161722afd925052c30b6fdd91584fe1b2a6e8e27a503851a3c5cadb76e995b",
+  "output": {
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Napoleon Bonaparte rose to power during the chaos following the French Revolution.",
+        "quote": "Napoleon Bonaparte rose to power during the chaos following the French Revolution"
+      },
+      {
+        "id": "C2",
+        "text": "Napoleon used his military brilliance to help establish a strong, centralized regime.",
+        "quote": "leveraging his military brilliance and effective propaganda to establish a strong, centralized regime"
+      },
+      {
+        "id": "C3",
+        "text": "Napoleon used effective propaganda to help establish a strong, centralized regime.",
+        "quote": "leveraging his military brilliance and effective propaganda to establish a strong, centralized regime"
+      },
+      {
+        "id": "C4",
+        "text": "Napoleon ended political disorder in France.",
+        "quote": "He stabilized France by ending political disorder"
+      },
+      {
+        "id": "C5",
+        "text": "Ending political disorder helped Napoleon stabilize France.",
+        "quote": "He stabilized France by ending political disorder"
+      },
+      {
+        "id": "C6",
+        "text": "Napoleon implemented legal reforms, including the Napoleonic Code.",
+        "quote": "implementing legal reforms like the Napoleonic Code"
+      },
+      {
+        "id": "C7",
+        "text": "Implementing legal reforms such as the Napoleonic Code helped Napoleon stabilize France.",
+        "quote": "He stabilized France by ending political disorder, implementing legal reforms like the Napoleonic Code, and restoring religious peace through the Concordat of 1801."
+      },
+      {
+        "id": "C8",
+        "text": "Napoleon restored religious peace through the Concordat of 1801.",
+        "quote": "restoring religious peace through the Concordat of 1801"
+      },
+      {
+        "id": "C9",
+        "text": "Restoring religious peace through the Concordat of 1801 helped Napoleon stabilize France.",
+        "quote": "He stabilized France by ending political disorder, implementing legal reforms like the Napoleonic Code, and restoring religious peace through the Concordat of 1801."
+      },
+      {
+        "id": "C10",
+        "text": "Napoleon's conquests spread revolutionary ideals across Europe.",
+        "quote": "His conquests spread revolutionary ideals across Europe"
+      },
+      {
+        "id": "C11",
+        "text": "Napoleon's conquests promoted secularism across Europe.",
+        "quote": "His conquests spread revolutionary ideals across Europe, promoting secularism, legal equality, and administrative efficiency"
+      },
+      {
+        "id": "C12",
+        "text": "Napoleon's conquests promoted legal equality across Europe.",
+        "quote": "His conquests spread revolutionary ideals across Europe, promoting secularism, legal equality, and administrative efficiency"
+      },
+      {
+        "id": "C13",
+        "text": "Napoleon's conquests promoted administrative efficiency across Europe.",
+        "quote": "His conquests spread revolutionary ideals across Europe, promoting secularism, legal equality, and administrative efficiency"
+      },
+      {
+        "id": "C14",
+        "text": "Napoleon's conquests inspired nationalist movements in Italy.",
+        "quote": "while also inspiring nationalist movements in regions like Italy and Germany"
+      },
+      {
+        "id": "C15",
+        "text": "Napoleon's conquests inspired nationalist movements in Germany.",
+        "quote": "while also inspiring nationalist movements in regions like Italy and Germany"
+      },
+      {
+        "id": "C16",
+        "text": "Napoleon's wars were relentless.",
+        "quote": "his relentless wars"
+      },
+      {
+        "id": "C17",
+        "text": "Napoleon's wars were driven in part by ambition.",
+        "quote": "his relentless wars, driven by both ambition and the need to defend France from coalitions"
+      },
+      {
+        "id": "C18",
+        "text": "Napoleon's wars were driven in part by the need to defend France from coalitions.",
+        "quote": "his relentless wars, driven by both ambition and the need to defend France from coalitions"
+      },
+      {
+        "id": "C19",
+        "text": "Napoleon's wars drained resources.",
+        "quote": "his relentless wars, driven by both ambition and the need to defend France from coalitions, drained resources"
+      },
+      {
+        "id": "C20",
+        "text": "Napoleon's wars caused widespread destruction.",
+        "quote": "his relentless wars, driven by both ambition and the need to defend France from coalitions, drained resources, caused widespread destruction"
+      },
+      {
+        "id": "C21",
+        "text": "Napoleon's wars ultimately led to his downfall.",
+        "quote": "his relentless wars, driven by both ambition and the need to defend France from coalitions, drained resources, caused widespread destruction, and ultimately led to his downfall"
+      },
+      {
+        "id": "C22",
+        "text": "Napoleon was defeated at Waterloo in 1815.",
+        "quote": "The defeat at Waterloo in 1815"
+      },
+      {
+        "id": "C23",
+        "text": "The defeat at Waterloo in 1815 marked the end of Napoleon's empire.",
+        "quote": "The defeat at Waterloo in 1815 marked the end of his empire"
+      },
+      {
+        "id": "C24",
+        "text": "Napoleon's legacy endured through lasting legal reforms.",
+        "quote": "his legacy endured through lasting legal and institutional reforms"
+      },
+      {
+        "id": "C25",
+        "text": "Napoleon's legacy endured through lasting institutional reforms.",
+        "quote": "his legacy endured through lasting legal and institutional reforms"
+      },
+      {
+        "id": "C26",
+        "text": "Napoleon's lasting legal and institutional reforms reshaped much of Europe.",
+        "quote": "lasting legal and institutional reforms that reshaped much of Europe"
+      }
+    ],
+    "excluded": [],
+    "rationale": "The answer consists of asserted historical facts and causal interpretations. Separately checkable assertions are split into atomic claims; no hypothetical examples, uncertainty statements, questions, or bookkeeping appear."
+  },
+  "at": "2026-10-26T17:05:00.023375+00:00",
+  "usage": [
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 5202,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1466,
+        "reasoning_output_tokens": 101
+      }
+    }
+  ]
+}

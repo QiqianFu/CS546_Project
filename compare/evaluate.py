@@ -384,7 +384,7 @@ def export(out, manifest, responses, claims, exclusions):
     def display(value):
         return "N/A" if value is None else str(round(value, 4) if isinstance(value, float) else value)
     lines = ["# Existing-answer S/C/U evaluation", "", manifest["scope"], "",
-             "Judge: gpt-6.1-sol / medium. Automated labels; these trial outputs are not formal experiment results.", "",
+             "Judge: gpt-6.1-sol / medium. Automated labels; human review is reported separately.", "",
              "| Model | Scored / expected | Failed | Missing | Zero claims | S | C | U | S rate | Mean S | Mean claims | Mean words (scored) |",
              "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for g in groups:

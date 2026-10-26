@@ -1,0 +1,110 @@
+{
+  "fingerprint": "cd4e2ca3f1b02af7506e6e1aa3017932c043114ba6138d58fee89353c00bd3cb",
+  "output": {
+    "judgments": [
+      {
+        "id": "C1",
+        "label": "U",
+        "reason": "The references support selective throttling of peer networking and website traffic, but do not establish gaming traffic as an example.",
+        "evidence": []
+      },
+      {
+        "id": "C2",
+        "label": "S",
+        "reason": "The references explicitly describe VPN traffic as encrypted.",
+        "evidence": [
+          {
+            "document_id": "5",
+            "quote": "all data traveling between your computer and the VPN server is encrypted"
+          }
+        ]
+      },
+      {
+        "id": "C3",
+        "label": "S",
+        "reason": "The references describe the ISP seeing an encrypted connection to the VPN server.",
+        "evidence": [
+          {
+            "document_id": "1",
+            "quote": "When you access the internet through a VPN the connection is encrypted, this means that all information is shown as secret code to the ISP. Alternatively, it shows as traffic to the VPN server"
+          },
+          {
+            "document_id": "4",
+            "quote": "Your ISP will only see a secured, encrypted connection to our VPN server."
+          }
+        ]
+      },
+      {
+        "id": "C4",
+        "label": "S",
+        "reason": "The references state that VPN encryption prevents the ISP from seeing the user's activities.",
+        "evidence": [
+          {
+            "document_id": "3",
+            "quote": "My ISP will only see an encrypted connection to the VPN, they will not see what I’m doing over the VPN"
+          }
+        ]
+      },
+      {
+        "id": "C5",
+        "label": "S",
+        "reason": "The references explicitly connect hiding accessed content with avoiding selective bandwidth control.",
+        "evidence": [
+          {
+            "document_id": "1",
+            "quote": "VPN’s can inadvertently speed up internet connection by covering the content that you are trying to access from your ISP, meaning that they won’t know when to control the bandwidth."
+          }
+        ]
+      },
+      {
+        "id": "C6",
+        "label": "U",
+        "reason": "The references do not discuss poor routing as an explanation for faster VPN performance.",
+        "evidence": []
+      },
+      {
+        "id": "C7",
+        "label": "U",
+        "reason": "The references do not identify network congestion as an explanation for faster VPN performance.",
+        "evidence": []
+      },
+      {
+        "id": "C8",
+        "label": "U",
+        "reason": "The references do not establish that a VPN can improve performance through less congested or more efficient routing despite encryption overhead.",
+        "evidence": []
+      },
+      {
+        "id": "C9",
+        "label": "U",
+        "reason": "The references describe encryption but do not establish its overhead.",
+        "evidence": []
+      },
+      {
+        "id": "C10",
+        "label": "U",
+        "reason": "The references do not discuss bypassing faulty traffic-management equipment.",
+        "evidence": []
+      },
+      {
+        "id": "C11",
+        "label": "U",
+        "reason": "The references provide a throttling anecdote but do not establish the stated diagnostic strength of repeated VPN tests or a connection to routing problems.",
+        "evidence": []
+      }
+    ]
+  },
+  "at": "2026-10-26T17:08:25.908121+00:00",
+  "usage": [
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 6730,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 611,
+        "reasoning_output_tokens": 84
+      }
+    }
+  ]
+}

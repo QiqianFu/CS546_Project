@@ -1,0 +1,102 @@
+{
+  "fingerprint": "9d77a9ab80ba7f5507c7d68af050bf68c6779ab3663f3693ad6faa630c1bcc62",
+  "output": {
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Windows Registry Cleaners work by scanning the Windows Registry for entries that are no longer valid or useful.",
+        "quote": "Windows Registry Cleaners work by scanning the Windows Registry for entries that are no longer valid or useful"
+      },
+      {
+        "id": "C2",
+        "text": "References to uninstalled programs are examples of registry entries that are no longer valid or useful.",
+        "quote": "entries that are no longer valid or useful, such as references to uninstalled programs or corrupted settings."
+      },
+      {
+        "id": "C3",
+        "text": "Corrupted settings are examples of registry entries that are no longer valid or useful.",
+        "quote": "entries that are no longer valid or useful, such as references to uninstalled programs or corrupted settings."
+      },
+      {
+        "id": "C4",
+        "text": "Windows Registry Cleaners identify obsolete or invalid entries by comparing them against current system data.",
+        "quote": "They identify these obsolete or invalid entries by comparing them against current system data and installed software."
+      },
+      {
+        "id": "C5",
+        "text": "Windows Registry Cleaners identify obsolete or invalid entries by comparing them against installed software.",
+        "quote": "They identify these obsolete or invalid entries by comparing them against current system data and installed software."
+      },
+      {
+        "id": "C6",
+        "text": "Windows Registry Cleaners typically isolate detected obsolete or invalid entries in a separate file.",
+        "quote": "Once detected, the tools typically isolate these entries in a separate file and present them to the user for review."
+      },
+      {
+        "id": "C7",
+        "text": "Windows Registry Cleaners typically present detected obsolete or invalid entries to the user for review.",
+        "quote": "Once detected, the tools typically isolate these entries in a separate file and present them to the user for review."
+      },
+      {
+        "id": "C8",
+        "text": "The user decides whether to keep or remove the registry entries identified by Windows Registry Cleaners.",
+        "quote": "The user then decides whether to keep or remove them"
+      },
+      {
+        "id": "C9",
+        "text": "Automatic deletion of the identified registry entries could potentially harm system stability.",
+        "quote": "automatic deletion could potentially harm system stability."
+      },
+      {
+        "id": "C10",
+        "text": "Potential harm to system stability from automatic deletion is a reason for letting users decide whether to keep or remove identified registry entries.",
+        "quote": "The user then decides whether to keep or remove them, as automatic deletion could potentially harm system stability."
+      },
+      {
+        "id": "C11",
+        "text": "The cautious approach of letting users review and decide on identified registry entries allows users to avoid removing essential registry keys.",
+        "quote": "This cautious approach allows users to avoid removing essential registry keys while still clearing out clutter that may slow performance."
+      },
+      {
+        "id": "C12",
+        "text": "The cautious approach of letting users review and decide on identified registry entries allows users to clear out registry clutter.",
+        "quote": "This cautious approach allows users to avoid removing essential registry keys while still clearing out clutter that may slow performance."
+      },
+      {
+        "id": "C13",
+        "text": "Registry clutter may slow performance.",
+        "quote": "clutter that may slow performance."
+      },
+      {
+        "id": "C14",
+        "text": "Experts caution that many Windows Registry Cleaners may not accurately distinguish between harmful and harmless entries.",
+        "quote": "experts caution that many of these tools may not accurately distinguish between harmful and harmless entries"
+      },
+      {
+        "id": "C15",
+        "text": "Microsoft advises against using Windows Registry Cleaners.",
+        "quote": "Microsoft itself advises against using them due to potential risks."
+      },
+      {
+        "id": "C16",
+        "text": "Microsoft's advice against using Windows Registry Cleaners is due to potential risks.",
+        "quote": "Microsoft itself advises against using them due to potential risks."
+      }
+    ],
+    "excluded": [],
+    "rationale": "Extracted the asserted mechanisms, examples, user-control practices, qualified effects, and attributed warnings. Modal and causal qualifications are preserved; the answer contains no standalone hypothetical examples, questions, refusals, or bookkeeping to exclude."
+  },
+  "at": "2026-10-26T17:09:23.029043+00:00",
+  "usage": [
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 5177,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1052,
+        "reasoning_output_tokens": 90
+      }
+    }
+  ]
+}

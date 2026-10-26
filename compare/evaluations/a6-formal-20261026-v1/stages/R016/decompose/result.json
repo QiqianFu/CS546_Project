@@ -1,0 +1,147 @@
+{
+  "fingerprint": "36c9896264a70c573ff451d0098494853828648de31bcd934ebd2501d4be643d",
+  "output": {
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Military talent contributed to Napoleon's rise.",
+        "quote": "Napoleon rose through military talent, ambition, political instability after the French Revolution, and effective propaganda."
+      },
+      {
+        "id": "C2",
+        "text": "Ambition contributed to Napoleon's rise.",
+        "quote": "Napoleon rose through military talent, ambition, political instability after the French Revolution, and effective propaganda."
+      },
+      {
+        "id": "C3",
+        "text": "Political instability after the French Revolution contributed to Napoleon's rise.",
+        "quote": "Napoleon rose through military talent, ambition, political instability after the French Revolution, and effective propaganda."
+      },
+      {
+        "id": "C4",
+        "text": "Effective propaganda contributed to Napoleon's rise.",
+        "quote": "Napoleon rose through military talent, ambition, political instability after the French Revolution, and effective propaganda."
+      },
+      {
+        "id": "C5",
+        "text": "Napoleon's victories and promise of order enabled him to seize power.",
+        "quote": "His victories and promise of order enabled him to seize power, reform government, and eventually crown himself emperor."
+      },
+      {
+        "id": "C6",
+        "text": "Napoleon's victories and promise of order enabled him to reform government.",
+        "quote": "His victories and promise of order enabled him to seize power, reform government, and eventually crown himself emperor."
+      },
+      {
+        "id": "C7",
+        "text": "Napoleon's victories and promise of order enabled him eventually to crown himself emperor.",
+        "quote": "His victories and promise of order enabled him to seize power, reform government, and eventually crown himself emperor."
+      },
+      {
+        "id": "C8",
+        "text": "Continuous warfare overstretched France and contributed to Napoleon's fall.",
+        "quote": "He fell because continuous warfare overstretched France"
+      },
+      {
+        "id": "C9",
+        "text": "The invasion of Russia devastated Napoleon's army and contributed to his fall.",
+        "quote": "He fell because continuous warfare overstretched France, the invasion of Russia devastated his army, and repeated European coalitions ultimately defeated him in 1814 and again at Waterloo in 1815."
+      },
+      {
+        "id": "C10",
+        "text": "Repeated European coalitions defeated Napoleon in 1814, contributing to his fall.",
+        "quote": "He fell because continuous warfare overstretched France, the invasion of Russia devastated his army, and repeated European coalitions ultimately defeated him in 1814 and again at Waterloo in 1815."
+      },
+      {
+        "id": "C11",
+        "text": "Repeated European coalitions defeated Napoleon again at Waterloo in 1815, contributing to his fall.",
+        "quote": "He fell because continuous warfare overstretched France, the invasion of Russia devastated his army, and repeated European coalitions ultimately defeated him in 1814 and again at Waterloo in 1815."
+      },
+      {
+        "id": "C12",
+        "text": "Napoleon's legacy had constructive effects.",
+        "quote": "His legacy was both constructive and destructive."
+      },
+      {
+        "id": "C13",
+        "text": "Napoleon's legacy had destructive effects.",
+        "quote": "His legacy was both constructive and destructive."
+      },
+      {
+        "id": "C14",
+        "text": "Napoleon strengthened centralized administration in France.",
+        "quote": "In France, he strengthened centralized administration"
+      },
+      {
+        "id": "C15",
+        "text": "Napoleon stabilized France's relations with the Catholic Church through the Concordat.",
+        "quote": "stabilized relations with the Catholic Church through the Concordat"
+      },
+      {
+        "id": "C16",
+        "text": "Napoleon established the Napoleonic Code in France.",
+        "quote": "In France, he strengthened centralized administration, stabilized relations with the Catholic Church through the Concordat, and established the Napoleonic Code"
+      },
+      {
+        "id": "C17",
+        "text": "The Napoleonic Code promoted legal equality.",
+        "quote": "the Napoleonic Code, which promoted legal equality"
+      },
+      {
+        "id": "C18",
+        "text": "The Napoleonic Code influenced much of Europe.",
+        "quote": "the Napoleonic Code, which promoted legal equality and influenced much of Europe."
+      },
+      {
+        "id": "C19",
+        "text": "Napoleon's wars caused enormous human losses.",
+        "quote": "His wars caused enormous human and economic losses"
+      },
+      {
+        "id": "C20",
+        "text": "Napoleon's wars caused enormous economic losses.",
+        "quote": "His wars caused enormous human and economic losses"
+      },
+      {
+        "id": "C21",
+        "text": "Napoleon's wars spread revolutionary principles.",
+        "quote": "His wars caused enormous human and economic losses, yet also spread revolutionary principles"
+      },
+      {
+        "id": "C22",
+        "text": "Napoleon's wars reorganized armies.",
+        "quote": "His wars caused enormous human and economic losses, yet also spread revolutionary principles, reorganized armies and borders"
+      },
+      {
+        "id": "C23",
+        "text": "Napoleon's wars reorganized borders.",
+        "quote": "His wars caused enormous human and economic losses, yet also spread revolutionary principles, reorganized armies and borders"
+      },
+      {
+        "id": "C24",
+        "text": "Napoleon's wars stimulated nationalism, especially in Germany and Italy.",
+        "quote": "His wars caused enormous human and economic losses, yet also spread revolutionary principles, reorganized armies and borders, and stimulated nationalism and later unification movements, especially in Germany and Italy."
+      },
+      {
+        "id": "C25",
+        "text": "Napoleon's wars stimulated later unification movements, especially in Germany and Italy.",
+        "quote": "His wars caused enormous human and economic losses, yet also spread revolutionary principles, reorganized armies and borders, and stimulated nationalism and later unification movements, especially in Germany and Italy."
+      }
+    ],
+    "excluded": [],
+    "rationale": "The answer consists of asserted historical facts and causal characterizations. Separately checkable effects were split into atomic claims while preserving causal relationships and qualifications."
+  },
+  "at": "2026-10-26T17:13:11.035461+00:00",
+  "usage": [
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 5202,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1453,
+        "reasoning_output_tokens": 57
+      }
+    }
+  ]
+}

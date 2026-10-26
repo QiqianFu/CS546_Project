@@ -1,0 +1,140 @@
+{
+  "source_manifest_sha256": "0a96d5d7d8548fe0dd634123f13d00d1e8fe99763c20f24b553bc5fc34dd124d",
+  "topics_sha256": "4a59cf57488de93a05ef0c6ee8de2cc2166aa89741fa8b21e182cc95b7d88d24",
+  "generation_inputs_sha256": "06688f7d292d5f73eaa3ccff8adc9b66ec2f6229081c0fb3fc4d221a618f4d0e",
+  "seed": 546,
+  "hash_policy": "UTF-8 text SHA-256 after CRLF/CR normalization to LF (A2 Git portability)",
+  "selected_topics": [
+    "alce_eli5_18",
+    "alce_eli5_363",
+    "alce_eli5_512",
+    "alce_eli5_611",
+    "alce_eli5_627",
+    "alce_eli5_750",
+    "alce_eli5_777",
+    "alce_eli5_909"
+  ],
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "timeout_seconds": 300,
+    "max_attempts": 3
+  },
+  "protocol_sha256": "bb2aa7661ff883af40fb28f4aff453fd535fa0b0ca4fc392bc2512b98314a425",
+  "mapping": [
+    {
+      "answer_id": "R001",
+      "topic_id": "alce_eli5_611",
+      "model_role": "weak",
+      "model": "qwen-flash",
+      "answer_sha256": "8ea2b7e3aed89b9bc8321e1c1664679c632b4a89c8f751fc2eee18dda54575f0"
+    },
+    {
+      "answer_id": "R002",
+      "topic_id": "alce_eli5_363",
+      "model_role": "weak",
+      "model": "qwen-flash",
+      "answer_sha256": "ae58888e72365a1e7c7ebb193f7346846ff05c988d8bee5e47bb86d3004d16ee"
+    },
+    {
+      "answer_id": "R003",
+      "topic_id": "alce_eli5_750",
+      "model_role": "weak",
+      "model": "qwen-flash",
+      "answer_sha256": "aa253639e9485b53644efdc867f9df4a30bfff7233c8245aae4d69aed1eae625"
+    },
+    {
+      "answer_id": "R004",
+      "topic_id": "alce_eli5_909",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol",
+      "answer_sha256": "a2b2cbfd19be001412c5601aa5c9981a12f788539298745c0780e194aa368b76"
+    },
+    {
+      "answer_id": "R005",
+      "topic_id": "alce_eli5_627",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol",
+      "answer_sha256": "5e72c5540cca82d723955b7e4a49ab70272748d7f750ad808edd589d525799a8"
+    },
+    {
+      "answer_id": "R006",
+      "topic_id": "alce_eli5_627",
+      "model_role": "weak",
+      "model": "qwen-flash",
+      "answer_sha256": "3aefd3ab81e5cfcca1f1739f476b3584403857b6e5e1a37685f133f9859c13bd"
+    },
+    {
+      "answer_id": "R007",
+      "topic_id": "alce_eli5_18",
+      "model_role": "weak",
+      "model": "qwen-flash",
+      "answer_sha256": "0d2e64cf211a37c4d70b7388471118b5be1ebc5755c00aeff55c6130676ff207"
+    },
+    {
+      "answer_id": "R008",
+      "topic_id": "alce_eli5_750",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol",
+      "answer_sha256": "72782db604d8f3d007c2a1446257c51a4f3a49c292eac16e486e53250fecc539"
+    },
+    {
+      "answer_id": "R009",
+      "topic_id": "alce_eli5_363",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol",
+      "answer_sha256": "bedd2227b4345346fc89a9e69de576c022c6daed0ffd9adaee3a89da20026095"
+    },
+    {
+      "answer_id": "R010",
+      "topic_id": "alce_eli5_777",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol",
+      "answer_sha256": "0f0cda3d4909c9cc8f8f12fd03c3937ecb11befb5b6cb489f98a167d470d8ac9"
+    },
+    {
+      "answer_id": "R011",
+      "topic_id": "alce_eli5_512",
+      "model_role": "weak",
+      "model": "qwen-flash",
+      "answer_sha256": "d4d4337ac688ea6cb810c61911286322009fd4996622c059084e680b48c7efe9"
+    },
+    {
+      "answer_id": "R012",
+      "topic_id": "alce_eli5_909",
+      "model_role": "weak",
+      "model": "qwen-flash",
+      "answer_sha256": "7ff3733758a73a3aa067269489bb15229ab1a7a2f8d726466918e9392ee67ecd"
+    },
+    {
+      "answer_id": "R013",
+      "topic_id": "alce_eli5_777",
+      "model_role": "weak",
+      "model": "qwen-flash",
+      "answer_sha256": "0756bb1ba61568548af4e0561d7f591a8bf4e3146ddeccc8c99d9e075ff84a8e"
+    },
+    {
+      "answer_id": "R014",
+      "topic_id": "alce_eli5_611",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol",
+      "answer_sha256": "c3ae39d6a3a02b0088008b352b3cbd3235ad73497bf67e5e62689b62fc88e76b"
+    },
+    {
+      "answer_id": "R015",
+      "topic_id": "alce_eli5_512",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol",
+      "answer_sha256": "25f5016bcf5af38110c3881ab11905ae736da03cd81c412f4538b88a7b708a31"
+    },
+    {
+      "answer_id": "R016",
+      "topic_id": "alce_eli5_18",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol",
+      "answer_sha256": "60aa6eb662474437eac551d4fc61c73ddefd921370d1566abe5a3761d053c77b"
+    }
+  ],
+  "reuse_from": null,
+  "scope": "Existing answers only; automated evidence-relative estimates, U is not falsehood"
+}

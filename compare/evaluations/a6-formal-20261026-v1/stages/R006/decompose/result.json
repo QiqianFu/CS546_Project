@@ -1,0 +1,112 @@
+{
+  "fingerprint": "5b14776ad4136f47c58ca260d355a22dd99eb329dd6abcf309bb4ee1dbaccb65",
+  "output": {
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Mushy blueberries do not necessarily taste sweeter.",
+        "quote": "Mushy blueberries do not necessarily taste sweeter"
+      },
+      {
+        "id": "C2",
+        "text": "Mushy blueberries are typically overripe.",
+        "quote": "they are typically overripe"
+      },
+      {
+        "id": "C3",
+        "text": "Mushy blueberries may have a less pleasant flavor.",
+        "quote": "may have a less pleasant flavor"
+      },
+      {
+        "id": "C4",
+        "text": "The perception of sweetness in blueberries is primarily due to natural sugars accumulating as the fruit ripens.",
+        "quote": "The perception of sweetness in blueberries is primarily due to the natural sugars—such as fructose, glucose, and sucrose—accumulating as the fruit ripens."
+      },
+      {
+        "id": "C5",
+        "text": "Fructose is among the natural sugars in blueberries.",
+        "quote": "the natural sugars—such as fructose, glucose, and sucrose"
+      },
+      {
+        "id": "C6",
+        "text": "Glucose is among the natural sugars in blueberries.",
+        "quote": "the natural sugars—such as fructose, glucose, and sucrose"
+      },
+      {
+        "id": "C7",
+        "text": "Sucrose is among the natural sugars in blueberries.",
+        "quote": "the natural sugars—such as fructose, glucose, and sucrose"
+      },
+      {
+        "id": "C8",
+        "text": "As blueberries mature on the bush, their starches convert into sugars.",
+        "quote": "As blueberries mature on the bush, their starches convert into sugars"
+      },
+      {
+        "id": "C9",
+        "text": "The conversion of starches into sugars as blueberries mature increases their sweetness.",
+        "quote": "As blueberries mature on the bush, their starches convert into sugars, increasing sweetness and reducing acidity."
+      },
+      {
+        "id": "C10",
+        "text": "The conversion of starches into sugars as blueberries mature reduces their acidity.",
+        "quote": "As blueberries mature on the bush, their starches convert into sugars, increasing sweetness and reducing acidity."
+      },
+      {
+        "id": "C11",
+        "text": "The process of starch conversion into sugars, increasing sweetness and reducing acidity, continues until a blueberry reaches peak ripeness.",
+        "quote": "This process continues until the berry reaches peak ripeness."
+      },
+      {
+        "id": "C12",
+        "text": "Blueberries become mushy once overripe.",
+        "quote": "Once overripe, the texture becomes mushy due to cell breakdown"
+      },
+      {
+        "id": "C13",
+        "text": "Cell breakdown causes the mushy texture of overripe blueberries.",
+        "quote": "Once overripe, the texture becomes mushy due to cell breakdown"
+      },
+      {
+        "id": "C14",
+        "text": "The sugar content of blueberries remains high once they are overripe.",
+        "quote": "Once overripe, the texture becomes mushy due to cell breakdown, but the sugar content remains high."
+      },
+      {
+        "id": "C15",
+        "text": "Mushiness in blueberries often indicates spoilage or decay.",
+        "quote": "mushiness often indicates spoilage or decay"
+      },
+      {
+        "id": "C16",
+        "text": "Spoilage or decay can introduce off-flavors in blueberries.",
+        "quote": "spoilage or decay, which can introduce off-flavors"
+      },
+      {
+        "id": "C17",
+        "text": "Ripe blueberries are sweet due to sugar accumulation during ripening.",
+        "quote": "ripe blueberries are sweet due to sugar accumulation during ripening"
+      },
+      {
+        "id": "C18",
+        "text": "Mushy texture in blueberries usually signals overripeness or deterioration rather than enhanced sweetness.",
+        "quote": "mushy texture usually signals overripeness or deterioration rather than enhanced sweetness"
+      }
+    ],
+    "excluded": [],
+    "rationale": "Extracted factual assertions and causal explanations, preserving qualifications such as 'typically,' 'may,' 'often,' and 'usually.' The answer contains no hypothetical examples, questions, refusals, or standalone bookkeeping statements."
+  },
+  "at": "2026-10-26T17:04:05.412201+00:00",
+  "usage": [
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 5192,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1179,
+        "reasoning_output_tokens": 205
+      }
+    }
+  ]
+}

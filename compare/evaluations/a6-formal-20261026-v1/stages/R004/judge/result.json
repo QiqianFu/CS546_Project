@@ -1,0 +1,178 @@
+{
+  "fingerprint": "d22edc34f786afd2ef43d72717345a0f6e1ce8c849d2836db63bd28749243696",
+  "output": {
+    "judgments": [
+      {
+        "id": "C1",
+        "label": "S",
+        "reason": "The references explicitly describe scanning the registry.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "They scan the registry database"
+          }
+        ]
+      },
+      {
+        "id": "C2",
+        "label": "U",
+        "reason": "Detection of obsolete, invalid, or corrupt entries is described, but the use of predefined rules is not established.",
+        "evidence": []
+      },
+      {
+        "id": "C3",
+        "label": "S",
+        "reason": "Missing-file references are explicitly identified as targets.",
+        "evidence": [
+          {
+            "document_id": "alce_reference",
+            "quote": "Registry Cleaners will look for references to .dll files that are no longer present."
+          }
+        ]
+      },
+      {
+        "id": "C4",
+        "label": "S",
+        "reason": "The reference describes removing registry entries left after uninstalling software.",
+        "evidence": [
+          {
+            "document_id": "alce_reference",
+            "quote": "then you uninstalled Audacity, but the registry entry to open that file was still there, your cleaner would want to get rid of that."
+          }
+        ]
+      },
+      {
+        "id": "C5",
+        "label": "S",
+        "reason": "Broken links are explicitly described as deletion targets.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "They fix these broken links by deleting them"
+          }
+        ]
+      },
+      {
+        "id": "C6",
+        "label": "U",
+        "reason": "Invalid and corrupt keys are mentioned, but malformed keys are not specifically established as targets.",
+        "evidence": []
+      },
+      {
+        "id": "C7",
+        "label": "S",
+        "reason": "The reference explicitly describes user review and approval of deletion.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "Once such files have been located, result is shown to the user. The user then decides whether to keep the files or delete them."
+          }
+        ]
+      },
+      {
+        "id": "C8",
+        "label": "U",
+        "reason": "Deletion and repair are described, but automatic action without user approval is not clearly established.",
+        "evidence": []
+      },
+      {
+        "id": "C9",
+        "label": "U",
+        "reason": "Loose deletion parameters and uncertainty are described, but the references do not establish that judgments are largely heuristic.",
+        "evidence": []
+      },
+      {
+        "id": "C10",
+        "label": "S",
+        "reason": "The reference explicitly connects a missing referenced file with judging its registry entry useless.",
+        "evidence": [
+          {
+            "document_id": "alce_reference",
+            "quote": "if you uninstalled a program and the registry had entries pointing towards a now removed .dll file that's considered useless."
+          }
+        ]
+      },
+      {
+        "id": "C11",
+        "label": "S",
+        "reason": "The reference describes limits on determining whether registry keys are invalid.",
+        "evidence": [
+          {
+            "document_id": "5",
+            "quote": "Others argue that there is no way for a third-party program to know what an invalid registry keys a lot of the time."
+          }
+        ]
+      },
+      {
+        "id": "C12",
+        "label": "U",
+        "reason": "The references do not explicitly establish that heuristic judgments cause valid entries to be removed.",
+        "evidence": []
+      },
+      {
+        "id": "C13",
+        "label": "U",
+        "reason": "General risks are described, but system problems are not specifically attributed to removal of valid registry entries.",
+        "evidence": []
+      },
+      {
+        "id": "C14",
+        "label": "S",
+        "reason": "Microsoft's position that cleaners are unnecessary is explicitly reported.",
+        "evidence": [
+          {
+            "document_id": "5",
+            "quote": "Microsoft themselves have publicly stated that registry cleaners are not necessary on their operating systems."
+          }
+        ]
+      },
+      {
+        "id": "C15",
+        "label": "S",
+        "reason": "Microsoft's lack of support is explicitly stated.",
+        "evidence": [
+          {
+            "document_id": "5",
+            "quote": "Microsoft does not support any of these registry cleaners"
+          }
+        ]
+      },
+      {
+        "id": "C16",
+        "label": "S",
+        "reason": "The reference reports Microsoft's warning that misuse can cause serious system issues.",
+        "evidence": [
+          {
+            "document_id": "5",
+            "quote": "Microsoft does not support any of these registry cleaners and has said that misusing them can result in serious issues occurring."
+          }
+        ]
+      },
+      {
+        "id": "C17",
+        "label": "U",
+        "reason": "The references do not explicitly identify removal of valid entries and resulting problems as the reason for Microsoft's stance.",
+        "evidence": []
+      },
+      {
+        "id": "C18",
+        "label": "U",
+        "reason": "Backups are recommended, but the references do not establish whether backups eliminate the risk of damage.",
+        "evidence": []
+      }
+    ]
+  },
+  "at": "2026-10-26T17:00:07.297268+00:00",
+  "usage": [
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 6963,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1055,
+        "reasoning_output_tokens": 227
+      }
+    }
+  ]
+}

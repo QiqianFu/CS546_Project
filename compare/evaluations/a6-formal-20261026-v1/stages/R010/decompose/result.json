@@ -1,0 +1,86 @@
+{
+  "fingerprint": "d536b810c8653b0b89d4b92a45de9246a7c354a75479623982ee12f2b5f3cab8",
+  "output": {
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The ISP may selectively throttle certain traffic, such as streaming, peer-to-peer transfers, gaming, or particular websites, rather than provide the full speed of the connection.",
+        "quote": "Your ISP may be selectively throttling certain traffic—such as streaming, peer-to-peer transfers, gaming, or particular websites—rather than providing the full speed of your connection."
+      },
+      {
+        "id": "C2",
+        "text": "A VPN encrypts the user's traffic.",
+        "quote": "A VPN encrypts your traffic"
+      },
+      {
+        "id": "C3",
+        "text": "Because a VPN encrypts traffic, the ISP generally sees a connection to the VPN server.",
+        "quote": "A VPN encrypts your traffic, so the ISP generally sees a connection to the VPN server"
+      },
+      {
+        "id": "C4",
+        "text": "Because a VPN encrypts traffic, the ISP cannot easily identify the specific services the user is using.",
+        "quote": "A VPN encrypts your traffic, so the ISP generally sees a connection to the VPN server but cannot easily identify the specific services you are using."
+      },
+      {
+        "id": "C5",
+        "text": "The ISP's application-specific throttling rules may not activate because the VPN makes the specific services being used difficult to identify.",
+        "quote": "A VPN encrypts your traffic, so the ISP generally sees a connection to the VPN server but cannot easily identify the specific services you are using. Consequently, its application-specific throttling rules may not activate."
+      },
+      {
+        "id": "C6",
+        "text": "Poor routing within the ISP's network is a possible explanation for faster performance through a VPN.",
+        "quote": "Another possibility is poor routing or congestion within your ISP’s network."
+      },
+      {
+        "id": "C7",
+        "text": "Congestion within the ISP's network is a possible explanation for faster performance through a VPN.",
+        "quote": "Another possibility is poor routing or congestion within your ISP’s network."
+      },
+      {
+        "id": "C8",
+        "text": "A VPN may send the user's data through a less congested or more efficient route, producing better performance despite encryption overhead.",
+        "quote": "The VPN may send your data through a less congested or more efficient route, producing better performance despite encryption overhead."
+      },
+      {
+        "id": "C9",
+        "text": "VPN encryption introduces overhead.",
+        "quote": "despite encryption overhead"
+      },
+      {
+        "id": "C10",
+        "text": "A VPN could bypass faulty traffic-management equipment.",
+        "quote": "It could also bypass faulty traffic-management equipment."
+      },
+      {
+        "id": "C11",
+        "text": "Consistently faster VPN test results strongly suggest traffic shaping or routing problems, especially when the faster results occur only for certain services or during peak hours.",
+        "quote": "Consistently faster VPN results, especially only for certain services or during peak hours, strongly suggest traffic shaping or routing problems."
+      }
+    ],
+    "excluded": [
+      {
+        "quote": "This does not conclusively prove deliberate throttling.",
+        "reason": "Expresses a limitation on certainty about deliberate throttling rather than asserting that deliberate throttling occurs."
+      },
+      {
+        "quote": "Compare repeated VPN and non-VPN tests using the same server, protocol, time, and connection.",
+        "reason": "Testing advice, not an asserted factual claim."
+      }
+    ],
+    "rationale": "Extracted factual and causal assertions with their possibility, generality, and evidentiary qualifications preserved. Separated independently checkable assertions while retaining alternatives as alternatives."
+  },
+  "at": "2026-10-26T17:08:10.948041+00:00",
+  "usage": [
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 5225,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1086,
+        "reasoning_output_tokens": 266
+      }
+    }
+  ]
+}

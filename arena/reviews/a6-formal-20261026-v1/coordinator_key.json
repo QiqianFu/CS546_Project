@@ -1,0 +1,571 @@
+{
+  "visibility": "Coordinator only; open after independent review",
+  "sampling": "seed 546; ceil(20% of claims per anonymous answer); labels ignored",
+  "source_generation_manifest_sha256": "0a96d5d7d8548fe0dd634123f13d00d1e8fe99763c20f24b553bc5fc34dd124d",
+  "evaluation_protocol_sha256": "bb2aa7661ff883af40fb28f4aff453fd535fa0b0ca4fc392bc2512b98314a425",
+  "coverage": {
+    "weak": {
+      "sampled": 33,
+      "claims": 143
+    },
+    "strong": {
+      "sampled": 32,
+      "claims": 141
+    }
+  },
+  "mapping": [
+    {
+      "answer_id": "R001",
+      "topic_id": "alce_eli5_611",
+      "model_role": "weak",
+      "model": "qwen-flash"
+    },
+    {
+      "answer_id": "R002",
+      "topic_id": "alce_eli5_363",
+      "model_role": "weak",
+      "model": "qwen-flash"
+    },
+    {
+      "answer_id": "R003",
+      "topic_id": "alce_eli5_750",
+      "model_role": "weak",
+      "model": "qwen-flash"
+    },
+    {
+      "answer_id": "R004",
+      "topic_id": "alce_eli5_909",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol"
+    },
+    {
+      "answer_id": "R005",
+      "topic_id": "alce_eli5_627",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol"
+    },
+    {
+      "answer_id": "R006",
+      "topic_id": "alce_eli5_627",
+      "model_role": "weak",
+      "model": "qwen-flash"
+    },
+    {
+      "answer_id": "R007",
+      "topic_id": "alce_eli5_18",
+      "model_role": "weak",
+      "model": "qwen-flash"
+    },
+    {
+      "answer_id": "R008",
+      "topic_id": "alce_eli5_750",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol"
+    },
+    {
+      "answer_id": "R009",
+      "topic_id": "alce_eli5_363",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol"
+    },
+    {
+      "answer_id": "R010",
+      "topic_id": "alce_eli5_777",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol"
+    },
+    {
+      "answer_id": "R011",
+      "topic_id": "alce_eli5_512",
+      "model_role": "weak",
+      "model": "qwen-flash"
+    },
+    {
+      "answer_id": "R012",
+      "topic_id": "alce_eli5_909",
+      "model_role": "weak",
+      "model": "qwen-flash"
+    },
+    {
+      "answer_id": "R013",
+      "topic_id": "alce_eli5_777",
+      "model_role": "weak",
+      "model": "qwen-flash"
+    },
+    {
+      "answer_id": "R014",
+      "topic_id": "alce_eli5_611",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol"
+    },
+    {
+      "answer_id": "R015",
+      "topic_id": "alce_eli5_512",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol"
+    },
+    {
+      "answer_id": "R016",
+      "topic_id": "alce_eli5_18",
+      "model_role": "strong",
+      "model": "gpt-5.6-sol"
+    }
+  ],
+  "sample": [
+    {
+      "answer_id": "R001",
+      "claim_id": "C1",
+      "automated_label": "U",
+      "automated_reason": "The references do not establish direct-to-consumer disruption as the primary source of profits.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R001",
+      "claim_id": "C2",
+      "automated_label": "U",
+      "automated_reason": "Monthly shipments are described, but subscription delivery is not established as the primary source of profits.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R001",
+      "claim_id": "C9",
+      "automated_label": "S",
+      "automated_reason": "Shaving cream is explicitly included in the company's product line.",
+      "automated_evidence": "[{\"document_id\":\"2\",\"quote\":\"company also sells a line of personal hygiene products, including shaving cream and after-shave.\"}]"
+    },
+    {
+      "answer_id": "R001",
+      "claim_id": "C12",
+      "automated_label": "U",
+      "automated_reason": "The references do not establish affordability as a branding emphasis.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R001",
+      "claim_id": "C13",
+      "automated_label": "S",
+      "automated_reason": "The reference connects the club name and packaging with making customers feel special.",
+      "automated_evidence": "[{\"document_id\":\"4\",\"quote\":\"When the package arrives, with its blades and cartridge snug in their custom box, it makes the customer feel special. That the company is called a “club” reinforces this.\"}]"
+    },
+    {
+      "answer_id": "R001",
+      "claim_id": "C24",
+      "automated_label": "U",
+      "automated_reason": "The references do not attribute investment attraction to this combination of factors.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R002",
+      "claim_id": "C3",
+      "automated_label": "S",
+      "automated_reason": "The reference states that presenting lower-resolution material on a 4K television requires upscaling.",
+      "automated_evidence": "[{\"document_id\":\"1\",\"quote\":\"To present lower-resolution material on a 4k TV, the TV has to perform a process called upscaling.\"}]"
+    },
+    {
+      "answer_id": "R002",
+      "claim_id": "C7",
+      "automated_label": "U",
+      "automated_reason": "The references do not describe detail loss caused by downscaling 4K to 1080p.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R002",
+      "claim_id": "C12",
+      "automated_label": "U",
+      "automated_reason": "The references question perceptibility on small screens but do not establish the claimed limitation for 4K detail or the effect of viewing distance.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R003",
+      "claim_id": "C4",
+      "automated_label": "S",
+      "automated_reason": "The reference explicitly prohibits defacement intended for subsequent use as legal tender.",
+      "automated_evidence": "[{\"document_id\":\"5\",\"quote\":\"The law is that it is illegal to deface currency with the intent to use it as legal tender after it has been altered.\"}]"
+    },
+    {
+      "answer_id": "R003",
+      "claim_id": "C5",
+      "automated_label": "S",
+      "automated_reason": "The reference identifies counterfeiting and fraud as the targets of the prohibition.",
+      "automated_evidence": "[{\"document_id\":\"5\",\"quote\":\"The law is that it is illegal to deface currency with the intent to use it as legal tender after it has been altered. The purpose of the law is to prevent counterfeiting and fraud.\"}]"
+    },
+    {
+      "answer_id": "R003",
+      "claim_id": "C6",
+      "automated_label": "S",
+      "automated_reason": "The reference describes penny machines as producing souvenirs, contrasting this with use as legal tender.",
+      "automated_evidence": "[{\"document_id\":\"5\",\"quote\":\"If it was illegal to alter currency, you would not see all those penny squishing machines at landmarks, zoos, and museums that make a penny into a souvenir.\"}]"
+    },
+    {
+      "answer_id": "R003",
+      "claim_id": "C11",
+      "automated_label": "U",
+      "automated_reason": "The references do not characterize penny elongation as incidental to a non-commercial purpose.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R004",
+      "claim_id": "C2",
+      "automated_label": "U",
+      "automated_reason": "Detection of obsolete, invalid, or corrupt entries is described, but the use of predefined rules is not established.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R004",
+      "claim_id": "C12",
+      "automated_label": "U",
+      "automated_reason": "The references do not explicitly establish that heuristic judgments cause valid entries to be removed.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R004",
+      "claim_id": "C15",
+      "automated_label": "S",
+      "automated_reason": "Microsoft's lack of support is explicitly stated.",
+      "automated_evidence": "[{\"document_id\":\"5\",\"quote\":\"Microsoft does not support any of these registry cleaners\"}]"
+    },
+    {
+      "answer_id": "R004",
+      "claim_id": "C18",
+      "automated_label": "U",
+      "automated_reason": "Backups are recommended, but the references do not establish whether backups eliminate the risk of damage.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R005",
+      "claim_id": "C2",
+      "automated_label": "U",
+      "automated_reason": "The references do not describe enzymatic breakdown of pectin during blueberry ripening.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R005",
+      "claim_id": "C5",
+      "automated_label": "S",
+      "automated_reason": "The reference states that sugars form during ripening and that the ripest blueberries contain the most sugars.",
+      "automated_evidence": "[{\"document_id\":\"alce_reference\",\"quote\":\"When fruits get ripe, the chemicals change into sugars.  Blueberries are fruits.\"},{\"document_id\":\"alce_reference\",\"quote\":\"When blueberries are softest, they are the most ripe and contain the most sugars.\"}]"
+    },
+    {
+      "answer_id": "R005",
+      "claim_id": "C8",
+      "automated_label": "U",
+      "automated_reason": "The references do not isolate reduced acidity as causing greater sweetness despite only modest sugar changes.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R005",
+      "claim_id": "C10",
+      "automated_label": "U",
+      "automated_reason": "The references do not connect softer tissue rupture with faster juice release.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R005",
+      "claim_id": "C12",
+      "automated_label": "U",
+      "automated_reason": "The references do not discuss aroma release from softer blueberry tissues.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R006",
+      "claim_id": "C2",
+      "automated_label": "S",
+      "automated_reason": "The reference identifies mushiness or softness as a sign of overripeness.",
+      "automated_evidence": "[{\"document_id\":\"4\",\"quote\":\"If it is overripened, it will be mushy or soft.\"}]"
+    },
+    {
+      "answer_id": "R006",
+      "claim_id": "C7",
+      "automated_label": "U",
+      "automated_reason": "The references do not identify sucrose as a blueberry sugar.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R006",
+      "claim_id": "C10",
+      "automated_label": "U",
+      "automated_reason": "Decreasing acidity during ripening is described, but starch conversion is not established as its cause.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R006",
+      "claim_id": "C18",
+      "automated_label": "U",
+      "automated_reason": "Mushiness is linked to overripeness, but the references do not establish the contrast with enhanced sweetness or the claimed deterioration.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R007",
+      "claim_id": "C4",
+      "automated_label": "S",
+      "automated_reason": "The reference identifies ending French disorder as an assessment of Napoleon's rule.",
+      "automated_evidence": "[{\"document_id\":\"2\",\"quote\":\"In France, Napoleon is seen by some as having ended lawlessness and disorder in France\"}]"
+    },
+    {
+      "answer_id": "R007",
+      "claim_id": "C7",
+      "automated_label": "U",
+      "automated_reason": "The references do not establish that legal reforms stabilized France.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R007",
+      "claim_id": "C8",
+      "automated_label": "U",
+      "automated_reason": "The Concordat's durability is described, but restoration of religious peace is not established.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R007",
+      "claim_id": "C10",
+      "automated_label": "S",
+      "automated_reason": "The reference describes Napoleon's wars as exporting the Revolution to Europe.",
+      "automated_evidence": "[{\"document_id\":\"2\",\"quote\":\"the wars he fought as having served to export the Revolution to the rest of Europe\"}]"
+    },
+    {
+      "answer_id": "R007",
+      "claim_id": "C14",
+      "automated_label": "U",
+      "automated_reason": "The reference suggests only that Napoleonic rule may have precipitated Italian national unification movements, rather than establishing the claimed causal connection.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R007",
+      "claim_id": "C19",
+      "automated_label": "S",
+      "automated_reason": "The reference attributes substantial economic depletion to Napoleon's wars.",
+      "automated_evidence": "[{\"document_id\":\"3\",\"quote\":\"He can be viewed as the man who set back European economic life for a generation by the dislocating impact of his wars.\"}]"
+    },
+    {
+      "answer_id": "R008",
+      "claim_id": "C5",
+      "automated_label": "U",
+      "automated_reason": "The reference discusses intended use as legal tender, but does not specify passing an altered coin as retaining its original value.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R008",
+      "claim_id": "C11",
+      "automated_label": "U",
+      "automated_reason": "The references do not establish that nobody is deceived about the resulting object's value.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R008",
+      "claim_id": "C14",
+      "automated_label": "S",
+      "automated_reason": "The reference describes an intent-based prohibition aimed at counterfeiting and fraud, rather than a prohibition on physical alteration alone.",
+      "automated_evidence": "[{\"document_id\":\"5\",\"quote\":\"The law is that it is illegal to deface currency with the intent to use it as legal tender after it has been altered. The purpose of the law is to prevent counterfeiting and fraud.\"}]"
+    },
+    {
+      "answer_id": "R008",
+      "claim_id": "C16",
+      "automated_label": "U",
+      "automated_reason": "The references discuss rules for banknotes in different countries but do not establish country-specific differences concerning penny alteration.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R009",
+      "claim_id": "C3",
+      "automated_label": "U",
+      "automated_reason": "The references do not describe downsampling a full 4K frame for a 1080p monitor.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R009",
+      "claim_id": "C10",
+      "automated_label": "U",
+      "automated_reason": "The references do not specify native-resolution 4K crops displayed alongside enlarged 1080p portions on a 1080p display.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R009",
+      "claim_id": "C11",
+      "automated_label": "S",
+      "automated_reason": "The reference describes upscaling lower-resolution material for presentation on a 4K television, specifically in a 1080p-to-4K comparison.",
+      "automated_evidence": "[{\"document_id\":\"1\",\"quote\":\"1080p Upscaled to 4k vs Native 1080p To present lower-resolution material on a 4k TV, the TV has to perform a process called upscaling.\"}]"
+    },
+    {
+      "answer_id": "R009",
+      "claim_id": "C12",
+      "automated_label": "U",
+      "automated_reason": "The reference says upscaling increases pixel count but does not establish that the additional pixels are estimated.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R010",
+      "claim_id": "C4",
+      "automated_label": "S",
+      "automated_reason": "The references state that VPN encryption prevents the ISP from seeing the user's activities.",
+      "automated_evidence": "[{\"document_id\":\"3\",\"quote\":\"My ISP will only see an encrypted connection to the VPN, they will not see what I’m doing over the VPN\"}]"
+    },
+    {
+      "answer_id": "R010",
+      "claim_id": "C8",
+      "automated_label": "U",
+      "automated_reason": "The references do not establish that a VPN can improve performance through less congested or more efficient routing despite encryption overhead.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R010",
+      "claim_id": "C10",
+      "automated_label": "U",
+      "automated_reason": "The references do not discuss bypassing faulty traffic-management equipment.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R011",
+      "claim_id": "C1",
+      "automated_label": "U",
+      "automated_reason": "The references describe flashing-light designs but do not establish that they cause lights to appear to oscillate at a distance.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R011",
+      "claim_id": "C7",
+      "automated_label": "U",
+      "automated_reason": "The references do not describe the eye perceiving these changes as steady oscillation.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R011",
+      "claim_id": "C12",
+      "automated_label": "U",
+      "automated_reason": "The references do not establish that the apparent oscillation effect is used in both device categories to convey urgency.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R012",
+      "claim_id": "C2",
+      "automated_label": "S",
+      "automated_reason": "Entries referencing software no longer on the computer are identified as cleanup targets.",
+      "automated_evidence": "[{\"document_id\":\"2\",\"quote\":\"Windows registry cleaners are also capable of looking for registry entries of software that no longer exist in the computer or are useless.\"}]"
+    },
+    {
+      "answer_id": "R012",
+      "claim_id": "C9",
+      "automated_label": "S",
+      "automated_reason": "The references warn that overly broad deletion criteria create risks and that misuse can cause serious problems.",
+      "automated_evidence": "[{\"document_id\":\"alce_reference\",\"quote\":\"a lot of cleaners have loose parameters as to what they should delete so they can *outperform* their competitors by removing more *garbage* from the system. This is why it's important to always backup your registry even if you don't think anything could go wrong.\"},{\"document_id\":\"5\",\"quote\":\"Microsoft does not support any of these registry cleaners and has said that misusing them can result in serious issues occurring.\"}]"
+    },
+    {
+      "answer_id": "R012",
+      "claim_id": "C11",
+      "automated_label": "U",
+      "automated_reason": "The references do not establish that user review prevents removal of essential registry keys.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R012",
+      "claim_id": "C15",
+      "automated_label": "U",
+      "automated_reason": "Microsoft is reported to call cleaners unnecessary and unsupported, but an explicit recommendation against using them is not supplied.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R013",
+      "claim_id": "c2",
+      "automated_label": "U",
+      "automated_reason": "Peer-networking throttling is described, but video streaming and online gaming are not established as targeted traffic types.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R013",
+      "claim_id": "c7",
+      "automated_label": "S",
+      "automated_reason": "The references explicitly say the ISP sees an encrypted connection to the VPN server rather than the user's activity.",
+      "automated_evidence": "[{\"document_id\":\"4\",\"quote\":\"Your ISP will only see a secured, encrypted connection to our VPN server. They will not be able to see what you are doing while connected to the VPN, including what websites you are visiting.\"}]"
+    },
+    {
+      "answer_id": "R013",
+      "claim_id": "c10",
+      "automated_label": "U",
+      "automated_reason": "One account reports more consistent speeds, but the references do not establish that VPNs eliminate the ISP's ability to throttle traffic, as the claimed explanation requires.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R014",
+      "claim_id": "C2",
+      "automated_label": "S",
+      "automated_reason": "The reference describes monthly shipments of blades to customers.",
+      "automated_evidence": "[{\"document_id\":\"4\",\"quote\":\"With its monthly shipments, Dollar Shave Club is merely delivering into men’s hands the convenience they had already wanted.\"},{\"document_id\":\"4\",\"quote\":\"When the package arrives, with its blades and cartridge snug in their custom box, it makes the customer feel special.\"}]"
+    },
+    {
+      "answer_id": "R014",
+      "claim_id": "C6",
+      "automated_label": "U",
+      "automated_reason": "The reference supports the convenience of monthly shipments, but does not establish the full claimed explanation involving replacement needs and little shopping deliberation.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R014",
+      "claim_id": "C7",
+      "automated_label": "U",
+      "automated_reason": "The references do not discuss reduced customer turnover or establish the proposed causes.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R014",
+      "claim_id": "C10",
+      "automated_label": "U",
+      "automated_reason": "The references do not discuss advertising acquisition costs being spread across future orders.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R015",
+      "claim_id": "C4",
+      "automated_label": "U",
+      "automated_reason": "Atmospheric flickering is mentioned, but its attribution to changing air temperatures and densities is not established.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R015",
+      "claim_id": "C5",
+      "automated_label": "U",
+      "automated_reason": "The references do not discuss enhanced atmospheric effects near the horizon.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R015",
+      "claim_id": "C9",
+      "automated_label": "U",
+      "automated_reason": "The references do not connect small angular size with the apparent magnitude of atmospheric deflections.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R016",
+      "claim_id": "C4",
+      "automated_label": "S",
+      "automated_reason": "The reference explicitly connects his propaganda to his rise to power.",
+      "automated_evidence": "[{\"document_id\":\"3\",\"quote\":\"Napoleon's masterful use of propaganda contributed to his rise to power\"}]"
+    },
+    {
+      "answer_id": "R016",
+      "claim_id": "C8",
+      "automated_label": "U",
+      "automated_reason": "Economic damage is discussed, but military overstretch as a cause of his fall is not established.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R016",
+      "claim_id": "C9",
+      "automated_label": "U",
+      "automated_reason": "The invasion of Russia is mentioned only as a video topic; its devastation and contribution to his fall are not established.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R016",
+      "claim_id": "C10",
+      "automated_label": "U",
+      "automated_reason": "The references mention coalitions but do not establish his defeat in 1814.",
+      "automated_evidence": "[]"
+    },
+    {
+      "answer_id": "R016",
+      "claim_id": "C21",
+      "automated_label": "S",
+      "automated_reason": "The reference describes his wars as exporting the Revolution to Europe.",
+      "automated_evidence": "[{\"document_id\":\"2\",\"quote\":\"the wars he fought as having served to export the Revolution to the rest of Europe\"}]"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "fingerprint": "5ea9b632bc594f40d3da55fe26a7196d922953916f0906625585685b86641e8b",
+  "output": {
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Distant lights often appear to oscillate, shimmer, or jump because turbulent air between the observer and the source continually refracts the light in slightly different directions.",
+        "quote": "Distant lights often appear to oscillate, shimmer, or jump because turbulent air between the observer and the source continually refracts the light in slightly different directions."
+      },
+      {
+        "id": "C2",
+        "text": "Layers of air with changing temperatures and densities act like moving, irregular lenses.",
+        "quote": "Layers of air with changing temperatures and densities act like moving, irregular lenses"
+      },
+      {
+        "id": "C3",
+        "text": "Layers of air with changing temperatures and densities shift the apparent position of a small distant light.",
+        "quote": "Layers of air with changing temperatures and densities act like moving, irregular lenses, shifting the apparent position and brightness of a small distant light."
+      },
+      {
+        "id": "C4",
+        "text": "Layers of air with changing temperatures and densities shift the apparent brightness of a small distant light.",
+        "quote": "Layers of air with changing temperatures and densities act like moving, irregular lenses, shifting the apparent position and brightness of a small distant light."
+      },
+      {
+        "id": "C5",
+        "text": "The atmospheric effect on a distant light’s apparent position and brightness is especially noticeable near the horizon.",
+        "quote": "The effect is especially noticeable near the horizon, above hot ground, or when the atmosphere is unstable."
+      },
+      {
+        "id": "C6",
+        "text": "The atmospheric effect on a distant light’s apparent position and brightness is especially noticeable above hot ground.",
+        "quote": "The effect is especially noticeable near the horizon, above hot ground, or when the atmosphere is unstable."
+      },
+      {
+        "id": "C7",
+        "text": "The atmospheric effect on a distant light’s apparent position and brightness is especially noticeable when the atmosphere is unstable.",
+        "quote": "The effect is especially noticeable near the horizon, above hot ground, or when the atmosphere is unstable."
+      },
+      {
+        "id": "C8",
+        "text": "A distant light subtends a very small angle.",
+        "quote": "A distant light also subtends a very small angle"
+      },
+      {
+        "id": "C9",
+        "text": "Because a distant light subtends a very small angle, tiny atmospheric deflections can seem large.",
+        "quote": "A distant light also subtends a very small angle, so tiny atmospheric deflections or movements of the observer’s eyes can seem large."
+      },
+      {
+        "id": "C10",
+        "text": "Because a distant light subtends a very small angle, movements of the observer’s eyes can seem large.",
+        "quote": "A distant light also subtends a very small angle, so tiny atmospheric deflections or movements of the observer’s eyes can seem large."
+      },
+      {
+        "id": "C11",
+        "text": "Flickering sources, such as LEDs, fluorescent lamps, or rotating warning lights, may add apparent pulsing, particularly when viewed peripherally.",
+        "quote": "Flickering sources—such as LEDs, fluorescent lamps, or rotating warning lights—may add apparent pulsing, particularly when viewed peripherally or while the observer is moving."
+      },
+      {
+        "id": "C12",
+        "text": "Flickering sources, such as LEDs, fluorescent lamps, or rotating warning lights, may add apparent pulsing, particularly while the observer is moving.",
+        "quote": "Flickering sources—such as LEDs, fluorescent lamps, or rotating warning lights—may add apparent pulsing, particularly when viewed peripherally or while the observer is moving."
+      },
+      {
+        "id": "C13",
+        "text": "A distant light that appears to oscillate often remains stationary.",
+        "quote": "Thus, the light itself often remains stationary"
+      },
+      {
+        "id": "C14",
+        "text": "The apparent oscillation of a distant light usually results from atmospheric distortion, visual perception, or the lamp’s flashing mechanism.",
+        "quote": "the apparent oscillation usually results from atmospheric distortion, visual perception, or the lamp’s flashing mechanism."
+      }
+    ],
+    "excluded": [],
+    "rationale": "Extracted qualified factual and causal assertions, splitting separately checkable conjunctions while preserving modalities and alternative explanations."
+  },
+  "at": "2026-10-26T17:12:30.410084+00:00",
+  "usage": [
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 5211,
+        "cached_input_tokens": 3456,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1061,
+        "reasoning_output_tokens": 85
+      }
+    }
+  ]
+}
