@@ -1,0 +1,186 @@
+{
+  "assignment_sha256": "5e665020f157b535aa7de8534e0c6ff5ef8591aeb32bcc53449e54a8b9982146",
+  "results": {
+    "R007/C10": {
+      "answer_id": "R007",
+      "claim_id": "C10",
+      "evidence": [
+        {
+          "document_id": "2",
+          "quote": "In France, Napoleon is seen by some as having ended lawlessness and disorder in France, and the wars he fought as having served to export the Revolution to the rest of Europe."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-01T19:53:07+00:00",
+      "split_issue": ""
+    },
+    "R007/C14": {
+      "answer_id": "R007",
+      "claim_id": "C14",
+      "evidence": [
+        {
+          "document_id": "2",
+          "quote": "The movements of national unification and the rise of the nation state, notably in Italy and Germany, may have been precipitated by the Napoleonic rule of those areas."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-01T19:53:28+00:00",
+      "split_issue": ""
+    },
+    "R007/C19": {
+      "answer_id": "R007",
+      "claim_id": "C19",
+      "evidence": [
+        {
+          "document_id": "3",
+          "quote": "He can be viewed as the man who set back European economic life for a generation by the dislocating impact of his wars.\""
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-01T19:53:45+00:00",
+      "split_issue": ""
+    },
+    "R007/C4": {
+      "answer_id": "R007",
+      "claim_id": "C4",
+      "evidence": [
+        {
+          "document_id": "2",
+          "quote": "In France, Napoleon is seen by some as having ended lawlessness and disorder in France, and the wars he fought as having served to export the Revolution to the rest of Europe."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-01T19:53:54+00:00",
+      "split_issue": ""
+    },
+    "R007/C7": {
+      "answer_id": "R007",
+      "claim_id": "C7",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T19:54:08+00:00",
+      "split_issue": ""
+    },
+    "R007/C8": {
+      "answer_id": "R007",
+      "claim_id": "C8",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T19:54:20+00:00",
+      "split_issue": ""
+    },
+    "R011/C1": {
+      "answer_id": "R011",
+      "claim_id": "C1",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T19:55:01+00:00",
+      "split_issue": ""
+    },
+    "R011/C12": {
+      "answer_id": "R011",
+      "claim_id": "C12",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T19:54:58+00:00",
+      "split_issue": ""
+    },
+    "R011/C7": {
+      "answer_id": "R011",
+      "claim_id": "C7",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T19:55:12+00:00",
+      "split_issue": ""
+    },
+    "R015/C4": {
+      "answer_id": "R015",
+      "claim_id": "C4",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T19:55:20+00:00",
+      "split_issue": ""
+    },
+    "R015/C5": {
+      "answer_id": "R015",
+      "claim_id": "C5",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T19:55:33+00:00",
+      "split_issue": ""
+    },
+    "R015/C9": {
+      "answer_id": "R015",
+      "claim_id": "C9",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T19:55:36+00:00",
+      "split_issue": ""
+    },
+    "R016/C10": {
+      "answer_id": "R016",
+      "claim_id": "C10",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T19:55:47+00:00",
+      "split_issue": ""
+    },
+    "R016/C21": {
+      "answer_id": "R016",
+      "claim_id": "C21",
+      "evidence": [
+        {
+          "document_id": "2",
+          "quote": "In France, Napoleon is seen by some as having ended lawlessness and disorder in France, and the wars he fought as having served to export the Revolution to the rest of Europe."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-01T19:56:04+00:00",
+      "split_issue": ""
+    },
+    "R016/C4": {
+      "answer_id": "R016",
+      "claim_id": "C4",
+      "evidence": [],
+      "label": "ABSTAIN",
+      "notes": "",
+      "saved_at": "2026-11-01T19:54:31+00:00",
+      "split_issue": ""
+    },
+    "R016/C8": {
+      "answer_id": "R016",
+      "claim_id": "C8",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T19:56:13+00:00",
+      "split_issue": ""
+    },
+    "R016/C9": {
+      "answer_id": "R016",
+      "claim_id": "C9",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T19:56:14+00:00",
+      "split_issue": ""
+    }
+  },
+  "review_set": "a6-formal-20261026-v1",
+  "reviewer": "Qiqian",
+  "updated_at": "2026-11-01T19:56:14+00:00"
+}
