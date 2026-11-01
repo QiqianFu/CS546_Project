@@ -1,0 +1,192 @@
+{
+  "assignment_sha256": "5e665020f157b535aa7de8534e0c6ff5ef8591aeb32bcc53449e54a8b9982146",
+  "results": {
+    "R002/C12": {
+      "answer_id": "R002",
+      "claim_id": "C12",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T22:54:32+00:00",
+      "split_issue": ""
+    },
+    "R002/C3": {
+      "answer_id": "R002",
+      "claim_id": "C3",
+      "evidence": [
+        {
+          "document_id": "1",
+          "quote": "but most of what you watch will probably be lower-resolution content upscaled to UHD, which will look different from native 4k and 1080p"
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-01T22:38:10+00:00",
+      "split_issue": ""
+    },
+    "R002/C7": {
+      "answer_id": "R002",
+      "claim_id": "C7",
+      "evidence": [
+        {
+          "document_id": "4",
+          "quote": "Another thing people might not realize is that a 4K monitor is not essential for viewing 4K video. “In actuality, a 1080p monitor is just fine"
+        }
+      ],
+      "label": "C",
+      "notes": "",
+      "saved_at": "2026-11-01T22:55:13+00:00",
+      "split_issue": ""
+    },
+    "R005/C10": {
+      "answer_id": "R005",
+      "claim_id": "C10",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T23:16:35+00:00",
+      "split_issue": ""
+    },
+    "R005/C12": {
+      "answer_id": "R005",
+      "claim_id": "C12",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T23:16:37+00:00",
+      "split_issue": ""
+    },
+    "R005/C2": {
+      "answer_id": "R005",
+      "claim_id": "C2",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T23:09:39+00:00",
+      "split_issue": ""
+    },
+    "R005/C5": {
+      "answer_id": "R005",
+      "claim_id": "C5",
+      "evidence": [
+        {
+          "document_id": "3",
+          "quote": "The taste varies based on the ripeness of the fruit; the flavor becomes less acidic and much sweeter the longer that the berry is on the bush."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-01T23:13:08+00:00",
+      "split_issue": ""
+    },
+    "R005/C8": {
+      "answer_id": "R005",
+      "claim_id": "C8",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T23:14:27+00:00",
+      "split_issue": ""
+    },
+    "R006/C10": {
+      "answer_id": "R006",
+      "claim_id": "C10",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T23:20:52+00:00",
+      "split_issue": ""
+    },
+    "R006/C18": {
+      "answer_id": "R006",
+      "claim_id": "C18",
+      "evidence": [
+        {
+          "document_id": "4",
+          "quote": "If it is overripened, it will be mushy or soft."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-01T23:22:00+00:00",
+      "split_issue": ""
+    },
+    "R006/C2": {
+      "answer_id": "R006",
+      "claim_id": "C2",
+      "evidence": [
+        {
+          "document_id": "4",
+          "quote": "If it is overripened, it will be mushy or soft."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-01T23:17:25+00:00",
+      "split_issue": ""
+    },
+    "R006/C7": {
+      "answer_id": "R006",
+      "claim_id": "C7",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T23:18:25+00:00",
+      "split_issue": ""
+    },
+    "R009/C10": {
+      "answer_id": "R009",
+      "claim_id": "C10",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-01T22:58:46+00:00",
+      "split_issue": ""
+    },
+    "R009/C11": {
+      "answer_id": "R009",
+      "claim_id": "C11",
+      "evidence": [
+        {
+          "document_id": "2",
+          "quote": "If you were to display a 4K resolution on an 8K resolution screen pixel by pixel without adjusting the aspect, it would take up one fourth of the display because it has one fourth of the total pixels. Another way to think about this difference is that if you zoomed in 2x on an 8K screen, you would still be viewing a 4K resolution."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-01T23:04:17+00:00",
+      "split_issue": ""
+    },
+    "R009/C12": {
+      "answer_id": "R009",
+      "claim_id": "C12",
+      "evidence": [
+        {
+          "document_id": "2",
+          "quote": "If you were to display a 4K resolution on an 8K resolution screen pixel by pixel without adjusting the aspect, it would take up one fourth of the display because it has one fourth of the total pixels. Another way to think about this difference is that if you zoomed in 2x on an 8K screen, you would still be viewing a 4K resolution"
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-01T23:05:53+00:00",
+      "split_issue": ""
+    },
+    "R009/C3": {
+      "answer_id": "R009",
+      "claim_id": "C3",
+      "evidence": [
+        {
+          "document_id": "4",
+          "quote": "Another thing people might not realize is that a 4K monitor is not essential for viewing 4K video. “In actuality, a 1080p monitor is just fine"
+        }
+      ],
+      "label": "C",
+      "notes": "",
+      "saved_at": "2026-11-01T22:55:39+00:00",
+      "split_issue": ""
+    }
+  },
+  "review_set": "a6-formal-20261026-v1",
+  "reviewer": "Chengwei",
+  "updated_at": "2026-11-01T23:22:00+00:00"
+}
