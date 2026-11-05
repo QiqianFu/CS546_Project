@@ -1,0 +1,177 @@
+{
+  "assignment_sha256": "5e665020f157b535aa7de8534e0c6ff5ef8591aeb32bcc53449e54a8b9982146",
+  "results": {
+    "R003/C11": {
+      "answer_id": "R003",
+      "claim_id": "C11",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-05T03:42:16+00:00",
+      "split_issue": ""
+    },
+    "R003/C4": {
+      "answer_id": "R003",
+      "claim_id": "C4",
+      "evidence": [
+        {
+          "document_id": "5",
+          "quote": "The law is that it is illegal to deface currency with the intent to use it as legal tender after it has been altered."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-05T04:23:57+00:00",
+      "split_issue": ""
+    },
+    "R003/C5": {
+      "answer_id": "R003",
+      "claim_id": "C5",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-05T03:33:05+00:00",
+      "split_issue": ""
+    },
+    "R003/C6": {
+      "answer_id": "R003",
+      "claim_id": "C6",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-05T03:42:08+00:00",
+      "split_issue": ""
+    },
+    "R004/C12": {
+      "answer_id": "R004",
+      "claim_id": "C12",
+      "evidence": [
+        {
+          "document_id": "5",
+          "quote": "Others argue that there is no way for a third-party program to know what an invalid registry keys a lot of the time."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-05T04:09:40+00:00",
+      "split_issue": ""
+    },
+    "R004/C15": {
+      "answer_id": "R004",
+      "claim_id": "C15",
+      "evidence": [
+        {
+          "document_id": "5",
+          "quote": "Microsoft does not support any of these registry cleaners"
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-05T04:10:10+00:00",
+      "split_issue": ""
+    },
+    "R004/C18": {
+      "answer_id": "R004",
+      "claim_id": "C18",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-05T04:10:28+00:00",
+      "split_issue": ""
+    },
+    "R004/C2": {
+      "answer_id": "R004",
+      "claim_id": "C2",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-05T04:08:04+00:00",
+      "split_issue": ""
+    },
+    "R008/C11": {
+      "answer_id": "R008",
+      "claim_id": "C11",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-05T03:51:38+00:00",
+      "split_issue": ""
+    },
+    "R008/C14": {
+      "answer_id": "R008",
+      "claim_id": "C14",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-05T03:55:52+00:00",
+      "split_issue": ""
+    },
+    "R008/C16": {
+      "answer_id": "R008",
+      "claim_id": "C16",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-05T03:57:58+00:00",
+      "split_issue": ""
+    },
+    "R008/C5": {
+      "answer_id": "R008",
+      "claim_id": "C5",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-05T03:48:58+00:00",
+      "split_issue": ""
+    },
+    "R012/C11": {
+      "answer_id": "R012",
+      "claim_id": "C11",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-05T04:21:51+00:00",
+      "split_issue": ""
+    },
+    "R012/C15": {
+      "answer_id": "R012",
+      "claim_id": "C15",
+      "evidence": [
+        {
+          "document_id": "5",
+          "quote": "Microsoft themselves have publicly stated that registry cleaners are not necessary on their operating systems."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-05T04:22:52+00:00",
+      "split_issue": ""
+    },
+    "R012/C2": {
+      "answer_id": "R012",
+      "claim_id": "C2",
+      "evidence": [
+        {
+          "document_id": "2",
+          "quote": "Windows registry cleaners are also capable of looking for registry entries of software that no longer exist in the computer or are useless."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-05T04:12:45+00:00",
+      "split_issue": ""
+    },
+    "R012/C9": {
+      "answer_id": "R012",
+      "claim_id": "C9",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-05T04:13:29+00:00",
+      "split_issue": ""
+    }
+  },
+  "review_set": "a6-formal-20261026-v1",
+  "reviewer": "Zhe",
+  "updated_at": "2026-11-05T04:23:57+00:00"
+}
