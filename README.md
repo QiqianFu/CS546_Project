@@ -79,7 +79,7 @@ S 比例 = S / N；C 比例 = C / N；U 比例 = U / N
 
 现有代码是之前的研究方案：`config.json` 只把 DeepSeek `deepseek-flash` 接为**生成器**，[评测命令](ragstudy/cli.py) 目前只接受 `gpt-5.6-luna` 和 `gpt-6-astra` 作为裁判。旧 [流水线](ragstudy/pipeline.py) 默认每题四种证据条件、三轮对话，不能直接运行本项目的 Qwen3 / `gpt-5.6-sol` 生成与 `gpt-6.1-sol` 评测。已有 [三题试跑](HANDOFF_2026-10-12.zh-CN.md) 只用于检查流程和判断 C 是否稀少，不当作新的对比结果。
 
-新实验已增加 [`compare/generate.py`](compare/generate.py)（A3 已验收）和 [`compare/evaluate.py`](compare/evaluate.py)（A4 已独立复核）。前者读取冻结输入生成回答；后者只读取已有回答，匿名打乱后由 `gpt-6.1-sol / medium` 分两阶段拆分与判 S/C/U，校验原句和证据引文，导出逐陈述、逐回答、逐模型和同题配对统计。A5 一题两模型的真实生成与自动流程检查已按原条件由用户于 2026-10-26 验收；额外单题人工盲审依决定跳过。A6 八题正式生成、自动评测、结构核验和报告已完成；[阶段报告](reports/a6-formal-20261026/REPORT.md)中的标签尚未经人工确认。每模型至少 20% 的[正式盲审表](arena/reviews/a6-formal-20261026-v1/README.md)已准备、尚未填写，A6 保持待复核。
+新实验已增加 [`compare/generate.py`](compare/generate.py)（A3 已验收）和 [`compare/evaluate.py`](compare/evaluate.py)（A4 已独立复核）。前者读取冻结输入生成回答；后者只读取已有回答，匿名打乱后由 `gpt-6.1-sol / medium` 分两阶段拆分与判 S/C/U，校验原句和证据引文，导出逐陈述、逐回答、逐模型和同题配对统计。A5 一题两模型的真实生成与自动流程检查已按原条件由用户于 2026-10-26 验收；额外单题人工盲审依决定跳过。A6 八题正式生成、自动评测及四人 65 条人工抽查已完成；[正式报告](reports/a6-formal-20261026/REPORT.md)包含人机分歧与结论边界，A6 待组员最终复核。
 
 仅复核 A3 已有一题两回答的 A4 命令：
 
@@ -144,7 +144,7 @@ Gold labels、解释及正确/错误 counterpart 不发送给裁判；HaluEval �
 
 ## A6 人工抽查
 
-四位组员用本地界面完成 65 条人工抽查，启动、打分和提交方法见 [review/README.md](review/README.md)。
+四位组员已用本地界面提交 65 条人工抽查；方法见 [review/README.md](review/README.md)，结果与可复算的人机对比见 [A6 报告](reports/a6-formal-20261026/REPORT.md)。
 
 ## Arena 接力协作
 

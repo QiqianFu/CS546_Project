@@ -1,0 +1,145 @@
+{
+  "scope": "A6 human review compared with automatic labels; human evidence limited to passages 1-5",
+  "sources": {
+    "automatic_claims_sha256": "b58ca00db1e2fb3ff26bbf06ad73afa41673abfcaf1fdfa0a0f80b1d0b6f42e7",
+    "coordinator_key_sha256": "59c01e60296f9fde9e0f27e0dbbc6561878f10aeb7ba4b3f0a9ef6ec3419f4ec",
+    "assignment_sha256": "5e665020f157b535aa7de8534e0c6ff5ef8591aeb32bcc53449e54a8b9982146",
+    "submissions_sha256": {
+      "Yuqing": "58df65c856af76c4789e0b6e3daaa3f24b33f9fc37ea52377dada4438abedcc2",
+      "Qiqian": "c5adb3a0052426df5d143c692c5c5f01ad7b49a3a527d086ac22f53f864fafa1",
+      "Chengwei": "0bc9ae7683ebbf3e5b5c5640580cba50ce370e5526690064fb47d678f8309c88",
+      "Zhe": "a92473e1816a71357cca76f0775c2923028d23c5fd4fb28cecb91e2b0b82bf72"
+    }
+  },
+  "all_automatic_claims": 284,
+  "all_reference_only_sc": 6,
+  "by_model": {
+    "weak": {
+      "sampled": 33,
+      "reference_only_sampled": 0,
+      "abstained": 0,
+      "comparable_scored": 33,
+      "agreed": 24,
+      "disagreed": 9,
+      "agreement": 0.7272727272727273,
+      "matrix_automated_rows_human_columns": {
+        "S": {
+          "S": 10,
+          "C": 0,
+          "U": 3
+        },
+        "C": {
+          "S": 0,
+          "C": 0,
+          "U": 0
+        },
+        "U": {
+          "S": 5,
+          "C": 1,
+          "U": 14
+        }
+      },
+      "human_labels": {
+        "U": 17,
+        "S": 15,
+        "C": 1
+      },
+      "automated_labels": {
+        "U": 20,
+        "S": 13
+      }
+    },
+    "strong": {
+      "sampled": 32,
+      "reference_only_sampled": 1,
+      "abstained": 1,
+      "comparable_scored": 30,
+      "agreed": 25,
+      "disagreed": 5,
+      "agreement": 0.8333333333333334,
+      "matrix_automated_rows_human_columns": {
+        "S": {
+          "S": 5,
+          "C": 0,
+          "U": 1
+        },
+        "C": {
+          "S": 0,
+          "C": 0,
+          "U": 0
+        },
+        "U": {
+          "S": 3,
+          "C": 1,
+          "U": 20
+        }
+      },
+      "human_labels": {
+        "U": 21,
+        "S": 8,
+        "C": 1
+      },
+      "automated_labels": {
+        "U": 24,
+        "S": 6
+      }
+    }
+  },
+  "overall": {
+    "sampled": 65,
+    "reference_only_sampled": 1,
+    "abstained": 1,
+    "comparable_scored": 63,
+    "agreed": 49,
+    "disagreed": 14,
+    "agreement": 0.7777777777777778,
+    "matrix_automated_rows_human_columns": {
+      "S": {
+        "S": 15,
+        "C": 0,
+        "U": 4
+      },
+      "C": {
+        "S": 0,
+        "C": 0,
+        "U": 0
+      },
+      "U": {
+        "S": 8,
+        "C": 2,
+        "U": 34
+      }
+    },
+    "human_labels": {
+      "U": 38,
+      "S": 23,
+      "C": 2
+    },
+    "automated_labels": {
+      "U": 44,
+      "S": 19
+    }
+  },
+  "disagreements": [
+    "R001/C2",
+    "R002/C7",
+    "R003/C5",
+    "R003/C6",
+    "R004/C12",
+    "R006/C18",
+    "R007/C14",
+    "R008/C14",
+    "R009/C3",
+    "R009/C12",
+    "R012/C9",
+    "R012/C15",
+    "R013/c10",
+    "R014/C6"
+  ],
+  "abstentions": [
+    "R016/C4"
+  ],
+  "reference_only_sampled": [
+    "R005/C5"
+  ]
+}
