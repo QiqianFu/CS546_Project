@@ -1,7 +1,8 @@
 # More Evidence-Supported Claims from Qwen? A Small Paired Study on ALCE-ELI5
 
-CS 546 Project Team  
-University of Illinois Urbana-Champaign
+Yuqing Zhang, Qiqian Fu, Zhe Tan, Chengwei Shen<br>
+University of Illinois Urbana-Champaign<br>
+Instructor: Dr. Dilek Hakkani-Tür
 
 ## Abstract
 

@@ -32,11 +32,12 @@ PDF = ROOT / "Final_Project_Report.pdf"
 def parse_source():
     lines = SOURCE.read_text(encoding="utf-8").splitlines()
     title = lines[0].removeprefix("# ").strip()
-    author = lines[2].strip()
-    institution = lines[3].strip()
+    author = lines[2].strip().removesuffix("<br>").strip()
+    institution = lines[3].strip().removesuffix("<br>").strip()
+    instructor = lines[4].strip()
     blocks = []
     paragraph = []
-    index = 4
+    index = 5
 
     def flush():
         if paragraph:
@@ -80,7 +81,7 @@ def parse_source():
             merged.append(("table", (previous, value)))
         else:
             merged.append((kind, value))
-    return title, author, institution, merged
+    return title, author, institution, instructor, merged
 
 
 def tex_escape(value):
@@ -103,7 +104,7 @@ def tex_inline(value):
     return "".join(output)
 
 
-def make_tex(title, author, institution, blocks):
+def make_tex(title, author, institution, instructor, blocks):
     out = [
         r"\documentclass[11pt]{article}",
         r"\usepackage{acl}",
@@ -116,7 +117,8 @@ def make_tex(title, author, institution, blocks):
         r"\usepackage{graphicx}",
         r"\usepackage{url}",
         r"\title{" + tex_escape(title) + "}",
-        r"\author{" + tex_escape(author) + r" \\ " + tex_escape(institution) + "}",
+        r"\author{" + tex_escape(author) + r" \\ " + tex_escape(institution)
+        + r" \\ " + tex_escape(instructor) + "}",
         r"\begin{document}", r"\maketitle",
     ]
     abstract_open = False
@@ -190,13 +192,13 @@ def register_fonts():
                                   italic="TimesNew-Italic", boldItalic="TimesNew-BoldItalic")
 
 
-def make_pdf(title, author, institution, blocks):
+def make_pdf(title, author, institution, instructor, blocks):
     register_fonts()
     width, height = letter
     margin = 0.78 * inch
     gap = 0.25 * inch
     column = (width - 2 * margin - gap) / 2
-    title_frame = Frame(margin, 9.10 * inch, width - 2 * margin, 1.13 * inch,
+    title_frame = Frame(margin, 9.02 * inch, width - 2 * margin, 1.22 * inch,
                         leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
     first_left = Frame(margin, 0.72 * inch, column, 8.25 * inch,
                        leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
@@ -224,11 +226,13 @@ def make_pdf(title, author, institution, blocks):
     ])
     style = {
         "title": ParagraphStyle("Title", fontName="TimesNew-Bold", fontSize=17, leading=19,
-                                alignment=TA_CENTER, spaceAfter=10),
+                                alignment=TA_CENTER, spaceAfter=8),
         "author": ParagraphStyle("Author", fontName="TimesNew", fontSize=10.5, leading=12,
                                  alignment=TA_CENTER, spaceAfter=2),
         "institution": ParagraphStyle("Institution", fontName="TimesNew", fontSize=9.5, leading=11,
-                                      alignment=TA_CENTER),
+                                      alignment=TA_CENTER, spaceAfter=2),
+        "instructor": ParagraphStyle("Instructor", fontName="TimesNew", fontSize=9.5, leading=11,
+                                     alignment=TA_CENTER),
         "body": ParagraphStyle("Body", fontName="TimesNew", fontSize=9.5, leading=11,
                                alignment=TA_LEFT, spaceAfter=4.5, splitLongWords=1),
         "heading": ParagraphStyle("Heading", fontName="TimesNew-Bold", fontSize=11.5,
@@ -244,7 +248,8 @@ def make_pdf(title, author, institution, blocks):
     }
     story = [NextPageTemplate("Normal"), Paragraph(html.escape(title), style["title"]),
              Paragraph(html.escape(author), style["author"]),
-             Paragraph(html.escape(institution), style["institution"]), FrameBreak()]
+             Paragraph(html.escape(institution), style["institution"]),
+             Paragraph(html.escape(instructor), style["instructor"]), FrameBreak()]
     for kind, value in blocks:
         if kind in {"heading", "subheading"}:
             story.append(Paragraph(html.escape(value), style[kind]))
