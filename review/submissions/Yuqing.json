@@ -6,9 +6,31 @@
       "claim_id": "C1",
       "evidence": [],
       "label": "U",
-      "migrated_from": "arena/reviews/a6-formal-20261026-v1/human_review.csv (commit fd6fcbe)",
       "notes": "",
-      "saved_at": "2026-10-26T20:33:01+00:00",
+      "saved_at": "2026-11-07T15:13:32+00:00",
+      "split_issue": ""
+    },
+    "R001/C12": {
+      "answer_id": "R001",
+      "claim_id": "C12",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-07T15:46:58+00:00",
+      "split_issue": ""
+    },
+    "R001/C13": {
+      "answer_id": "R001",
+      "claim_id": "C13",
+      "evidence": [
+        {
+          "document_id": "4",
+          "quote": "That the company is called a “club” reinforces this."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-07T15:47:21+00:00",
       "split_issue": ""
     },
     "R001/C2": {
@@ -21,13 +43,150 @@
         }
       ],
       "label": "S",
-      "migrated_from": "arena/reviews/a6-formal-20261026-v1/human_review.csv (commit fd6fcbe)",
       "notes": "",
-      "saved_at": "2026-10-26T20:33:01+00:00",
+      "saved_at": "2026-11-07T15:12:35+00:00",
+      "split_issue": ""
+    },
+    "R001/C24": {
+      "answer_id": "R001",
+      "claim_id": "C24",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-07T15:50:54+00:00",
+      "split_issue": ""
+    },
+    "R001/C9": {
+      "answer_id": "R001",
+      "claim_id": "C9",
+      "evidence": [
+        {
+          "document_id": "2",
+          "quote": "company also sells a line of personal hygiene products, including shaving cream and after-shave."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-07T15:12:42+00:00",
+      "split_issue": ""
+    },
+    "R010/C10": {
+      "answer_id": "R010",
+      "claim_id": "C10",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-07T16:18:20+00:00",
+      "split_issue": ""
+    },
+    "R010/C4": {
+      "answer_id": "R010",
+      "claim_id": "C4",
+      "evidence": [
+        {
+          "document_id": "1",
+          "quote": "With this in mind there are arguments that VPN’s can inadvertently speed up internet connection by covering the content that you are trying to access from your ISP, meaning that they won’t know when to control the bandwidth."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-07T16:10:11+00:00",
+      "split_issue": ""
+    },
+    "R010/C8": {
+      "answer_id": "R010",
+      "claim_id": "C8",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-07T16:17:16+00:00",
+      "split_issue": ""
+    },
+    "R013/c10": {
+      "answer_id": "R013",
+      "claim_id": "c10",
+      "evidence": [
+        {
+          "document_id": "2",
+          "quote": "After making this realization, I jumped on a VPN. Now that my ISP can no longer analyze my internet usage, my network speed is considerably faster, and consistent. I’m actually seeing the 20megabit download speeds I paid for."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-07T16:29:25+00:00",
+      "split_issue": ""
+    },
+    "R013/c2": {
+      "answer_id": "R013",
+      "claim_id": "c2",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-07T16:26:50+00:00",
+      "split_issue": ""
+    },
+    "R013/c7": {
+      "answer_id": "R013",
+      "claim_id": "c7",
+      "evidence": [
+        {
+          "document_id": "4",
+          "quote": "Your ISP will only see a secured, encrypted connection to our VPN server. They will not be able to see what you are doing while connected to the VPN, including what websites you are visiting."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-07T16:28:07+00:00",
+      "split_issue": ""
+    },
+    "R014/C10": {
+      "answer_id": "R014",
+      "claim_id": "C10",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-07T16:01:38+00:00",
+      "split_issue": ""
+    },
+    "R014/C2": {
+      "answer_id": "R014",
+      "claim_id": "C2",
+      "evidence": [
+        {
+          "document_id": "4",
+          "quote": "Which is why ventures such as Dollar Shave Club are so effectively disrupting the traditional manufacturing supply chain. With its monthly shipments, Dollar Shave Club is merely delivering into men’s hands the convenience they had already wanted. These are blades, not tomatoes, after all."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-07T15:55:37+00:00",
+      "split_issue": ""
+    },
+    "R014/C6": {
+      "answer_id": "R014",
+      "claim_id": "C6",
+      "evidence": [
+        {
+          "document_id": "4",
+          "quote": "With its monthly shipments, Dollar Shave Club is merely delivering into men’s hands the convenience they had already wanted. These are blades, not tomatoes, after all. There’s little variation in the task of buying them."
+        }
+      ],
+      "label": "S",
+      "notes": "",
+      "saved_at": "2026-11-07T15:59:01+00:00",
+      "split_issue": ""
+    },
+    "R014/C7": {
+      "answer_id": "R014",
+      "claim_id": "C7",
+      "evidence": [],
+      "label": "U",
+      "notes": "",
+      "saved_at": "2026-11-07T15:58:17+00:00",
       "split_issue": ""
     }
   },
   "review_set": "a6-formal-20261026-v1",
   "reviewer": "Yuqing",
-  "updated_at": "2026-10-26T20:33:01+00:00"
+  "updated_at": "2026-11-07T16:29:25+00:00"
 }
