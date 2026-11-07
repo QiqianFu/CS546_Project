@@ -95,6 +95,24 @@ class ReviewAppTest(unittest.TestCase):
         path.write_bytes("a,b\n“utf8”,x\n".encode("utf-8") + b"\x93cp1252\x94,y\n")
         self.assertEqual(server.read_text_tolerant(path).splitlines()[2], "“cp1252”,y")
 
+    def test_disagreements_match_saved_report_and_wait_for_all_reviews(self):
+        with self.assertRaisesRegex(ValueError, "尚未全部完成"):
+            self.store.disagreements()
+        completed = server.ReviewStore()
+        items = completed.disagreements()
+        report = json.loads((server.ROOT / "reports/a6-formal-20261026/human_comparison.json").read_text(encoding="utf-8"))
+        self.assertEqual([item["key"] for item in items], report["disagreements"])
+        self.assertEqual(len(items), 14)
+        self.assertTrue(all(len(item["reference_documents"]) == 5 for item in items))
+        self.assertTrue(all(item["automated_label"] != item["human_label"] for item in items))
+        for name in completed.names():
+            shutil.copy2(completed.path(name), self.store.path(name))
+        self.assertEqual(len(self.store.disagreements()), 14)
+        with self.store.path("Yuqing").open("a", encoding="utf-8") as stream:
+            stream.write("\n")
+        with self.assertRaisesRegex(ValueError, "重算对比"):
+            self.store.disagreements()
+
     def test_http_api_saves_and_refuses_cross_origin(self):
         httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.make_handler(self.store))
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
@@ -103,6 +121,13 @@ class ReviewAppTest(unittest.TestCase):
             with urllib.request.urlopen(base + "/") as resp:
                 page = resp.read().decode("utf-8")
             self.assertIn("A6 人工抽查", page)
+            self.assertIn("查看 14 条分歧", page)
+            with urllib.request.urlopen(base + "/disagreements") as resp:
+                self.assertIn("14 条人机分歧", resp.read().decode("utf-8"))
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                urllib.request.urlopen(base + "/api/disagreements")
+            self.assertEqual(ctx.exception.code, 409)
+            ctx.exception.close()
             with urllib.request.urlopen(base + "/api/tasks?name=Yuqing") as resp:
                 tasks = json.load(resp)["tasks"]
             body = json.dumps({"name": "Yuqing", "key": tasks[0]["key"], "label": "U"}).encode()

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A6 · 14 条人机分歧</title>
+<style>
+:root { --bg:#f6f7f9; --panel:#fff; --ink:#1d2330; --muted:#5d6677; --line:#dde1e8;
+  --accent:#2f5bd3; --accent-soft:#e8eefc; --s:#1f8a4c; --s-soft:#e3f4ea;
+  --c:#c2372f; --c-soft:#fbe6e4; --u:#8a6a12; --u-soft:#f8f0d9; --mark:#fff1a8; }
+@media (prefers-color-scheme:dark) { :root { --bg:#14171d; --panel:#1c2028; --ink:#e6e9ef;
+  --muted:#9aa3b2; --line:#2d333e; --accent:#7c9cf5; --accent-soft:#232c45;
+  --s:#5cc98a; --s-soft:#1b3326; --c:#f08a82; --c-soft:#3a2220;
+  --u:#e3c566; --u-soft:#352d16; --mark:#5a4d12; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+header { display:flex; align-items:center; gap:16px; padding:12px 20px; background:var(--panel);
+  border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; flex-wrap:wrap; }
+h1 { font-size:18px; margin:0; } h2 { font-size:15px; margin:0 0 9px; }
+a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+.muted { color:var(--muted); } .small { font-size:13px; }
+.spacer { flex:1; }
+main { max-width:1700px; margin:auto; padding:18px; }
+.intro { margin:0 0 15px; }
+.layout { display:grid; grid-template-columns:260px minmax(0,1fr) minmax(350px,.95fr);
+  gap:16px; align-items:start; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:15px 17px; }
+.list { position:sticky; top:72px; max-height:calc(100vh - 88px); overflow:auto; padding:8px; }
+.list button { display:block; width:100%; text-align:left; padding:10px 11px; margin:2px 0; cursor:pointer;
+  background:transparent; border:1px solid transparent; color:var(--ink); border-radius:7px; font:inherit; }
+.list button:hover,.list button.current { border-color:var(--accent); background:var(--accent-soft); }
+.list .key { font-weight:700; }
+.list .topic { color:var(--muted); font-size:12px; }
+.stack,.docs { display:flex; flex-direction:column; gap:13px; min-width:0; }
+.docs { position:sticky; top:72px; max-height:calc(100vh - 88px); overflow:auto; padding-right:4px; }
+.claim { font-size:18px; font-weight:650; line-height:1.45; }
+.quote { border-left:3px solid var(--accent); background:var(--accent-soft); padding:7px 11px;
+  border-radius:0 6px 6px 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.evidence { border-left:3px solid var(--line); padding-left:10px; margin-top:8px;
+  white-space:pre-wrap; overflow-wrap:anywhere; }
+.doc .head { display:flex; align-items:center; gap:9px; margin-bottom:6px; }
+.doc .id { font-weight:700; color:var(--accent); background:var(--accent-soft); border-radius:6px;
+  padding:1px 8px; white-space:nowrap; }
+.doc .title { font-size:13px; color:var(--muted); }
+.doc .text,.answer { white-space:pre-wrap; overflow-wrap:anywhere; }
+.badge { display:inline-block; padding:1px 8px; border-radius:6px; font-size:13px; font-weight:700; }
+.badge.S { color:var(--s); background:var(--s-soft); }
+.badge.C { color:var(--c); background:var(--c-soft); }
+.badge.U { color:var(--u); background:var(--u-soft); }
+.judgments { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.judgments > div { border:1px solid var(--line); border-radius:8px; padding:11px; }
+.reason { margin:9px 0 0; }
+details summary { color:var(--accent); cursor:pointer; }
+mark { background:var(--mark); color:inherit; }
+@media (max-width:1200px) { .layout { grid-template-columns:220px minmax(0,1fr); }
+  .docs { grid-column:2; position:static; max-height:none; } }
+@media (max-width:760px) { .layout { display:block; }
+  .list { position:static; max-height:230px; margin-bottom:14px; }
+  .docs { margin-top:14px; } .judgments { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header><h1>A6 · 14 条人机分歧</h1><span class="small muted">只读查看</span>
+  <span class="spacer"></span><a href="/">返回人工抽查</a></header>
+<main>
+  <p class="intro small muted">左侧选一条，查看陈述、完整回答、双方标签与引文。右侧是人工审查依据的段落 1–5。分歧不自动等于裁判错误；自动裁判可额外使用 ALCE 参考。</p>
+  <div id="app">正在加载…</div>
+</main>
+<script>
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const badge = label => `<span class="badge ${esc(label)}">${esc(label)}</span>`;
+const key = item => `${item.answer_id}/${item.claim_id}`;
+const evidence = items => items.length ? items.map(e =>
+  `<div class="evidence"><b>${e.document_id === "alce_reference" ? "裁判专用参考" : "段落 " + esc(e.document_id)}</b><br>${esc(e.quote)}</div>`
+).join("") : `<p class="small muted">未引用证据</p>`;
+const highlighted = (answer, original) => {
+  const at = answer.indexOf(original);
+  if (at < 0) return esc(answer);
+  return esc(answer.slice(0, at)) + "<mark>" + esc(original) + "</mark>" + esc(answer.slice(at + original.length));
+};
+let items = [], selected = 0;
+function render() {
+  const t = items[selected];
+  document.getElementById("app").innerHTML = `<div class="layout">
+    <nav class="card list" aria-label="14 条分歧">
+      ${items.map((x,i) => `<button data-i="${i}" class="${i === selected ? "current" : ""}">
+        <span class="key">${esc(key(x))}</span> ${badge(x.automated_label)} → ${badge(x.human_label)}
+        <div class="topic">${esc(x.topic_id)} · ${x.model_role === "weak" ? "Qwen" : "Sol"} · ${esc(x.reviewer)}</div>
+      </button>`).join("")}
+    </nav>
+    <section class="stack">
+      <div class="card"><h2>第 ${selected+1} / ${items.length} 条 · ${esc(key(t))}</h2>
+        <div class="small muted">${esc(t.topic_id)} · ${t.model_role === "weak" ? "Qwen" : "Sol"} · 审查者 ${esc(t.reviewer)}</div>
+        <p><b>题目：</b>${esc(t.question)}</p></div>
+      <div class="card"><h2>要核对的陈述</h2><div class="claim">${esc(t.claim)}</div>
+        <h2 style="margin-top:15px">回答中的原句</h2><div class="quote">${esc(t.original_quote)}</div>
+        <details style="margin-top:12px"><summary>展开完整回答（原句高亮）</summary>
+          <p class="answer">${highlighted(t.answer,t.original_quote)}</p></details></div>
+      <div class="card"><h2>人机判断</h2><div class="judgments">
+        <div><b>自动裁判 ${badge(t.automated_label)}</b>
+          <p class="reason">${esc(t.automated_reason)}</p>${evidence(t.automated_evidence)}</div>
+        <div><b>人工 ${badge(t.human_label)}</b>
+          ${evidence(t.human_evidence)}</div>
+      </div></div>
+    </section>
+    <aside class="docs"><div class="small muted">人工判断所用材料：段落 1–5</div>
+      ${t.reference_documents.map(d => `<div class="card doc"><div class="head">
+        <span class="id">段落 ${esc(d.id)}</span><span class="title">${esc(d.title)}</span></div>
+        <div class="text">${esc(d.text)}</div></div>`).join("")}</aside>
+  </div>`;
+  document.querySelectorAll(".list button").forEach(b => b.onclick = () => {
+    selected = Number(b.dataset.i); history.replaceState(null,"","#"+encodeURIComponent(key(items[selected])));
+    render(); window.scrollTo(0,0);
+  });
+}
+(async () => {
+  try {
+    const response = await fetch("/api/disagreements");
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || response.statusText);
+    items = data.items;
+    if (items.length !== 14) throw new Error(`预期 14 条分歧，实际 ${items.length} 条。请重新核对汇总文件。`);
+    const saved = decodeURIComponent(location.hash.slice(1));
+    selected = Math.max(0, items.findIndex(x => key(x) === saved));
+    render();
+  } catch (error) {
+    document.getElementById("app").innerHTML = `<div class="card">${esc(error.message)}</div>`;
+  }
+})();
+</script>
+</body>
+</html>

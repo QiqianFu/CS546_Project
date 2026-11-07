@@ -1,10 +1,11 @@
 """Local web app for the A6 blind human spot check.
 
 Start it with review/start_review.command (macOS), review/start_review.sh, or
-review/start_review.bat (Windows). It serves only the reviewer materials: the 65
-sampled claims, the anonymous answers, and their reference documents. It never reads
-coordinator_key.json or any automated label. Each reviewer's work is saved after
-every click to review/submissions/<name>.json; submit it with review/submit.py.
+review/start_review.bat (Windows). The original review API serves only the 65
+sampled claims, anonymous answers, and their reference documents. After all four
+reviews are complete, a separate read-only page shows saved human/automatic
+disagreements. Each reviewer's work is saved after every click to
+review/submissions/<name>.json; submit it with review/submit.py.
 
 Only the Python standard library is used, and the server listens on 127.0.0.1 only.
 """
@@ -26,6 +27,7 @@ from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 REVIEW_DIR = ROOT / "arena/reviews/a6-formal-20261026-v1"
+COMPARISON = ROOT / "reports/a6-formal-20261026/human_comparison.csv"
 TOPICS = ROOT / "compare/inputs/topics.json"
 APP_DIR = Path(__file__).resolve().parent
 ASSIGNMENTS = APP_DIR / "assignments.json"
@@ -107,6 +109,38 @@ class ReviewStore:
                         "topics": self.assignment["reviewers"][name]})
         return out
 
+    def disagreements(self):
+        """Show saved A6 disagreements only after all independent reviews are complete."""
+        if any(row["done"] != row["total"] for row in self.summary()):
+            raise ValueError("四人的审查尚未全部完成，暂不显示自动标签。")
+        comparison = json.loads(COMPARISON.with_suffix(".json").read_text(encoding="utf-8"))
+        for name, expected in comparison["sources"]["submissions_sha256"].items():
+            actual = hashlib.sha256(self.path(name).read_bytes()).hexdigest()
+            if actual != expected:
+                raise ValueError("人工提交与已保存的人机对比不一致，请先重算对比。")
+        with COMPARISON.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        if len(rows) != len(self.items) or {f"{r['answer_id']}/{r['claim_id']}" for r in rows} != set(self.items):
+            raise ValueError("人机对比文件与当前审查样本不一致。")
+        out = []
+        for row in rows:
+            if row["reference_only"] == "True" or row["human_label"] == "ABSTAIN":
+                continue
+            if row["automated_label"] == row["human_label"]:
+                continue
+            item = self.items[f"{row['answer_id']}/{row['claim_id']}"]
+            if row["reviewer"] != item["reviewer"] or row["topic_id"] != item["topic_id"] or row["claim"] != item["claim"]:
+                raise ValueError("人机对比文件与当前审查材料不一致。")
+            out.append({
+                **item,
+                "model_role": row["model_role"], "reviewer": row["reviewer"],
+                "automated_label": row["automated_label"], "human_label": row["human_label"],
+                "automated_reason": row["automated_reason"],
+                "automated_evidence": json.loads(row["automated_evidence"]),
+                "human_evidence": json.loads(row["human_evidence"]),
+            })
+        return out
+
     def validate(self, name, payload):
         key = payload.get("key", "")
         item = self.items.get(key)
@@ -152,6 +186,7 @@ class ReviewStore:
 
 def make_handler(store):
     page = (APP_DIR / "index.html").read_bytes()
+    comparison_page = (APP_DIR / "disagreements.html").read_bytes()
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, fmt, *args):
@@ -171,6 +206,10 @@ def make_handler(store):
             try:
                 if url.path in ("/", "/index.html"):
                     return self.send(200, page, "text/html; charset=utf-8")
+                if url.path == "/disagreements":
+                    return self.send(200, comparison_page, "text/html; charset=utf-8")
+                if url.path == "/api/disagreements":
+                    return self.send(200, {"items": store.disagreements()})
                 if url.path == "/api/reviewers":
                     return self.send(200, {"reviewers": store.summary(), "platform": sys.platform})
                 if url.path == "/api/tasks":
@@ -178,6 +217,8 @@ def make_handler(store):
                     return self.send(200, {"tasks": store.tasks(name), "results": store.load(name)["results"]})
             except KeyError as exc:
                 return self.send(404, {"error": str(exc)})
+            except ValueError as exc:
+                return self.send(409, {"error": str(exc)})
             self.send(404, {"error": "Not found"})
 
         def do_POST(self):

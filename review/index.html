@@ -28,6 +28,8 @@ header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; back
 header h1 { font-size: 17px; margin: 0; }
 header .who { color: var(--muted); }
 header .spacer { flex: 1; }
+header a { color: var(--accent); text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
 button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line);
   background: var(--panel); color: var(--ink); padding: 7px 14px; }
 button:hover { border-color: var(--accent); }
@@ -109,6 +111,7 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
   <span class="spacer"></span>
   <div class="bar" id="barWrap" hidden><div id="bar"></div></div>
   <span class="small muted" id="count"></span>
+  <a href="/disagreements">查看 14 条分歧</a>
   <button id="switch" hidden>换人</button>
 </header>
 <main id="app"></main>
