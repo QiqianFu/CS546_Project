@@ -47,43 +47,48 @@ For human checking, we sampled `ceil(20%)` of the claims from each anonymous ans
 | Answers scored | 8 / 8 | 8 / 8 |
 | Claims | 143 | 141 |
 | Mean words per answer | 127.4 | 131.6 |
-| S claims | 52 (36.4%) | 36 (25.5%) |
-| Mean S per answer | 6.5 | 4.5 |
-| U claims | 91 (63.6%) | 104 (73.8%) |
+| S claims | **52 (36.4%)** | 36 (25.5%) |
+| Mean S per answer | **6.5** | 4.5 |
+| U claims | **91 (63.6%)** | 104 (73.8%) |
 | C claims | 0 | 1 |
 
-Table 1: Main results from the `gpt-6.1-sol` automatic judge. Rates use each model's extracted-claim count as denominator.
+Table 1: Main results from the `gpt-6.1-sol` judge. Percentages are out of each model's own claims. Bold marks the better value in a row: more S, fewer U. C is too rare to compare.
 
-Qwen has 16 more S claims and an S rate 10.83 percentage points higher than Sol. Sol has 13 more U claims. Both models produced similar numbers of claims and words, so the difference is not simply that Qwen said much less. Qwen has the higher S rate on six of the eight paired questions; Sol is higher on questions 18 and 909. The average paired difference in S rate, Sol minus Qwen, is -11.63 percentage points. With eight questions and one generation per condition, we treat this as descriptive evidence, not a population estimate or significance result.
+The main numbers are in Table 1. Qwen ends up with 52 supported claims and Sol with 36, which is 36.4% against 25.5% of each model's claims. This is not because Qwen wrote less. The two models produced almost the same number of claims (143 and 141) and about the same number of words. Most of what Sol loses in S shows up as U, where it has 13 more claims than Qwen.
 
-| Question ID | Qwen S / N | Sol S / N |
-|---|---:|---:|
-| 611 | 8 / 26 | 2 / 18 |
-| 750 | 13 / 17 | 8 / 16 |
-| 777 | 6 / 13 | 4 / 11 |
-| 909 | 8 / 16 | 10 / 18 |
-| 512 | 2 / 12 | 0 / 14 |
-| 18 | 6 / 26 | 8 / 25 |
-| 627 | 4 / 18 | 2 / 21 |
-| 363 | 5 / 15 | 2 / 18 |
+The same thing happens on most questions. Qwen has the higher S rate on six of the eight, and averaged over the eight questions its S rate is about 12 points above Sol's. Sol is ahead on the other two. Appendix A gives the counts for every question and looks at a few of them more closely. With eight questions and one answer per model we did not run a significance test, so we only describe what we saw.
 
-Table 2: Supported claims by paired question, using the automatic labels. The complete S/C/U breakdown is in the saved evaluation report.
+C barely appears: one claim out of 284, from Sol. We had agreed beforehand to compare only S and U if there were fewer than ten C claims, so we just report the count. What stands out more is how much U there is. About two thirds of each model's claims cannot be checked against five short passages. U here means the passages do not cover the claim. It does not mean the claim is wrong.
 
-Only one of 284 claims was marked C (0.35%), below our predefined threshold for a quantitative C comparison. We therefore do not compute a model difference in C rate or call U claims errors. The many U labels are the more interesting signal: the short passages leave a large part of both answers unverifiable. On question 512, for example, Qwen's supported statements include definitions of oscillating and rotating lights, while several of Sol's more detailed proposed physical mechanisms are U because the supplied text does not establish them. This case also warns that S is not the same thing as answering the central question well.
+## 5 Checking the Judge Ourselves
 
-## 5 Human Check of the Judge
+The judge is a model too, so we checked part of its work by hand. Each of us took two questions and labeled the sampled claims from both models' answers, 65 claims in total. We used only the five passages, and we did not look at the judge's labels or at which model wrote which answer.
 
-All 65 assigned reviews were submitted. One sampled automatic S cited only the judge-only ALCE reference, and one reviewer abstained. Among the remaining 63 comparable decisions, 49 matched the automatic label (77.8%) and 14 differed. Agreement was 24/33 (72.7%) on Qwen claims and 25/30 (83.3%) on Sol claims. The human labels in this comparable sample also gave Qwen more S claims, 15/33 versus 8/30 for Sol, although this small sample is not a second full evaluation.
+Two of the 65 are left out of the comparison. In one, the judge's S quoted only the ALCE reference answer, which we could not see. In the other, one of us could not decide and abstained. That leaves 63 claims.
 
-The 14 differences comprise four automatic S / human U, eight automatic U / human S, and two automatic U / human C. Some disagreements turn on a single strong word. For example, on question 611, a human reviewer accepted a claim that subscription delivery was *primarily* how Dollar Shave Club profited; the automatic judge marked it U because the passage describes monthly shipments but not the main source of profit. On question 18, a human reviewer accepted that Napoleon's conquests *inspired* Italian nationalism, while the judge treated the source's *may have precipitated* as weaker than the claim. We also found two human C labels in the 4K question whose cited sentence says a 1080p screen can display 4K video; that sentence does not directly refute claims about downsampling or lost detail. We therefore report raw disagreement rather than declaring every disagreement an automatic error.
+| Claims from | Compared | Same label | κ | φ |
+|---|---:|---:|---:|---:|
+| Both models | 63 | 49 (77.8%) | 0.53 | 0.58 |
+| Qwen | 33 | 24 (72.7%) | 0.46 | 0.51 |
+| Sol | 30 | 25 (83.3%) | 0.57 | 0.64 |
 
-No automatic C was sampled, so we learned little about the judge's ability to identify contradictions. The review interface did not collect independent annotations of missing or duplicate claim splits. Human reviewers were not a perfect gold standard either: each item had one reviewer, and one teammate had helped run the automatic experiment. These points matter when interpreting 77.8% agreement.
+Table 2: How well our labels match the judge's. κ is Cohen's kappa over the three labels. φ is the correlation between our labels and the judge's when every claim is coded as S or not S.
+
+We gave the same label as the judge on 49 of the 63 claims. That number alone looks better than it should, because most claims are U and two people who answered U every time would already agree a lot. Cohen's κ takes this out and comes to 0.53, which is usually read as moderate agreement. If we only ask whether a claim is S or not, the correlation between our labels and the judge's is φ = 0.58. With 63 claims these numbers are rough: resampling the claims gives a 95% range for κ of about 0.3 to 0.7. Both numbers are a little higher on Sol's claims than on Qwen's, but the two subsets are too small to say the judge is really better on one model.
+
+We also looked at whole answers. For each of the 16 answers we took the share of its sampled claims labeled S, once from the judge and once from us. The Spearman correlation between the two is 0.55. Each answer has only three to six sampled claims, so this is noisy, but the judge and we mostly agree on which answers are better supported.
+
+The main result holds up on this sample. The judge gave S to 13 of Qwen's 33 claims and 6 of Sol's 30. By our own labels it is 15 and 8. We were a bit more generous than the judge, but by the same amount for both models, so Qwen is still ahead and the disagreements do not favor either one.
+
+When we disagreed, we were usually the more generous side. Eight claims that the judge called U we called S, four went the other way, and twice one of us chose C where the judge said U. Many of these come down to one word in the claim, such as *primarily* or *inspired*. Appendix B goes through examples. We did not go back and settle the 14 cases, so we cannot say who was right each time.
+
+Some things this check cannot tell us. Only one of us read each claim, so we do not know how much we would disagree with each other. The judge's single C was not in the sample, so we learned nothing about how well it finds contradictions. We only checked labels, not whether the judge split the answers into claims sensibly. And one of us had also run the automatic pipeline, although the answers were anonymized for the review.
 
 ## 6 Discussion
 
 ### 6.1 Why might Qwen look better here?
 
-Before running the experiment, we expected Sol to perform better because we considered it the stronger model. However, Table 1 showed the opposite result. After reviewing the answers, we noticed that Qwen often stayed closer to the information in the provided passages, while Sol sometimes included more detailed explanations that were not directly supported by those passages. For example, in the light question, a definition taken from the passage could receive an S label even if it only partially answered the question. In contrast, an explanation that sounded reasonable but was not supported by the passage could receive a U label. We think this difference in answer style may help explain the results, although we did not measure it directly.
+Before running the experiment, we expected Sol to perform better because we considered it the stronger model. However, Table 1 showed the opposite result. After reviewing the answers, we noticed that Qwen often stayed closer to the information in the provided passages, while Sol sometimes included more detailed explanations that were not directly supported by those passages. For example, in the light question (Appendix A), a definition taken from the passage could receive an S label even if it only partially answered the question. In contrast, an explanation that sounded reasonable but was not supported by the passage could receive a U label. We think this difference in answer style may help explain the results, although we did not measure it directly.
 
 Another possible reason is that the models responded differently to the 100–150 word instruction or the provided evidence. We also could not guarantee that the model IDs always referred to the same server versions, and we were unable to control Sol's output length in exactly the same way. Since we only generated one answer per question, we could not determine how much these factors affected the results. For future work, we would like to examine whether claims come directly from the passages or involve additional explanations. We could also use a second judge or more human reviewers to check cases where the evaluations were unclear.
 
@@ -118,3 +123,40 @@ The frozen inputs and common prompt are in `compare/inputs/` and `compare/prompt
 - Spotify Engineering. 2016. SDN Internet Router - Part 1. https://engineering.atspotify.com/2016/01/sdn-internet-router-part-1
 - Spotify Engineering. 2020. How Spotify Aligned CDN Services for a Lightning Fast Streaming Experience. https://engineering.atspotify.com/2020/02/how-spotify-aligned-cdn-services-for-a-lightning-fast-streaming-experience
 - Uber Technologies, Inc. 2026. Annual Report on Form 10-K for the year ended December 31, 2025. https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm
+
+## Appendix A: Results by Question
+
+| Question | Qwen S/C/U | Sol S/C/U | Qwen S rate | Sol S rate |
+|---|---:|---:|---:|---:|
+| 611 | 8/0/18 | 2/0/16 | **30.8%** | 11.1% |
+| 750 | 13/0/4 | 8/0/8 | **76.5%** | 50.0% |
+| 777 | 6/0/7 | 4/0/7 | **46.2%** | 36.4% |
+| 909 | 8/0/8 | 10/0/8 | 50.0% | **55.6%** |
+| 512 | 2/0/10 | 0/0/14 | **16.7%** | 0.0% |
+| 18 | 6/0/20 | 8/0/17 | 23.1% | **32.0%** |
+| 627 | 4/0/14 | 2/0/19 | **22.2%** | 9.5% |
+| 363 | 5/0/10 | 2/1/15 | **33.3%** | 11.1% |
+
+Table 3: Judge labels for each question. Bold marks the higher S rate.
+
+Qwen has the higher S rate on six questions. Sol is ahead on 909 (Windows registry cleaners) and 18 (Italian unification). The gap is largest on 363, 750, and 611.
+
+Question 512 asks why some lights appear to oscillate from a distance. Qwen's two S claims are definitions of oscillating and rotating lights, which one passage states almost word for word. They are supported, but they only partly answer the question. Sol tried to explain the physics instead, and all 14 of its claims are U because the passages do not go into that. This is the clearest case where a higher S count does not mean a better answer.
+
+On question 909, Sol's S claims include simple statements such as that registry cleaners scan the registry, which a passage says directly. Here it is Sol that stays closer to the text, so the overall direction is not the same on every question.
+
+The only C is on question 363, about showing 4K content on a 1080p monitor. Sol said a 4K display is needed to show a whole 4K image pixel for pixel, while one passage describes doing that on an 8K screen. This claim was not in our hand-checked sample.
+
+## Appendix B: Where We Disagreed with the Judge
+
+The 14 disagreements are spread over seven of the eight questions. Question 512 has none, and questions 750, 909, and 363 have three each.
+
+Question 611 (Dollar Shave Club). One claim says such companies profit *primarily* through subscription delivery. One of us marked it S because the passages describe the monthly shipments. The judge marked it U because the passages never say this is the main source of profit.
+
+Question 18 (Italian unification). One claim says Napoleon's conquests *inspired* nationalist movements in Italy. One of us marked it S. The passage says the conquests *may have precipitated* unification, and the judge decided that is weaker than the claim.
+
+Question 750 (pressed pennies). Three of the four cases where the judge said S and we said U are here. They are about whether the law only forbids defacing coins with fraudulent intent, and whether pressed pennies are made as souvenirs. The judge accepted the passages as support and one of us did not.
+
+Question 363 (4K on a 1080p monitor). One of us marked two claims about downsampling and lost detail as C. The sentence quoted for both says a 1080p screen can display 4K video. That does not really contradict the claims, so we think U, the judge's label, is the safer one here.
+
+Looking at these, the judge is strict about single words and we were looser. We do not count either side as wrong in the main results.

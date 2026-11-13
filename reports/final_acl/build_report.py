@@ -84,19 +84,26 @@ def parse_source():
     return title, author, institution, instructor, merged
 
 
+INLINE = r"(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)"
+APPENDIX = re.compile(r"^Appendix [A-Z]:\s+")
+
+
 def tex_escape(value):
     return (value.replace("\\", r"\textbackslash{}")
             .replace("&", r"\&").replace("%", r"\%").replace("$", r"\$")
             .replace("#", r"\#").replace("_", r"\_")
-            .replace("{", r"\{").replace("}", r"\}"))
+            .replace("{", r"\{").replace("}", r"\}")
+            .replace("\u03ba", r"$\kappa$").replace("\u03c6", r"$\phi$"))
 
 
 def tex_inline(value):
-    pieces = re.split(r"(`[^`]+`|\*[^*]+\*)", value)
+    pieces = re.split(INLINE, value)
     output = []
     for piece in pieces:
         if piece.startswith("`") and piece.endswith("`"):
             output.append(r"\texttt{" + tex_escape(piece[1:-1]) + "}")
+        elif piece.startswith("**") and piece.endswith("**") and len(piece) > 4:
+            output.append(r"\textbf{" + tex_escape(piece[2:-2]) + "}")
         elif piece.startswith("*") and piece.endswith("*"):
             output.append(r"\emph{" + tex_escape(piece[1:-1]) + "}")
         else:
@@ -123,6 +130,7 @@ def make_tex(title, author, institution, instructor, blocks):
     ]
     abstract_open = False
     refs = False
+    appendix = False
     for kind, value in blocks:
         if kind == "heading":
             if abstract_open:
@@ -134,6 +142,11 @@ def make_tex(title, author, institution, instructor, blocks):
             elif value == "References":
                 out.append(r"\section*{References}")
                 refs = True
+            elif APPENDIX.match(value):
+                if not appendix:
+                    out.append(r"\appendix")
+                    appendix = True
+                out.append(r"\section{" + tex_escape(APPENDIX.sub("", value)) + "}")
             elif value in {"Limitations", "Reproducibility"}:
                 out.append(r"\section*{" + tex_escape(value) + "}")
             else:
@@ -146,7 +159,7 @@ def make_tex(title, author, institution, instructor, blocks):
             rows, caption = value
             columns = "l" + "r" * (len(rows[0]) - 1)
             caption_text = re.sub(r"^Table\s+\d+:\s*", "", caption)
-            out += [r"\begin{table}[t]", r"\centering\small",
+            out += [r"\begin{table}[h]" if appendix else r"\begin{table}[t]", r"\centering\small",
                     r"\caption{" + tex_inline(caption_text) + "}",
                     r"\resizebox{\columnwidth}{!}{%", r"\begin{tabular}{" + columns + "}", r"\toprule"]
             for row_index, row in enumerate(rows):
@@ -170,11 +183,13 @@ def make_tex(title, author, institution, instructor, blocks):
 
 
 def pdf_inline(value):
-    pieces = re.split(r"(`[^`]+`|\*[^*]+\*)", value)
+    pieces = re.split(INLINE, value)
     output = []
     for piece in pieces:
         if piece.startswith("`") and piece.endswith("`"):
             output.append("<font name='Courier' size='8.5'>" + html.escape(piece[1:-1]) + "</font>")
+        elif piece.startswith("**") and piece.endswith("**") and len(piece) > 4:
+            output.append("<b>" + html.escape(piece[2:-2]) + "</b>")
         elif piece.startswith("*") and piece.endswith("*"):
             output.append("<i>" + html.escape(piece[1:-1]) + "</i>")
         else:
@@ -183,11 +198,20 @@ def pdf_inline(value):
 
 
 def register_fonts():
-    font_dir = Path(r"C:\Windows\Fonts")
-    pdfmetrics.registerFont(TTFont("TimesNew", str(font_dir / "times.ttf")))
-    pdfmetrics.registerFont(TTFont("TimesNew-Bold", str(font_dir / "timesbd.ttf")))
-    pdfmetrics.registerFont(TTFont("TimesNew-Italic", str(font_dir / "timesi.ttf")))
-    pdfmetrics.registerFont(TTFont("TimesNew-BoldItalic", str(font_dir / "timesbi.ttf")))
+    # Windows first, then the macOS location of the same Times New Roman files.
+    candidates = [
+        (Path(r"C:\Windows\Fonts"), ("times.ttf", "timesbd.ttf", "timesi.ttf", "timesbi.ttf")),
+        (Path("/System/Library/Fonts/Supplemental"),
+         ("Times New Roman.ttf", "Times New Roman Bold.ttf",
+          "Times New Roman Italic.ttf", "Times New Roman Bold Italic.ttf")),
+    ]
+    for font_dir, files in candidates:
+        if all((font_dir / name).exists() for name in files):
+            break
+    else:
+        raise FileNotFoundError("Times New Roman font files were not found")
+    for name, file in zip(("TimesNew", "TimesNew-Bold", "TimesNew-Italic", "TimesNew-BoldItalic"), files):
+        pdfmetrics.registerFont(TTFont(name, str(font_dir / file)))
     pdfmetrics.registerFontFamily("TimesNew", normal="TimesNew", bold="TimesNew-Bold",
                                   italic="TimesNew-Italic", boldItalic="TimesNew-BoldItalic")
 
@@ -250,14 +274,26 @@ def make_pdf(title, author, institution, instructor, blocks):
              Paragraph(html.escape(author), style["author"]),
              Paragraph(html.escape(institution), style["institution"]),
              Paragraph(html.escape(instructor), style["instructor"]), FrameBreak()]
+    appendix_started = False
     for kind, value in blocks:
         if kind in {"heading", "subheading"}:
+            if kind == "heading" and APPENDIX.match(value) and not appendix_started:
+                # Start the appendix in a fresh column so it is not split from its heading.
+                appendix_started = True
+                story.append(FrameBreak())
             story.append(Paragraph(html.escape(value), style[kind]))
         elif kind == "paragraph":
             story.append(Paragraph(pdf_inline(value), style["body"]))
         elif kind == "table":
             rows, caption = value
-            column_widths = [column * 0.46] + [column * 0.54 / (len(rows[0]) - 1)] * (len(rows[0]) - 1)
+            # Size the value columns to their widest line; the label column takes the rest.
+            def cell_width(cell):
+                # A header such as "Qwen `qwen-flash`" may break before the code part.
+                return max(pdfmetrics.stringWidth(part.replace("*", "").strip("` "),
+                                                  "Courier" if "`" in part else "TimesNew-Bold", 8.5)
+                           for part in re.split(r" (?=`)", cell))
+            value_widths = [max(cell_width(row[i]) for row in rows) + 10 for i in range(1, len(rows[0]))]
+            column_widths = [max(column - sum(value_widths), column * 0.25)] + value_widths
             cells = [[Paragraph(pdf_inline(cell), style["table"]) for cell in row] for row in rows]
             table = Table(cells, colWidths=column_widths, hAlign="LEFT", repeatRows=1,
                           style=TableStyle([

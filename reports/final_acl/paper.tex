@@ -45,7 +45,7 @@ For human checking, we sampled \texttt{ceil(20\%)} of the claims from each anony
 \section{Results}
 \begin{table}[t]
 \centering\small
-\caption{Main results from the \texttt{gpt-6.1-sol} automatic judge. Rates use each model's extracted-claim count as denominator.}
+\caption{Main results from the \texttt{gpt-6.1-sol} judge. Percentages are out of each model's own claims. Bold marks the better value in a row: more S, fewer U. C is too rare to compare.}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lrr}
 \toprule
@@ -54,62 +54,71 @@ Measure & Qwen \texttt{qwen-flash} & Sol \texttt{gpt-5.6-sol} \\
 Answers scored & 8 / 8 & 8 / 8 \\
 Claims & 143 & 141 \\
 Mean words per answer & 127.4 & 131.6 \\
-S claims & 52 (36.4\%) & 36 (25.5\%) \\
-Mean S per answer & 6.5 & 4.5 \\
-U claims & 91 (63.6\%) & 104 (73.8\%) \\
+S claims & \textbf{52 (36.4\%)} & 36 (25.5\%) \\
+Mean S per answer & \textbf{6.5} & 4.5 \\
+U claims & \textbf{91 (63.6\%)} & 104 (73.8\%) \\
 C claims & 0 & 1 \\
 \bottomrule
 \end{tabular}}
 \end{table}
-Qwen has 16 more S claims and an S rate 10.83 percentage points higher than Sol. Sol has 13 more U claims. Both models produced similar numbers of claims and words, so the difference is not simply that Qwen said much less. Qwen has the higher S rate on six of the eight paired questions; Sol is higher on questions 18 and 909. The average paired difference in S rate, Sol minus Qwen, is -11.63 percentage points. With eight questions and one generation per condition, we treat this as descriptive evidence, not a population estimate or significance result.
+The main numbers are in Table 1. Qwen ends up with 52 supported claims and Sol with 36, which is 36.4\% against 25.5\% of each model's claims. This is not because Qwen wrote less. The two models produced almost the same number of claims (143 and 141) and about the same number of words. Most of what Sol loses in S shows up as U, where it has 13 more claims than Qwen.
+
+The same thing happens on most questions. Qwen has the higher S rate on six of the eight, and averaged over the eight questions its S rate is about 12 points above Sol's. Sol is ahead on the other two. Appendix A gives the counts for every question and looks at a few of them more closely. With eight questions and one answer per model we did not run a significance test, so we only describe what we saw.
+
+C barely appears: one claim out of 284, from Sol. We had agreed beforehand to compare only S and U if there were fewer than ten C claims, so we just report the count. What stands out more is how much U there is. About two thirds of each model's claims cannot be checked against five short passages. U here means the passages do not cover the claim. It does not mean the claim is wrong.
+
+\section{Checking the Judge Ourselves}
+The judge is a model too, so we checked part of its work by hand. Each of us took two questions and labeled the sampled claims from both models' answers, 65 claims in total. We used only the five passages, and we did not look at the judge's labels or at which model wrote which answer.
+
+Two of the 65 are left out of the comparison. In one, the judge's S quoted only the ALCE reference answer, which we could not see. In the other, one of us could not decide and abstained. That leaves 63 claims.
 
 \begin{table}[t]
 \centering\small
-\caption{Supported claims by paired question, using the automatic labels. The complete S/C/U breakdown is in the saved evaluation report.}
+\caption{How well our labels match the judge's. $\kappa$ is Cohen's kappa over the three labels. $\phi$ is the correlation between our labels and the judge's when every claim is coded as S or not S.}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{lrr}
+\begin{tabular}{lrrrr}
 \toprule
-Question ID & Qwen S / N & Sol S / N \\
+Claims from & Compared & Same label & $\kappa$ & $\phi$ \\
 \midrule
-611 & 8 / 26 & 2 / 18 \\
-750 & 13 / 17 & 8 / 16 \\
-777 & 6 / 13 & 4 / 11 \\
-909 & 8 / 16 & 10 / 18 \\
-512 & 2 / 12 & 0 / 14 \\
-18 & 6 / 26 & 8 / 25 \\
-627 & 4 / 18 & 2 / 21 \\
-363 & 5 / 15 & 2 / 18 \\
+Both models & 63 & 49 (77.8\%) & 0.53 & 0.58 \\
+Qwen & 33 & 24 (72.7\%) & 0.46 & 0.51 \\
+Sol & 30 & 25 (83.3\%) & 0.57 & 0.64 \\
 \bottomrule
 \end{tabular}}
 \end{table}
-Only one of 284 claims was marked C (0.35\%), below our predefined threshold for a quantitative C comparison. We therefore do not compute a model difference in C rate or call U claims errors. The many U labels are the more interesting signal: the short passages leave a large part of both answers unverifiable. On question 512, for example, Qwen's supported statements include definitions of oscillating and rotating lights, while several of Sol's more detailed proposed physical mechanisms are U because the supplied text does not establish them. This case also warns that S is not the same thing as answering the central question well.
+We gave the same label as the judge on 49 of the 63 claims. That number alone looks better than it should, because most claims are U and two people who answered U every time would already agree a lot. Cohen's $\kappa$ takes this out and comes to 0.53, which is usually read as moderate agreement. If we only ask whether a claim is S or not, the correlation between our labels and the judge's is $\phi$ = 0.58. With 63 claims these numbers are rough: resampling the claims gives a 95\% range for $\kappa$ of about 0.3 to 0.7. Both numbers are a little higher on Sol's claims than on Qwen's, but the two subsets are too small to say the judge is really better on one model.
 
-\section{Human Check of the Judge}
-All 65 assigned reviews were submitted. One sampled automatic S cited only the judge-only ALCE reference, and one reviewer abstained. Among the remaining 63 comparable decisions, 49 matched the automatic label (77.8\%) and 14 differed. Agreement was 24/33 (72.7\%) on Qwen claims and 25/30 (83.3\%) on Sol claims. The human labels in this comparable sample also gave Qwen more S claims, 15/33 versus 8/30 for Sol, although this small sample is not a second full evaluation.
+We also looked at whole answers. For each of the 16 answers we took the share of its sampled claims labeled S, once from the judge and once from us. The Spearman correlation between the two is 0.55. Each answer has only three to six sampled claims, so this is noisy, but the judge and we mostly agree on which answers are better supported.
 
-The 14 differences comprise four automatic S / human U, eight automatic U / human S, and two automatic U / human C. Some disagreements turn on a single strong word. For example, on question 611, a human reviewer accepted a claim that subscription delivery was \emph{primarily} how Dollar Shave Club profited; the automatic judge marked it U because the passage describes monthly shipments but not the main source of profit. On question 18, a human reviewer accepted that Napoleon's conquests \emph{inspired} Italian nationalism, while the judge treated the source's \emph{may have precipitated} as weaker than the claim. We also found two human C labels in the 4K question whose cited sentence says a 1080p screen can display 4K video; that sentence does not directly refute claims about downsampling or lost detail. We therefore report raw disagreement rather than declaring every disagreement an automatic error.
+The main result holds up on this sample. The judge gave S to 13 of Qwen's 33 claims and 6 of Sol's 30. By our own labels it is 15 and 8. We were a bit more generous than the judge, but by the same amount for both models, so Qwen is still ahead and the disagreements do not favor either one.
 
-No automatic C was sampled, so we learned little about the judge's ability to identify contradictions. The review interface did not collect independent annotations of missing or duplicate claim splits. Human reviewers were not a perfect gold standard either: each item had one reviewer, and one teammate had helped run the automatic experiment. These points matter when interpreting 77.8\% agreement.
+When we disagreed, we were usually the more generous side. Eight claims that the judge called U we called S, four went the other way, and twice one of us chose C where the judge said U. Many of these come down to one word in the claim, such as \emph{primarily} or \emph{inspired}. Appendix B goes through examples. We did not go back and settle the 14 cases, so we cannot say who was right each time.
+
+Some things this check cannot tell us. Only one of us read each claim, so we do not know how much we would disagree with each other. The judge's single C was not in the sample, so we learned nothing about how well it finds contradictions. We only checked labels, not whether the judge split the answers into claims sensibly. And one of us had also run the automatic pipeline, although the answers were anonymized for the review.
 
 \section{Discussion}
 \subsection{Why might Qwen look better here?}
-We had put Sol in the stronger tier before seeing outputs, so the direction of Table 1 was unexpected. Our qualitative reading suggests a possible explanation: Qwen sometimes stays close to the language of the supplied passages, whereas Sol sometimes tries to give a fuller explanation using background knowledge. The light example above fits this story: definitions in the passages can earn S even when they only partly address the question, while a plausible but undocumented mechanism earns U. This is a hypothesis about answer style, not a measured causal result. We did not quantify extractiveness, answer relevance, or how often either model used outside knowledge.
+Before running the experiment, we expected Sol to perform better because we considered it the stronger model. However, Table 1 showed the opposite result. After reviewing the answers, we noticed that Qwen often stayed closer to the information in the provided passages, while Sol sometimes included more detailed explanations that were not directly supported by those passages. For example, in the light question (Appendix A), a definition taken from the passage could receive an S label even if it only partially answered the question. In contrast, an explanation that sounded reasonable but was not supported by the passage could receive a U label. We think this difference in answer style may help explain the results, although we did not measure it directly.
 
-Another possibility is that the two models react differently to the same 100-150 word instruction or to the available evidence. The service alias \texttt{qwen-flash} and the Codex model IDs do not identify immutable server snapshots, and Sol's output length could not be capped in the same way. We cannot separate these factors with one run per question. A follow-up could code each claim as a close paraphrase, a synthesis across passages, or a new mechanism, and ask a second judge or human adjudicators to check the disputed cases.
+Another possible reason is that the models responded differently to the 100–150 word instruction or the provided evidence. We also could not guarantee that the model IDs always referred to the same server versions, and we were unable to control Sol's output length in exactly the same way. Since we only generated one answer per question, we could not determine how much these factors affected the results. For future work, we would like to examine whether claims come directly from the passages or involve additional explanations. We could also use a second judge or more human reviewers to check cases where the evaluations were unclear.
 
 \subsection{Old evidence and present-day truth}
-Question 777 is about a VPN making an internet connection faster. One frozen passage names Skype and Spotify as examples of peer-networking activity slowed by an ISP. Spotify's engineering accounts from 2016 and 2020 describe music delivery through CDNs (Spotify Engineering, 2016; 2020). Those later accounts do not disprove the user's older ISP experience, and they do not give us a full audit of every present-day Spotify client. They do show why we should not repeat a time-sensitive passage as an unqualified description of current technology.
+Question 777 asks whether a VPN can make an internet connection faster. One of the provided passages mentions Skype and Spotify as examples of peer-to-peer activity that an ISP might slow down. However, Spotify's engineering posts from 2016 and 2020 describe its use of CDNs for music delivery (Spotify Engineering, 2016; 2020). These posts do not tell us what the user's ISP was doing or how every Spotify client works today. Still, this example made us realize that information from an older passage may not accurately describe how a service works now.
 
-Uber is a separate illustration, not one of our eight scored questions. A present-day statement that Uber is an unprofitable company would conflict with its 2025 annual filing, which reports positive income from operations (Uber Technologies, 2026). The point is not to rescore our answers using web pages after the fact. It is that a frozen benchmark and a current-fact question answer different things. In future work we would attach source dates, distinguish claims about the past from claims about now, and perform a separate current-source audit. Without that step, S means "supported by this dossier," not "true in 2026."
+We also looked at Uber as another example, although it was not one of our eight evaluated questions. Describing Uber as an unprofitable company today would conflict with its 2025 annual report, which shows positive income from operations (Uber Technologies, 2026). This example helped us see the difference between checking an answer against the original passages and checking whether the answer is still true today. In our experiment, we only evaluated support from the frozen evidence. If we were to extend this project, we would want to include a separate check using more recent sources.
 
 \section{Conclusion}
-In this fixed eight-question comparison, Qwen produced more claims supported by the frozen evidence than Sol, despite our prior model-tier assignment. Both models also produced many claims that the evidence could not verify, and the human review found a meaningful number of judge disagreements. The practical lesson for us is to keep three questions separate: Is an answer useful, is it supported by the supplied sources, and is it true at the time of use? Our experiment measured the second question most directly. The other two need more current evidence and more human analysis than this project could provide.
+In our eight-question experiment, Qwen produced more claims supported by the provided evidence than Sol, which was different from what we initially expected. However, both models also generated claims that could not be verified using the given passages. We also found several disagreements between the automatic judge and human reviewers, showing that claim evaluation is not always straightforward.
+
+One important thing we learned is that a model can generate a reasonable answer without fully supporting it with the provided evidence. Our experiment mainly focused on checking this support, rather than measuring overall answer quality or whether every statement is still true today. Since we only tested eight questions, we cannot conclude that Qwen is generally better than Sol. From this project, we learned that evaluating an LLM answer is not just about checking whether it sounds correct. We also need to consider whether its claims are supported by the available evidence and how reliable the evaluation process itself is.
 
 \section*{Limitations}
-This is a course-scale exploratory study, not a benchmark of general model quality. Eight selected questions, one answer per model, no repeated seeds, and one automatic judge limit generalization. The judge belongs to the GPT family, like Sol, and sees ALCE reference material the generators and human reviewers did not see. Six S/C decisions in the full automatic set rely only on that reference; one was sampled and excluded from human-judge agreement. The S/C quote check verifies string occurrence, not semantic entailment. Human labels cover only about 23\% of claims per model, have one reviewer per item, and do not assess missed or redundant splits. We did not measure answer relevance or update the frozen evidence for current facts. The sole automatic C was not in the human sample. For these reasons, neither U nor the human-judge disagreement rate is an estimate of real-world error.
+Our experiment has several limitations. First, we only evaluated eight selected questions, with one generated answer from each model for every question. We did not repeat the generations with different seeds, so our results may not represent how the models would perform across a larger dataset. We also used only one automatic judge, which belongs to the GPT family like Sol. Another concern is that the judge had access to ALCE reference material that the models and human reviewers did not see.
+
+Our human evaluation was also limited. We reviewed about 23\% of the claims from each model, with only one reviewer assigned to each claim. We did not check whether the claims were split correctly or whether any claims were missing. In addition, six S/C decisions in the full automatic evaluation depended only on the ALCE reference material. One of these was sampled and excluded from the human-judge agreement calculation. We did not evaluate answer relevance or update the original passages to check current facts, and the only automatically assigned C claim was not included in the human sample. Because of these limitations, our results should not be treated as estimates of the models' real-world error rates.
 
 \section*{Reproducibility}
-The frozen inputs and common prompt are in \texttt{compare/inputs/} and \texttt{compare/prompts/}. Saved generation is in \texttt{compare/outputs/a6-formal-20261026-v2/}; the automatic claims and paired summaries are in \texttt{compare/evaluations/a6-formal-20261026-v1/}. Human submissions are in \texttt{review/submissions/}, and the comparison is in \texttt{reports/a6-formal-20261026/human\_comparison.json}. The input manifest, requests, response files, stage logs, and source hashes are retained. No new model calls are needed to recompute the tables in this report.
+The frozen inputs and common prompt are in \texttt{compare/inputs/} and \texttt{compare/prompts/}. Saved generation is in \texttt{compare/outputs/a6-formal-20261026-v2/}; the automatic claims and paired summaries are in \texttt{compare/evaluations/a6-formal-20261026-v1/}. Human submissions are in \texttt{review/submissions/}, and the comparison is in \texttt{reports/a6-formal-20261026/human\_comparison.json}. We also saved the input manifest, requests, responses, stage logs, and source hashes. The results in this report can be recalculated from these files without running the models again.
 
 \section*{References}
 \noindent Fan, Angela, Yacine Jernite, Ethan Perez, David Grangier, Jason Weston, and Michael Auli. 2019. ELI5: Long Form Question Answering. \emph{Proceedings of ACL}. \url{https://aclanthology.org/P19-1346/}\par\smallskip
@@ -119,4 +128,46 @@ The frozen inputs and common prompt are in \texttt{compare/inputs/} and \texttt{
 \noindent Spotify Engineering. 2016. SDN Internet Router - Part 1. \url{https://engineering.atspotify.com/2016/01/sdn-internet-router-part-1}\par\smallskip
 \noindent Spotify Engineering. 2020. How Spotify Aligned CDN Services for a Lightning Fast Streaming Experience. \url{https://engineering.atspotify.com/2020/02/how-spotify-aligned-cdn-services-for-a-lightning-fast-streaming-experience}\par\smallskip
 \noindent Uber Technologies, Inc. 2026. Annual Report on Form 10-K for the year ended December 31, 2025. \url{https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm}\par\smallskip
+\appendix
+\section{Results by Question}
+\begin{table}[h]
+\centering\small
+\caption{Judge labels for each question. Bold marks the higher S rate.}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Question & Qwen S/C/U & Sol S/C/U & Qwen S rate & Sol S rate \\
+\midrule
+611 & 8/0/18 & 2/0/16 & \textbf{30.8\%} & 11.1\% \\
+750 & 13/0/4 & 8/0/8 & \textbf{76.5\%} & 50.0\% \\
+777 & 6/0/7 & 4/0/7 & \textbf{46.2\%} & 36.4\% \\
+909 & 8/0/8 & 10/0/8 & 50.0\% & \textbf{55.6\%} \\
+512 & 2/0/10 & 0/0/14 & \textbf{16.7\%} & 0.0\% \\
+18 & 6/0/20 & 8/0/17 & 23.1\% & \textbf{32.0\%} \\
+627 & 4/0/14 & 2/0/19 & \textbf{22.2\%} & 9.5\% \\
+363 & 5/0/10 & 2/1/15 & \textbf{33.3\%} & 11.1\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+Qwen has the higher S rate on six questions. Sol is ahead on 909 (Windows registry cleaners) and 18 (Italian unification). The gap is largest on 363, 750, and 611.
+
+Question 512 asks why some lights appear to oscillate from a distance. Qwen's two S claims are definitions of oscillating and rotating lights, which one passage states almost word for word. They are supported, but they only partly answer the question. Sol tried to explain the physics instead, and all 14 of its claims are U because the passages do not go into that. This is the clearest case where a higher S count does not mean a better answer.
+
+On question 909, Sol's S claims include simple statements such as that registry cleaners scan the registry, which a passage says directly. Here it is Sol that stays closer to the text, so the overall direction is not the same on every question.
+
+The only C is on question 363, about showing 4K content on a 1080p monitor. Sol said a 4K display is needed to show a whole 4K image pixel for pixel, while one passage describes doing that on an 8K screen. This claim was not in our hand-checked sample.
+
+\section{Where We Disagreed with the Judge}
+The 14 disagreements are spread over seven of the eight questions. Question 512 has none, and questions 750, 909, and 363 have three each.
+
+Question 611 (Dollar Shave Club). One claim says such companies profit \emph{primarily} through subscription delivery. One of us marked it S because the passages describe the monthly shipments. The judge marked it U because the passages never say this is the main source of profit.
+
+Question 18 (Italian unification). One claim says Napoleon's conquests \emph{inspired} nationalist movements in Italy. One of us marked it S. The passage says the conquests \emph{may have precipitated} unification, and the judge decided that is weaker than the claim.
+
+Question 750 (pressed pennies). Three of the four cases where the judge said S and we said U are here. They are about whether the law only forbids defacing coins with fraudulent intent, and whether pressed pennies are made as souvenirs. The judge accepted the passages as support and one of us did not.
+
+Question 363 (4K on a 1080p monitor). One of us marked two claims about downsampling and lost detail as C. The sentence quoted for both says a 1080p screen can display 4K video. That does not really contradict the claims, so we think U, the judge's label, is the safer one here.
+
+Looking at these, the judge is strict about single words and we were looser. We do not count either side as wrong in the main results.
+
 \end{document}
