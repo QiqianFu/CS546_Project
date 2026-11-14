@@ -1,4 +1,4 @@
-# More Evidence-Supported Claims from Qwen? A Small Paired Study on ALCE-ELI5
+# Did Qwen Produce More Evidence-Supported Claims Than GPT? A Small Paired Study on ALCE-ELI5
 
 Yuqing Zhang, Qiqian Fu, Zhe Tan, Chengwei Shen<br>
 University of Illinois Urbana-Champaign<br>
@@ -10,11 +10,11 @@ We compare two generators on the same eight ALCE-ELI5 questions and the same fiv
 
 ## 1 Introduction
 
-A model can give a plausible explanation and still say more than the provided sources support. We wanted to see whether a model we had designated as stronger before the experiment would actually produce more *grounded* content when both models read the same short set of passages. Our question is deliberately narrower than "Which model is more knowledgeable?" We ask which model produces more claims supported by this particular evidence, and which leaves more claims that the evidence cannot verify.
+A model can give a reasonable explanation and still say more than the provided sources support. We expected Sol to do better than Qwen, so we wanted to see whether it would make more claims supported by the evidence when both models read the same passages. We are not asking which model knows more overall. We just want to see which model’s claims are backed by the given evidence and which cannot be verified from it.
 
-We use eight explanatory questions from the ALCE-ELI5 collection. Each model answers every question once, without web access or retrieval during generation. We then use one common judge and inspect a sample of its decisions by hand. The result surprised us: the model assigned to the weaker tier, Qwen, receives more supported labels than Sol. We do not take this as a general ranking of the models. The eight questions, their passages, and our judge define the result.
+We use eight explanatory questions from the ALCE-ELI5 collection. Each model answers each question once, without web access or retrieval during generation. We then use the same LLM judge to check both models’ answers and review some of its labels ourselves. To our surprise, Qwen receives more supported labels than Sol. We compare the models only on how well their claims are supported by the evidence in these eight questions. 
 
-One reason to be careful is time. Evidence-grounded evaluation is about agreement with a fixed document collection. A document can be incomplete or old. An answer that is correct now may be U against that collection; a claim that repeats an old source may be S without describing the present. We return to this issue in Section 6.
+Our team also considered time when interpreting the results. We evaluate claims against a fixed set of documents, which may be incomplete or outdated. An answer that is correct today may be labeled U if the documents do not support it. A claim supported by an old source may be labeled S even if it no longer reflects the current situation. We discuss this issue further in Section 6.
 
 ## 2 Background
 
