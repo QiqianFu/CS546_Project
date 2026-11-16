@@ -6,7 +6,7 @@ Instructor: Dr. Dilek Hakkani-Tür
 
 ## Abstract
 
-We compare two generators on the same eight ALCE-ELI5 questions and the same five passages per question. The generators are Qwen `qwen-flash` and GPT `gpt-5.6-sol`; a separate GPT `gpt-6.1-sol` judge splits their 16 answers into atomic claims and labels each claim supported (S), contradicted (C), or unverified (U) against a frozen evidence set. Qwen has 52 supported claims out of 143 (36.4%), while Sol has 36 out of 141 (25.5%). Qwen has the higher S rate on six of eight questions. Four reviewers also checked 65 sampled claims. Of 63 comparable, non-abstained items, 49 match the automatic judge. This is a small study, and our scores measure support in the supplied documents, not whether an answer is true today. In particular, some passages describe technologies or companies at an earlier point in time.
+We compare two generators on the same eight ALCE-ELI5 questions and the same five passages per question. The generators are Qwen `qwen-flash` and GPT `gpt-5.6-sol`; a separate GPT `gpt-6.1-sol` judge splits their 16 answers into atomic claims and labels each claim supported (S), contradicted (C), or unverified (U) against a frozen evidence set. Qwen has 52 supported claims out of 143 (36.4%), while Sol has 36 out of 141 (25.5%). Qwen has the higher S rate on six of eight questions. Four reviewers also checked 65 sampled claims. Of 63 comparable, non-abstained items, 49 match the automatic judge. This is a small study, and our scores measure support in the supplied documents, not whether an answer is true today.
 
 ## 1 Introduction
 
@@ -14,7 +14,7 @@ A model can give a reasonable explanation and still say more than the provided s
 
 We use eight explanatory questions from the ALCE-ELI5 collection. Each model answers each question once, without web access or retrieval during generation. We then use the same LLM judge to check both models’ answers and review some of its labels ourselves. To our surprise, Qwen receives more supported labels than Sol. We compare the models only on how well their claims are supported by the evidence in these eight questions. 
 
-Our team also considered time when interpreting the results. We evaluate claims against a fixed set of documents, which may be incomplete or outdated. An answer that is correct today may be labeled U if the documents do not support it. A claim supported by an old source may be labeled S even if it no longer reflects the current situation. We discuss this issue further in Section 6.
+
 
 ## 2 Background
 
@@ -26,7 +26,9 @@ FActScore motivates the idea of breaking a paragraph into smaller factual statem
 
 ### 3.1 Questions and evidence
 
-Before generating new answers, we froze eight ALCE-ELI5 questions: 611, 750, 777, 909, 512, 18, 627, and 363. We skipped three pilot questions, used seed 546, and kept the first eight remaining questions for which at least one ALCE reference claim was covered by the top five oracle-ranked passages. This rule used ALCE annotations, not either model's answer. Both generators saw the same question, five passages, and instruction. The judge later saw those passages plus the ALCE reference answer and claims, which were not shown to the generators.
+Before either model generated an answer, we selected and finalized eight ALCE-ELI5 questions: 611, 750, 777, 909, 512, 18, 627, and 363. We skipped three pilot questions and used seed 546 to order the remaining candidates. For each question, we took the first five passages from ALCE’s oracle-reranked retrieval results, a version in which passages covering ALCE’s reference claims were moved toward the top. We kept the first eight questions for which ALCE’s annotations indicated that these five passages covered at least one reference claim.
+
+Both generators saw the same question, five passages, and instruction. The judge later saw those passages plus the ALCE reference answer and claims, which were not shown to the generators.
 
 ### 3.2 Generation and judging
 
@@ -38,7 +40,7 @@ We anonymized and shuffled the 16 saved answers. The single `gpt-6.1-sol` judge,
 
 Our main measures are S, C, and U counts and rates over extracted claims. We also report claims and words per answer so that a high S rate cannot hide a very short answer. We compare models question by question. We planned in advance to make S and U the main analysis if C was rare, while still reporting C separately.
 
-For human checking, we sampled `ceil(20%)` of the claims from each anonymous answer using seed 546, without using automatic labels for selection. This gave 65 claims: 33 from Qwen and 32 from Sol. Four group members reviewed their assigned topics. They saw only the five generation passages and could choose S, C, U, or abstain. This differs from the automatic judge's larger dossier, so an automatic S or C supported *only* by the judge-only ALCE reference is reported separately in the comparison.
+For human checking, we sampled `ceil(20%)` of the claims from each anonymous answer using seed 546, without using automatic labels for selection. This gave 65 claims: 33 from Qwen and 32 from Sol. Each of the four group members reviewed their assigned topics. They saw only the five generation passages and could choose S, C, U, or abstain. This differs from the automatic judge's larger dossier, so an automatic S or C supported *only* by the judge-only ALCE reference is reported separately in the comparison.
 
 ## 4 Results
 

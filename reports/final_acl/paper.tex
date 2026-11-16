@@ -8,20 +8,18 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{url}
-\title{More Evidence-Supported Claims from Qwen? A Small Paired Study on ALCE-ELI5}
+\title{Did Qwen Produce More Evidence-Supported Claims Than GPT? A Small Paired Study on ALCE-ELI5}
 \author{Yuqing Zhang, Qiqian Fu, Zhe Tan, Chengwei Shen \\ University of Illinois Urbana-Champaign \\ Instructor: Dr. Dilek Hakkani-Tür}
 \begin{document}
 \maketitle
 \begin{abstract}
-We compare two generators on the same eight ALCE-ELI5 questions and the same five passages per question. The generators are Qwen \texttt{qwen-flash} and GPT \texttt{gpt-5.6-sol}; a separate GPT \texttt{gpt-6.1-sol} judge splits their 16 answers into atomic claims and labels each claim supported (S), contradicted (C), or unverified (U) against a frozen evidence set. Qwen has 52 supported claims out of 143 (36.4\%), while Sol has 36 out of 141 (25.5\%). Qwen has the higher S rate on six of eight questions. Four reviewers also checked 65 sampled claims. Of 63 comparable, non-abstained items, 49 match the automatic judge. This is a small study, and our scores measure support in the supplied documents, not whether an answer is true today. In particular, some passages describe technologies or companies at an earlier point in time.
+We compare two generators on the same eight ALCE-ELI5 questions and the same five passages per question. The generators are Qwen \texttt{qwen-flash} and GPT \texttt{gpt-5.6-sol}; a separate GPT \texttt{gpt-6.1-sol} judge splits their 16 answers into atomic claims and labels each claim supported (S), contradicted (C), or unverified (U) against a frozen evidence set. Qwen has 52 supported claims out of 143 (36.4\%), while Sol has 36 out of 141 (25.5\%). Qwen has the higher S rate on six of eight questions. Four reviewers also checked 65 sampled claims. Of 63 comparable, non-abstained items, 49 match the automatic judge. This is a small study, and our scores measure support in the supplied documents, not whether an answer is true today.
 
 \end{abstract}
 \section{Introduction}
-A model can give a plausible explanation and still say more than the provided sources support. We wanted to see whether a model we had designated as stronger before the experiment would actually produce more \emph{grounded} content when both models read the same short set of passages. Our question is deliberately narrower than "Which model is more knowledgeable?" We ask which model produces more claims supported by this particular evidence, and which leaves more claims that the evidence cannot verify.
+A model can give a reasonable explanation and still say more than the provided sources support. We expected Sol to do better than Qwen, so we wanted to see whether it would make more claims supported by the evidence when both models read the same passages. We are not asking which model knows more overall. We just want to see which model’s claims are backed by the given evidence and which cannot be verified from it.
 
-We use eight explanatory questions from the ALCE-ELI5 collection. Each model answers every question once, without web access or retrieval during generation. We then use one common judge and inspect a sample of its decisions by hand. The result surprised us: the model assigned to the weaker tier, Qwen, receives more supported labels than Sol. We do not take this as a general ranking of the models. The eight questions, their passages, and our judge define the result.
-
-One reason to be careful is time. Evidence-grounded evaluation is about agreement with a fixed document collection. A document can be incomplete or old. An answer that is correct now may be U against that collection; a claim that repeats an old source may be S without describing the present. We return to this issue in Section 6.
+We use eight explanatory questions from the ALCE-ELI5 collection. Each model answers each question once, without web access or retrieval during generation. We then use the same LLM judge to check both models’ answers and review some of its labels ourselves. To our surprise, Qwen receives more supported labels than Sol. We compare the models only on how well their claims are supported by the evidence in these eight questions.
 
 \section{Background}
 ELI5 is a long-form question answering dataset (Fan et al., 2019). ALCE adds a benchmark for answers with citations and supplies retrieved evidence for ELI5 and other datasets (Gao et al., 2023). Our project borrows its questions and passages, but it does not reproduce ALCE's retrieval system or citation metrics. We give the two generators the same preselected passages and ask them not to write citation markers.
@@ -30,7 +28,9 @@ FActScore motivates the idea of breaking a paragraph into smaller factual statem
 
 \section{Experimental Setup}
 \subsection{Questions and evidence}
-Before generating new answers, we froze eight ALCE-ELI5 questions: 611, 750, 777, 909, 512, 18, 627, and 363. We skipped three pilot questions, used seed 546, and kept the first eight remaining questions for which at least one ALCE reference claim was covered by the top five oracle-ranked passages. This rule used ALCE annotations, not either model's answer. Both generators saw the same question, five passages, and instruction. The judge later saw those passages plus the ALCE reference answer and claims, which were not shown to the generators.
+Before either model generated an answer, we selected and finalized eight ALCE-ELI5 questions: 611, 750, 777, 909, 512, 18, 627, and 363. We skipped three pilot questions and used seed 546 to order the remaining candidates. For each question, we took the first five passages from ALCE’s oracle-reranked retrieval results, a version in which passages covering ALCE’s reference claims were moved toward the top. We kept the first eight questions for which ALCE’s annotations indicated that these five passages covered at least one reference claim.
+
+Both generators saw the same question, five passages, and instruction. The judge later saw those passages plus the ALCE reference answer and claims, which were not shown to the generators.
 
 \subsection{Generation and judging}
 Qwen was called through the \texttt{qwen-flash} service alias with thinking disabled, temperature 0, seed 546, and a 400-token output cap. Sol was called as \texttt{gpt-5.6-sol} with low reasoning effort. The Codex interface did not expose a directly comparable output cap, so both models instead received the same request for roughly 100-150 words. We saved requests, answers, returned model IDs, usage, and failures. There was one planned answer per model per question; we did not choose among multiple candidate answers.
@@ -40,7 +40,7 @@ We anonymized and shuffled the 16 saved answers. The single \texttt{gpt-6.1-sol}
 \subsection{Measures and human review}
 Our main measures are S, C, and U counts and rates over extracted claims. We also report claims and words per answer so that a high S rate cannot hide a very short answer. We compare models question by question. We planned in advance to make S and U the main analysis if C was rare, while still reporting C separately.
 
-For human checking, we sampled \texttt{ceil(20\%)} of the claims from each anonymous answer using seed 546, without using automatic labels for selection. This gave 65 claims: 33 from Qwen and 32 from Sol. Four group members reviewed their assigned topics. They saw only the five generation passages and could choose S, C, U, or abstain. This differs from the automatic judge's larger dossier, so an automatic S or C supported \emph{only} by the judge-only ALCE reference is reported separately in the comparison.
+For human checking, we sampled \texttt{ceil(20\%)} of the claims from each anonymous answer using seed 546, without using automatic labels for selection. This gave 65 claims: 33 from Qwen and 32 from Sol. Each of the four group members reviewed their assigned topics. They saw only the five generation passages and could choose S, C, U, or abstain. This differs from the automatic judge's larger dossier, so an automatic S or C supported \emph{only} by the judge-only ALCE reference is reported separately in the comparison.
 
 \section{Results}
 \begin{table}[t]
