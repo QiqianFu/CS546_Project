@@ -1,0 +1,141 @@
+{
+  "output": {
+    "judgments": [
+      {
+        "id": "C1",
+        "label": "S",
+        "reason": "Reference 4 says a 4K monitor is not essential for viewing 4K video. The ALCE reference states that comparing 4K and 1080p does not require a 4K monitor.",
+        "evidence": [
+          {
+            "document_id": "4",
+            "quote": "a 4K monitor is not essential for viewing 4K video"
+          },
+          {
+            "document_id": "alce_reference",
+            "quote": "Comparing 4k and 1080p images does not require viewing them on a 4k monitor."
+          }
+        ]
+      },
+      {
+        "id": "C2",
+        "label": "U",
+        "reason": "No reference states that a 4K monitor is required to show an entire 4K image pixel-for-pixel. Reference 2 discusses showing 4K pixel by pixel on an 8K screen, which does not establish a 4K monitor as a requirement.",
+        "evidence": []
+      },
+      {
+        "id": "C3",
+        "label": "U",
+        "reason": "No reference discusses downsampling a 4K frame for display on a 1080p monitor.",
+        "evidence": []
+      },
+      {
+        "id": "C4",
+        "label": "U",
+        "reason": "No reference describes how downsampling combines source pixels into display pixels.",
+        "evidence": []
+      },
+      {
+        "id": "C5",
+        "label": "U",
+        "reason": "No reference discusses downsampled 4K looking cleaner because of better sampling.",
+        "evidence": []
+      },
+      {
+        "id": "C6",
+        "label": "U",
+        "reason": "No reference mentions aliasing or reduced aliasing from downsampling.",
+        "evidence": []
+      },
+      {
+        "id": "C7",
+        "label": "U",
+        "reason": "No reference connects compression to a cleaner downsampled image.",
+        "evidence": []
+      },
+      {
+        "id": "C8",
+        "label": "U",
+        "reason": "No reference states that downsampled 4K on a 1080p monitor cannot reveal the full 4K detail.",
+        "evidence": []
+      },
+      {
+        "id": "C9",
+        "label": "S",
+        "reason": "The ALCE reference says 4K and 1080p can be compared by showing zoomed-in pictures of each.",
+        "evidence": [
+          {
+            "document_id": "alce_reference",
+            "quote": "It is possible to compare 4k and 1080p resolutions by showing two zoomed in pictures of each."
+          }
+        ]
+      },
+      {
+        "id": "C10",
+        "label": "U",
+        "reason": "The references mention zoomed comparisons. They do not specify a 1080p display showing a native-resolution 4K crop alongside an enlarged 1080p crop.",
+        "evidence": []
+      },
+      {
+        "id": "C11",
+        "label": "S",
+        "reason": "Reference 1 says a 4K TV upscales lower-resolution material to present it, increasing the pixel count.",
+        "evidence": [
+          {
+            "document_id": "1",
+            "quote": "To present lower-resolution material on a 4k TV, the TV has to perform a process called upscaling. This process increases the pixel count of"
+          }
+        ]
+      },
+      {
+        "id": "C12",
+        "label": "U",
+        "reason": "Reference 1 says upscaling increases the pixel count. It does not say the additional pixels are estimated.",
+        "evidence": []
+      },
+      {
+        "id": "C13",
+        "label": "U",
+        "reason": "Reference 1 says upscaled content looks different from native 4K. It does not explicitly say upscaling fails to restore genuine detail.",
+        "evidence": []
+      },
+      {
+        "id": "C14",
+        "label": "U",
+        "reason": "Reference 3 touches on how hard it is to discern resolution differences on small screens. Reference 5 is truncated. Neither explicitly establishes screen size as a factor in perceiving the 4K-versus-1080p difference.",
+        "evidence": []
+      },
+      {
+        "id": "C15",
+        "label": "U",
+        "reason": "Reference 5's mention of viewing is truncated and does not establish viewing distance as a factor.",
+        "evidence": []
+      },
+      {
+        "id": "C16",
+        "label": "U",
+        "reason": "Reference 3 mentions the human eye's difficulty with small screens but does not establish individual eyesight as a factor for 4K versus 1080p.",
+        "evidence": []
+      },
+      {
+        "id": "C17",
+        "label": "U",
+        "reason": "No reference states that source quality determines whether the resolution difference is perceptible.",
+        "evidence": []
+      },
+      {
+        "id": "C18",
+        "label": "U",
+        "reason": "Reference 4 mentions compression only in the context of cost, not as a factor in perceiving the resolution difference.",
+        "evidence": []
+      }
+    ]
+  },
+  "at": "2026-11-21T00:31:00.907493+00:00",
+  "usage": {
+    "input_tokens": 4318,
+    "output_tokens": 2138
+  },
+  "returned_model": "claude-opus-5-5",
+  "request_id": "req_011ChF8UPSJid9VYXFcwQC1h",
+  "attempts": 1
+}

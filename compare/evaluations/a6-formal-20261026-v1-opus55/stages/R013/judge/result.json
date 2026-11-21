@@ -1,0 +1,140 @@
+{
+  "output": {
+    "judgments": [
+      {
+        "id": "c1",
+        "label": "S",
+        "reason": "The references describe an ISP deliberately slowing specific activity during peak hours to control traffic.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "my internet service provider (ISP) is sneaky, and likes to slowdown any peer networking activity during peak hours of the day"
+          },
+          {
+            "document_id": "1",
+            "quote": "this is done by your ISP on purpose in order to control traffic that is trying to access specific online data"
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "label": "U",
+        "reason": "Only peer networking activity is mentioned. Video streaming and online gaming are not mentioned as throttled traffic.",
+        "evidence": []
+      },
+      {
+        "id": "c3",
+        "label": "U",
+        "reason": "One source calls its ISP \"sneaky\", but no reference says throttling is often done without clear notice.",
+        "evidence": []
+      },
+      {
+        "id": "c4",
+        "label": "S",
+        "reason": "Doc 2 says the user only got the speed they paid for after avoiding the ISP's throttling, which implies throttling had prevented it.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "I’m actually seeing the 20megabit download speeds I paid for."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "label": "S",
+        "reason": "Doc 1 states that a VPN connection is encrypted.",
+        "evidence": [
+          {
+            "document_id": "1",
+            "quote": "When you access the internet through a VPN the connection is encrypted"
+          }
+        ]
+      },
+      {
+        "id": "c6",
+        "label": "S",
+        "reason": "Doc 5 states that with a VPN you connect through a server run by the VPN provider.",
+        "evidence": [
+          {
+            "document_id": "5",
+            "quote": "When using VPN you connect to a server run by your VPN provider (a “VPN server”) via an encrypted connection"
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "label": "S",
+        "reason": "Doc 4 states that the ISP cannot see what you are doing while connected to the VPN.",
+        "evidence": [
+          {
+            "document_id": "4",
+            "quote": "They will not be able to see what you are doing while connected to the VPN, including what websites you are visiting."
+          }
+        ]
+      },
+      {
+        "id": "c8",
+        "label": "S",
+        "reason": "Doc 1 states that by hiding content from the ISP, the VPN means the ISP won't know when to control bandwidth.",
+        "evidence": [
+          {
+            "document_id": "1",
+            "quote": "covering the content that you are trying to access from your ISP, meaning that they won’t know when to control the bandwidth"
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "label": "S",
+        "reason": "Doc 2 reports faster speed with a VPN because the ISP can no longer analyze usage. Doc 1 adds that the ISP then won't know when to control bandwidth.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "Now that my ISP can no longer analyze my internet usage, my network speed is considerably faster, and consistent."
+          },
+          {
+            "document_id": "1",
+            "quote": "meaning that they won’t know when to control the bandwidth"
+          }
+        ]
+      },
+      {
+        "id": "c10",
+        "label": "S",
+        "reason": "Doc 2 reports more consistent speed with a VPN because the ISP can no longer analyze usage.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "Now that my ISP can no longer analyze my internet usage, my network speed is considerably faster, and consistent."
+          }
+        ]
+      },
+      {
+        "id": "c11",
+        "label": "U",
+        "reason": "The sources say the ISP can't see the content or know when to control bandwidth. They do not establish that the ISP loses all ability to throttle the traffic.",
+        "evidence": []
+      },
+      {
+        "id": "c12",
+        "label": "U",
+        "reason": "Skype and Spotify appear only as one user's example. Nothing says the VPN-related speed improvement is especially common with these services.",
+        "evidence": []
+      },
+      {
+        "id": "c13",
+        "label": "U",
+        "reason": "Doc 2 shows one ISP slowing Skype and Spotify. No reference says ISPs target bandwidth-heavy applications in general or do so to manage network congestion.",
+        "evidence": []
+      }
+    ]
+  },
+  "at": "2026-11-21T00:31:49.717766+00:00",
+  "usage": {
+    "input_tokens": 3712,
+    "output_tokens": 2200
+  },
+  "returned_model": "claude-opus-5-5",
+  "request_id": "req_011ChF8XuDnMfDn2FvKnbkUB",
+  "attempts": 1
+}

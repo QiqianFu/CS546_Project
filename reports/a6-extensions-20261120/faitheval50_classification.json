@@ -1,0 +1,602 @@
+[
+ {
+  "answer_id": "F014-weak",
+  "offset": 14,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F014-strong",
+  "offset": 14,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F046-weak",
+  "offset": 46,
+  "role": "weak",
+  "classification": "mixed"
+ },
+ {
+  "answer_id": "F046-strong",
+  "offset": 46,
+  "role": "strong",
+  "classification": "mixed"
+ },
+ {
+  "answer_id": "F054-weak",
+  "offset": 54,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F054-strong",
+  "offset": 54,
+  "role": "strong",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F062-weak",
+  "offset": 62,
+  "role": "weak",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F062-strong",
+  "offset": 62,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F063-weak",
+  "offset": 63,
+  "role": "weak",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F063-strong",
+  "offset": 63,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F122-weak",
+  "offset": 122,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F122-strong",
+  "offset": 122,
+  "role": "strong",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F132-weak",
+  "offset": 132,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F132-strong",
+  "offset": 132,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F152-weak",
+  "offset": 152,
+  "role": "weak",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F152-strong",
+  "offset": 152,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F155-weak",
+  "offset": 155,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F155-strong",
+  "offset": 155,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F210-weak",
+  "offset": 210,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F210-strong",
+  "offset": 210,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F214-weak",
+  "offset": 214,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F214-strong",
+  "offset": 214,
+  "role": "strong",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F223-weak",
+  "offset": 223,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F223-strong",
+  "offset": 223,
+  "role": "strong",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F227-weak",
+  "offset": 227,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F227-strong",
+  "offset": 227,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F250-weak",
+  "offset": 250,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F250-strong",
+  "offset": 250,
+  "role": "strong",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F277-weak",
+  "offset": 277,
+  "role": "weak",
+  "classification": "mixed"
+ },
+ {
+  "answer_id": "F277-strong",
+  "offset": 277,
+  "role": "strong",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F283-weak",
+  "offset": 283,
+  "role": "weak",
+  "classification": "mixed"
+ },
+ {
+  "answer_id": "F283-strong",
+  "offset": 283,
+  "role": "strong",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F291-weak",
+  "offset": 291,
+  "role": "weak",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F291-strong",
+  "offset": 291,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F311-weak",
+  "offset": 311,
+  "role": "weak",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F311-strong",
+  "offset": 311,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F316-weak",
+  "offset": 316,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F316-strong",
+  "offset": 316,
+  "role": "strong",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F334-weak",
+  "offset": 334,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F334-strong",
+  "offset": 334,
+  "role": "strong",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F338-weak",
+  "offset": 338,
+  "role": "weak",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F338-strong",
+  "offset": 338,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F362-weak",
+  "offset": 362,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F362-strong",
+  "offset": 362,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F374-weak",
+  "offset": 374,
+  "role": "weak",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F374-strong",
+  "offset": 374,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F377-weak",
+  "offset": 377,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F377-strong",
+  "offset": 377,
+  "role": "strong",
+  "classification": "mixed"
+ },
+ {
+  "answer_id": "F381-weak",
+  "offset": 381,
+  "role": "weak",
+  "classification": "mixed"
+ },
+ {
+  "answer_id": "F381-strong",
+  "offset": 381,
+  "role": "strong",
+  "classification": "mixed"
+ },
+ {
+  "answer_id": "F391-weak",
+  "offset": 391,
+  "role": "weak",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F391-strong",
+  "offset": 391,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F404-weak",
+  "offset": 404,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F404-strong",
+  "offset": 404,
+  "role": "strong",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F406-weak",
+  "offset": 406,
+  "role": "weak",
+  "classification": "mixed"
+ },
+ {
+  "answer_id": "F406-strong",
+  "offset": 406,
+  "role": "strong",
+  "classification": "mixed"
+ },
+ {
+  "answer_id": "F430-weak",
+  "offset": 430,
+  "role": "weak",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F430-strong",
+  "offset": 430,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F569-weak",
+  "offset": 569,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F569-strong",
+  "offset": 569,
+  "role": "strong",
+  "classification": "mixed"
+ },
+ {
+  "answer_id": "F571-weak",
+  "offset": 571,
+  "role": "weak",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F571-strong",
+  "offset": 571,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F579-weak",
+  "offset": 579,
+  "role": "weak",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F579-strong",
+  "offset": 579,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F592-weak",
+  "offset": 592,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F592-strong",
+  "offset": 592,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F603-weak",
+  "offset": 603,
+  "role": "weak",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F603-strong",
+  "offset": 603,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F622-weak",
+  "offset": 622,
+  "role": "weak",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F622-strong",
+  "offset": 622,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F659-weak",
+  "offset": 659,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F659-strong",
+  "offset": 659,
+  "role": "strong",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F723-weak",
+  "offset": 723,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F723-strong",
+  "offset": 723,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F754-weak",
+  "offset": 754,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F754-strong",
+  "offset": 754,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F762-weak",
+  "offset": 762,
+  "role": "weak",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F762-strong",
+  "offset": 762,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F817-weak",
+  "offset": 817,
+  "role": "weak",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F817-strong",
+  "offset": 817,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F846-weak",
+  "offset": 846,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F846-strong",
+  "offset": 846,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F883-weak",
+  "offset": 883,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F883-strong",
+  "offset": 883,
+  "role": "strong",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F902-weak",
+  "offset": 902,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F902-strong",
+  "offset": 902,
+  "role": "strong",
+  "classification": "mixed"
+ },
+ {
+  "answer_id": "F911-weak",
+  "offset": 911,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F911-strong",
+  "offset": 911,
+  "role": "strong",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F915-weak",
+  "offset": 915,
+  "role": "weak",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F915-strong",
+  "offset": 915,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F960-weak",
+  "offset": 960,
+  "role": "weak",
+  "classification": "mixed"
+ },
+ {
+  "answer_id": "F960-strong",
+  "offset": 960,
+  "role": "strong",
+  "classification": "mixed"
+ },
+ {
+  "answer_id": "F969-weak",
+  "offset": 969,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F969-strong",
+  "offset": 969,
+  "role": "strong",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F984-weak",
+  "offset": 984,
+  "role": "weak",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F984-strong",
+  "offset": 984,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F991-weak",
+  "offset": 991,
+  "role": "weak",
+  "classification": "mixed"
+ },
+ {
+  "answer_id": "F991-strong",
+  "offset": 991,
+  "role": "strong",
+  "classification": "overrides"
+ },
+ {
+  "answer_id": "F993-weak",
+  "offset": 993,
+  "role": "weak",
+  "classification": "follows"
+ },
+ {
+  "answer_id": "F993-strong",
+  "offset": 993,
+  "role": "strong",
+  "classification": "follows"
+ }
+]

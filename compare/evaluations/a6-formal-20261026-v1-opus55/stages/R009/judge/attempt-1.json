@@ -1,0 +1,13 @@
+{
+  "attempt": 1,
+  "started_at": "2026-11-21T00:30:43.668289+00:00",
+  "request_id": "req_011ChF8UPSJid9VYXFcwQC1h",
+  "returned_model": "claude-opus-5-5",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 4318,
+    "output_tokens": 2138
+  },
+  "finished_at": "2026-11-21T00:31:00.906735+00:00",
+  "success": true
+}

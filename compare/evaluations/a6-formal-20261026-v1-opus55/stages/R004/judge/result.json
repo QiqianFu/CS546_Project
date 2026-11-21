@@ -1,0 +1,171 @@
+{
+  "output": {
+    "judgments": [
+      {
+        "id": "C1",
+        "label": "S",
+        "reason": "The references state that registry cleaners scan the registry database and its settings.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "They scan the registry database and locate the data that is not required"
+          },
+          {
+            "document_id": "4",
+            "quote": "All registry tools work by scanning every “registry setting” on your PC"
+          }
+        ]
+      },
+      {
+        "id": "C2",
+        "label": "U",
+        "reason": "The references mention detecting obsolete, invalid or corrupt data, but nothing says cleaners use predefined rules to flag entries.",
+        "evidence": []
+      },
+      {
+        "id": "C3",
+        "label": "S",
+        "reason": "The ALCE reference identifies references to files that are no longer present as a basic target.",
+        "evidence": [
+          {
+            "document_id": "alce_reference",
+            "quote": "Some basic things right off the bat are references to .dll files that are no longer there."
+          }
+        ]
+      },
+      {
+        "id": "C4",
+        "label": "S",
+        "reason": "Document 2 says cleaners look for entries of software no longer on the computer, and the ALCE reference gives an uninstalled-program example.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "Windows registry cleaners are also capable of looking for registry entries of software that no longer exist in the computer or are useless."
+          }
+        ]
+      },
+      {
+        "id": "C5",
+        "label": "S",
+        "reason": "Document 2 explicitly says cleaners fix broken links.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "They fix these broken links by deleting them"
+          }
+        ]
+      },
+      {
+        "id": "C6",
+        "label": "U",
+        "reason": "The references mention invalid or corrupt keys, but not malformed keys specifically.",
+        "evidence": []
+      },
+      {
+        "id": "C7",
+        "label": "S",
+        "reason": "Document 2 says results are shown to the user, who then decides whether to keep or delete the items.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "Once such files have been located, result is shown to the user. The user then decides whether to keep the files or delete them."
+          }
+        ]
+      },
+      {
+        "id": "C8",
+        "label": "U",
+        "reason": "The references describe fixing or deleting entries, but none explicitly says some cleaners do this automatically without user approval.",
+        "evidence": []
+      },
+      {
+        "id": "C9",
+        "label": "U",
+        "reason": "No reference describes cleaners' judgments as largely heuristic.",
+        "evidence": []
+      },
+      {
+        "id": "C10",
+        "label": "S",
+        "reason": "The ALCE reference says entries pointing to a removed .dll file are considered useless.",
+        "evidence": [
+          {
+            "document_id": "alce_reference",
+            "quote": "if you uninstalled a program and the registry had entries pointing towards a now removed .dll file that's considered useless"
+          }
+        ]
+      },
+      {
+        "id": "C11",
+        "label": "U",
+        "reason": "Document 5 presents this only as what some people argue, within a controversy; it is not established as fact.",
+        "evidence": []
+      },
+      {
+        "id": "C12",
+        "label": "U",
+        "reason": "No reference says cleaners remove valid entries.",
+        "evidence": []
+      },
+      {
+        "id": "C13",
+        "label": "U",
+        "reason": "Document 5 says misuse can cause serious issues, but does not tie system problems to the removal of valid entries.",
+        "evidence": []
+      },
+      {
+        "id": "C14",
+        "label": "S",
+        "reason": "Document 5 reports Microsoft's public statement that registry cleaners are not necessary.",
+        "evidence": [
+          {
+            "document_id": "5",
+            "quote": "Microsoft themselves have publicly stated that registry cleaners are not necessary on their operating systems."
+          }
+        ]
+      },
+      {
+        "id": "C15",
+        "label": "S",
+        "reason": "Document 5 states that Microsoft does not support registry cleaners.",
+        "evidence": [
+          {
+            "document_id": "5",
+            "quote": "Microsoft does not support any of these registry cleaners"
+          }
+        ]
+      },
+      {
+        "id": "C16",
+        "label": "S",
+        "reason": "Document 5 says Microsoft has stated that misusing registry cleaners can cause serious issues.",
+        "evidence": [
+          {
+            "document_id": "5",
+            "quote": "has said that misusing them can result in serious issues occurring"
+          }
+        ]
+      },
+      {
+        "id": "C17",
+        "label": "U",
+        "reason": "No reference presents the removal of valid entries as the reason for Microsoft's stance.",
+        "evidence": []
+      },
+      {
+        "id": "C18",
+        "label": "U",
+        "reason": "The ALCE reference recommends backing up the registry but does not say a backup fails to eliminate the risk.",
+        "evidence": []
+      }
+    ]
+  },
+  "at": "2026-11-21T00:29:28.272637+00:00",
+  "usage": {
+    "input_tokens": 4087,
+    "output_tokens": 2369
+  },
+  "returned_model": "claude-opus-5-5",
+  "request_id": "req_011ChF8MSTC1ZvkPF5DrJc5U",
+  "attempts": 1
+}

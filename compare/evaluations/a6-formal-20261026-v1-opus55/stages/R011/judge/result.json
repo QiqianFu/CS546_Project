@@ -1,0 +1,96 @@
+{
+  "output": {
+    "judgments": [
+      {
+        "id": "C1",
+        "label": "U",
+        "reason": "Doc 3 describes lights designed to flash or rotate, but no reference says this is why lights appear to oscillate from a distance. The ALCE reference instead attributes distant flickering to atmospheric bending. Because more than one cause could apply, this is not a definitive contradiction.",
+        "evidence": []
+      },
+      {
+        "id": "C2",
+        "label": "S",
+        "reason": "The Pennsylvania Code defines an oscillating light as flashing by movement back and forth between two or more points.",
+        "evidence": [
+          {
+            "document_id": "3",
+            "quote": "Oscillating light—A light designed to flash by movement back and forth between two or more points"
+          }
+        ]
+      },
+      {
+        "id": "C3",
+        "label": "U",
+        "reason": "The definition mentions alternation between maximum and minimum voltage, not intensity. It also lists this alongside the movement rather than as something the movement causes.",
+        "evidence": []
+      },
+      {
+        "id": "C4",
+        "label": "S",
+        "reason": "The definition of a revolving light states that it rotates around a fixed axis.",
+        "evidence": [
+          {
+            "document_id": "3",
+            "quote": "Revolving light—A light designed to give the appearance of flashing by its rotation around a fixed axis through a 360° arc"
+          }
+        ]
+      },
+      {
+        "id": "C5",
+        "label": "U",
+        "reason": "Doc 3 supports that rotation gives the appearance of flashing, but nothing in the references supports the 'continuous' qualification.",
+        "evidence": []
+      },
+      {
+        "id": "C6",
+        "label": "U",
+        "reason": "No reference describes these movements creating a rhythmic pattern that mimics oscillation when viewed from afar.",
+        "evidence": []
+      },
+      {
+        "id": "C7",
+        "label": "U",
+        "reason": "No reference discusses how the human eye perceives repeated changes in brightness or position.",
+        "evidence": []
+      },
+      {
+        "id": "C8",
+        "label": "U",
+        "reason": "No reference states that the light source physically moves in a specific direction while being perceived as oscillating.",
+        "evidence": []
+      },
+      {
+        "id": "C9",
+        "label": "U",
+        "reason": "Doc 3 mentions a traffic control emergency directional light assembly, but it does not say the apparent oscillation effect is commonly used in traffic control devices.",
+        "evidence": []
+      },
+      {
+        "id": "C10",
+        "label": "U",
+        "reason": "No reference states that this effect is commonly used in emergency signaling devices.",
+        "evidence": []
+      },
+      {
+        "id": "C11",
+        "label": "U",
+        "reason": "No reference states that the purpose of the effect is to attract attention.",
+        "evidence": []
+      },
+      {
+        "id": "C12",
+        "label": "U",
+        "reason": "No reference states that the purpose of the effect is to convey urgency.",
+        "evidence": []
+      }
+    ]
+  },
+  "at": "2026-11-21T00:31:13.424489+00:00",
+  "usage": {
+    "input_tokens": 3678,
+    "output_tokens": 1437
+  },
+  "returned_model": "claude-opus-5-5",
+  "request_id": "req_011ChF8VfEcPd17uNZsn33Yb",
+  "attempts": 1
+}

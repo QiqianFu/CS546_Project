@@ -1,0 +1,158 @@
+{
+  "output": {
+    "judgments": [
+      {
+        "id": "C1",
+        "label": "S",
+        "reason": "The sources describe registry cleaners as scanning the registry to detect data that is obsolete, invalid or not required.",
+        "evidence": [
+          {
+            "document_id": "3",
+            "quote": "A good registry cleaner works by detecting the data in your Windows Registry that is obsolete or invalid."
+          },
+          {
+            "document_id": "2",
+            "quote": "They scan the registry database and locate the data that is not required"
+          }
+        ]
+      },
+      {
+        "id": "C2",
+        "label": "S",
+        "reason": "Document 2 says cleaners look for registry entries of software that no longer exists or is useless, which covers references to uninstalled programs.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "Windows registry cleaners are also capable of looking for registry entries of software that no longer exist in the computer or are useless."
+          }
+        ]
+      },
+      {
+        "id": "C3",
+        "label": "S",
+        "reason": "The sources say cleaners target damaged or corrupt settings and invalid or corrupt keys.",
+        "evidence": [
+          {
+            "document_id": "4",
+            "quote": "remove a series of “damaged” or “corrupt” settings from your PC"
+          },
+          {
+            "document_id": "3",
+            "quote": "set possible invalid or corrupt keys into a separate file"
+          }
+        ]
+      },
+      {
+        "id": "C4",
+        "label": "U",
+        "reason": "No source describes how invalid entries are identified, and none mentions comparing them against current system data.",
+        "evidence": []
+      },
+      {
+        "id": "C5",
+        "label": "U",
+        "reason": "No source says cleaners compare registry entries against installed software to identify invalid ones.",
+        "evidence": []
+      },
+      {
+        "id": "C6",
+        "label": "S",
+        "reason": "Document 3 says a good registry cleaner places possible invalid or corrupt keys into a separate file.",
+        "evidence": [
+          {
+            "document_id": "3",
+            "quote": "A good registry cleaner will scan your computer, set possible invalid or corrupt keys into a separate file, and alert you of what it found."
+          }
+        ]
+      },
+      {
+        "id": "C7",
+        "label": "S",
+        "reason": "The sources say the results are shown to the user, or the user is alerted to what was found.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "Once such files have been located, result is shown to the user."
+          }
+        ]
+      },
+      {
+        "id": "C8",
+        "label": "S",
+        "reason": "Document 2 explicitly states that the user decides whether to keep or delete the identified items.",
+        "evidence": [
+          {
+            "document_id": "2",
+            "quote": "The user then decides whether to keep the files or delete them."
+          }
+        ]
+      },
+      {
+        "id": "C9",
+        "label": "U",
+        "reason": "Document 3 says automatic removal of files could be damaging, but it refers to files rather than registry entries, and it says the cleaner does remove invalid registry entries.",
+        "evidence": []
+      },
+      {
+        "id": "C10",
+        "label": "U",
+        "reason": "No source links user decision-making to potential harm to system stability from automatic deletion of registry entries.",
+        "evidence": []
+      },
+      {
+        "id": "C11",
+        "label": "U",
+        "reason": "Document 3 says cleaners can help users decide which entries can safely be removed, but the passage is truncated. No source says user review helps avoid removing essential keys.",
+        "evidence": []
+      },
+      {
+        "id": "C12",
+        "label": "U",
+        "reason": "No source ties the user-review approach to clearing out registry clutter.",
+        "evidence": []
+      },
+      {
+        "id": "C13",
+        "label": "S",
+        "reason": "Document 1 says cleaning unnecessary registry entries improves computer performance, which implies such clutter can slow performance.",
+        "evidence": [
+          {
+            "document_id": "1",
+            "quote": "Cleaning these files help the computer to improve its performance."
+          }
+        ]
+      },
+      {
+        "id": "C14",
+        "label": "S",
+        "reason": "Document 5 reports critics arguing that third-party programs often cannot know which registry keys are invalid.",
+        "evidence": [
+          {
+            "document_id": "5",
+            "quote": "Others argue that there is no way for a third-party program to know what an invalid registry keys a lot of the time."
+          }
+        ]
+      },
+      {
+        "id": "C15",
+        "label": "U",
+        "reason": "Document 5 says Microsoft considers registry cleaners unnecessary and does not support them, but it does not state that Microsoft explicitly advises against using them.",
+        "evidence": []
+      },
+      {
+        "id": "C16",
+        "label": "U",
+        "reason": "Document 5 says Microsoft warned that misuse can cause serious issues, but it does not establish an explicit advisory against use or that such advice is based on potential risks.",
+        "evidence": []
+      }
+    ]
+  },
+  "at": "2026-11-21T00:31:31.319518+00:00",
+  "usage": {
+    "input_tokens": 4010,
+    "output_tokens": 2186
+  },
+  "returned_model": "claude-opus-5-5",
+  "request_id": "req_011ChF8WafJ2DUSUA5nPMK2F",
+  "attempts": 1
+}

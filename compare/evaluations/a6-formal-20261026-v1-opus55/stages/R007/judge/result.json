@@ -1,0 +1,188 @@
+{
+  "output": {
+    "judgments": [
+      {
+        "id": "C1",
+        "label": "U",
+        "reason": "Doc 5 mentions opportunities brought by the French Revolution, but the text is truncated and does not say he rose to power during post-revolutionary chaos.",
+        "evidence": []
+      },
+      {
+        "id": "C2",
+        "label": "U",
+        "reason": "Doc 5 calls Napoleon a brilliant military strategist but does not link this to establishing a strong, centralized regime.",
+        "evidence": []
+      },
+      {
+        "id": "C3",
+        "label": "U",
+        "reason": "Doc 3 says propaganda contributed to his rise and legitimated his regime, but it does not say the regime was strong and centralized.",
+        "evidence": []
+      },
+      {
+        "id": "C4",
+        "label": "U",
+        "reason": "Doc 2 only says he 'is seen by some' as having ended disorder. This is an attributed view, not an established fact.",
+        "evidence": []
+      },
+      {
+        "id": "C5",
+        "label": "U",
+        "reason": "No source states that ending disorder stabilized France.",
+        "evidence": []
+      },
+      {
+        "id": "C6",
+        "label": "S",
+        "reason": "Doc 1 says Napoleon introduced reforms in France. Doc 2 discusses the Napoleonic Code as his legal legacy.",
+        "evidence": [
+          {
+            "document_id": "1",
+            "quote": "Napoleon also introduced a series of reforms in France"
+          },
+          {
+            "document_id": "2",
+            "quote": "The Napoleonic Code was adopted throughout much of Europe"
+          }
+        ]
+      },
+      {
+        "id": "C7",
+        "label": "U",
+        "reason": "No source links the Napoleonic Code to stabilizing France.",
+        "evidence": []
+      },
+      {
+        "id": "C8",
+        "label": "U",
+        "reason": "Doc 2 says the Concordat had workable principles but does not say it restored religious peace.",
+        "evidence": []
+      },
+      {
+        "id": "C9",
+        "label": "U",
+        "reason": "No source links the Concordat to stabilizing France.",
+        "evidence": []
+      },
+      {
+        "id": "C10",
+        "label": "U",
+        "reason": "Doc 2 only reports that some see his wars as exporting the Revolution. This is a hedged, attributed view.",
+        "evidence": []
+      },
+      {
+        "id": "C11",
+        "label": "U",
+        "reason": "No source mentions secularism being promoted across Europe.",
+        "evidence": []
+      },
+      {
+        "id": "C12",
+        "label": "U",
+        "reason": "Doc 2 mentions equal status for Protestants in France only, not legal equality promoted across Europe by conquest.",
+        "evidence": []
+      },
+      {
+        "id": "C13",
+        "label": "U",
+        "reason": "No source mentions administrative efficiency.",
+        "evidence": []
+      },
+      {
+        "id": "C14",
+        "label": "U",
+        "reason": "Doc 2 hedges that Italian unification 'may have been precipitated' by Napoleonic rule. This does not establish the claim.",
+        "evidence": []
+      },
+      {
+        "id": "C15",
+        "label": "U",
+        "reason": "Doc 2 hedges that German unification 'may have been precipitated' by Napoleonic rule. This does not establish the claim.",
+        "evidence": []
+      },
+      {
+        "id": "C16",
+        "label": "U",
+        "reason": "No source characterizes his wars as relentless.",
+        "evidence": []
+      },
+      {
+        "id": "C17",
+        "label": "U",
+        "reason": "No source attributes his wars to ambition.",
+        "evidence": []
+      },
+      {
+        "id": "C18",
+        "label": "U",
+        "reason": "Doc 3 presents Cronin's argument about coalitions only as one side of a disputed view. The sources do not establish it.",
+        "evidence": []
+      },
+      {
+        "id": "C19",
+        "label": "U",
+        "reason": "Doc 3 contains critical fragments (France bankrupt, economic dislocation), but these are attributed opinions and do not clearly establish that his wars drained resources.",
+        "evidence": []
+      },
+      {
+        "id": "C20",
+        "label": "U",
+        "reason": "No source states that his wars caused widespread destruction.",
+        "evidence": []
+      },
+      {
+        "id": "C21",
+        "label": "U",
+        "reason": "No source links his wars to his downfall.",
+        "evidence": []
+      },
+      {
+        "id": "C22",
+        "label": "U",
+        "reason": "Waterloo is not mentioned in any source.",
+        "evidence": []
+      },
+      {
+        "id": "C23",
+        "label": "U",
+        "reason": "Neither Waterloo nor the end of the empire is described in the sources.",
+        "evidence": []
+      },
+      {
+        "id": "C24",
+        "label": "S",
+        "reason": "Doc 1 says his reforms have had impact up to the present day. Doc 2 says the Code was widely adopted.",
+        "evidence": [
+          {
+            "document_id": "1",
+            "quote": "introduced a series of reforms in France, which spread over the entire continent and have had an extraordinary impact up until the present day"
+          },
+          {
+            "document_id": "2",
+            "quote": "The Napoleonic Code was adopted throughout much of Europe"
+          }
+        ]
+      },
+      {
+        "id": "C25",
+        "label": "U",
+        "reason": "The sources mention reforms generally but do not specify institutional reforms.",
+        "evidence": []
+      },
+      {
+        "id": "C26",
+        "label": "U",
+        "reason": "The sources support legal reforms spreading through Europe but do not specify institutional reforms, so the full claim is not established.",
+        "evidence": []
+      }
+    ]
+  },
+  "at": "2026-11-21T00:30:24.313264+00:00",
+  "usage": {
+    "input_tokens": 4616,
+    "output_tokens": 2775
+  },
+  "returned_model": "claude-opus-5-5",
+  "request_id": "req_011ChF8REGZmGh7wtZLGNQgF",
+  "attempts": 1
+}

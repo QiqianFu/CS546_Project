@@ -1,0 +1,119 @@
+{
+  "output": {
+    "judgments": [
+      {
+        "id": "C1",
+        "label": "S",
+        "reason": "The ALCE reference states that comparing 4K and 1080p does not require a 4K monitor, and doc 4 says a 1080p monitor is fine for viewing 4K video.",
+        "evidence": [
+          {
+            "document_id": "alce_reference",
+            "quote": "Comparing 4k and 1080p images does not require viewing them on a 4k monitor."
+          }
+        ]
+      },
+      {
+        "id": "C2",
+        "label": "U",
+        "reason": "Doc 1 says upscaled content looks different from native content, but no reference establishes the general claim that the visual difference depends on how content is displayed.",
+        "evidence": []
+      },
+      {
+        "id": "C3",
+        "label": "S",
+        "reason": "Doc 1 states that a 4K TV must upscale lower-resolution material in order to present it.",
+        "evidence": [
+          {
+            "document_id": "1",
+            "quote": "To present lower-resolution material on a 4k TV, the TV has to perform a process called upscaling."
+          }
+        ]
+      },
+      {
+        "id": "C4",
+        "label": "U",
+        "reason": "No reference says that upscaling makes a 1080p image appear sharper.",
+        "evidence": []
+      },
+      {
+        "id": "C5",
+        "label": "U",
+        "reason": "No reference says that upscaling makes a 1080p image appear smoother.",
+        "evidence": []
+      },
+      {
+        "id": "C6",
+        "label": "U",
+        "reason": "No reference discusses downscaling 4K content for a 1080p display.",
+        "evidence": []
+      },
+      {
+        "id": "C7",
+        "label": "U",
+        "reason": "No reference discusses detail being lost when 4K content is downscaled.",
+        "evidence": []
+      },
+      {
+        "id": "C8",
+        "label": "S",
+        "reason": "Doc 1 indicates that resolution affects visible detail: 4K gives more detail than 1080p.",
+        "evidence": [
+          {
+            "document_id": "1",
+            "quote": "With 4k, you do get more detail than with 1080p"
+          }
+        ]
+      },
+      {
+        "id": "C9",
+        "label": "U",
+        "reason": "Doc 3 and doc 5 hint that screen size matters, but neither explicitly establishes it as a key factor in the 4K vs 1080p difference.",
+        "evidence": []
+      },
+      {
+        "id": "C10",
+        "label": "U",
+        "reason": "Doc 5 is truncated before it explains viewing distance, so the references do not explicitly establish distance as a key factor.",
+        "evidence": []
+      },
+      {
+        "id": "C11",
+        "label": "U",
+        "reason": "No reference identifies display quality as a factor in the visual difference.",
+        "evidence": []
+      },
+      {
+        "id": "C12",
+        "label": "U",
+        "reason": "Doc 3 discusses perception on small screens only as a rhetorical question, and the passage on viewing distance is truncated; neither establishes the claim.",
+        "evidence": []
+      },
+      {
+        "id": "C13",
+        "label": "U",
+        "reason": "No reference explicitly states that the upgrade is less noticeable for these reasons.",
+        "evidence": []
+      },
+      {
+        "id": "C14",
+        "label": "U",
+        "reason": "Doc 1 says upscaled content looks different from native 4K, but no reference states that native 4K looks best on a 4K display.",
+        "evidence": []
+      },
+      {
+        "id": "C15",
+        "label": "U",
+        "reason": "No reference states that comparison results vary with the display's capabilities and context.",
+        "evidence": []
+      }
+    ]
+  },
+  "at": "2026-11-21T00:28:51.523158+00:00",
+  "usage": {
+    "input_tokens": 3981,
+    "output_tokens": 1018
+  },
+  "returned_model": "claude-opus-5-5",
+  "request_id": "req_011ChF8KKLkPLrGbBwHgEgUG",
+  "attempts": 1
+}
