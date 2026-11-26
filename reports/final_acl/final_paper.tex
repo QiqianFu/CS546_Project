@@ -1,0 +1,400 @@
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{xurl}
+
+% acl.sty sets \flushbottom: every column is stretched to the full page
+% height, and the extra space goes into the gaps around headings and between
+% paragraphs. That made some headings (e.g. Section 3) and Appendix C look
+% too spaced out. With \raggedbottom every heading keeps the same spacing.
+\raggedbottom
+
+\title{Does the Stronger Model Stay Closer to the Documents? \\ A Small Paired Study of Qwen and GPT on ALCE-ELI5 and FACTS Grounding}
+\author{Yuqing Zhang, Qiqian Fu, Zhe Tan, Chengwei Shen \\ University of Illinois Urbana-Champaign \\ Instructor: Dr. Dilek Hakkani-Tür}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When a model answers from documents we give it, its statements should stay within what those documents say. People often assume that a stronger model does this better. We test that assumption on a small scale with Qwen (\texttt{qwen-flash}) and GPT (\texttt{gpt-5.6-sol}, Sol). A \texttt{gpt-6.1-sol} judge splits each answer into atomic claims and labels each one supported (S), contradicted (C), or unsupported (U) by the documents, and we hand-check a sample of its labels. With a general prompt that does not forbid the model's own knowledge, Qwen has more S claims than Sol on eight ALCE-ELI5 questions (36.4\% against 25.5\%), whose passages cover only 12 of the 24 reference claims. On 50 FACTS Grounding examples, where the document is enough to answer, the order reverses (80.8\% for Sol against 65.4\% for Qwen), and Sol stays ahead with the prompts that come with the dataset. Evidence sufficiency is the most likely reason, but we did not test it directly. A second judge, Claude Opus 5.5, shrinks Qwen's ALCE-ELI5 lead from 10.9 to 3.2 points. S means supported by the documents, not true today and not a better answer.
+\end{abstract}
+
+% ======================================================================
+\section{The Problem and Why It Matters}
+Sometimes a person gives an AI model a passage and asks a question about it. They want an answer that is accurate and clear, but deep down they also hope that it will come mainly from the passage, even if they do not say so.
+
+Our question is: when two models read the same passages that we supply, and neither is told to rely on the passages more than on its own knowledge, which one makes more claims that the passages support? We are not asking which model knows more or writes better answers.
+
+We expected Sol to do better than Qwen. It is natural to assume that a stronger model is also better at staying with the passages, but a model that knows more also has more of its own knowledge to add. So we wanted to test which model does better in this setting.
+
+On the eight ALCE-ELI5 questions we tested first, Qwen received more supported labels than Sol under the GPT judge. However, both models had low supported-claim rates, below 40\%. A likely reason is that ALCE-ELI5 gives five short retrieved passages that often do not contain enough to answer the question, so we ran the same comparison on 50 examples from FACTS Grounding (Jacovi et al., 2025), where each document is chosen to be sufficient. There, Sol is better grounded. These two experiments are our main results.
+
+We also checked how much the FACTS Grounding result depends on the generation prompt. Each FACTS example comes with its own prompt that tells the model to use only the document. Our general prompt, which is the same for every example and does not say this, gives S rates only about seven points lower for both models. Finally, we checked how much the ALCE-ELI5 result depends on the judge and how well the judge agrees with human labels.
+
+The ALCE-ELI5 results taught us how important it is to understand a dataset before choosing it.
+
+% ======================================================================
+\section{Earlier Methods and Their Limitations}
+ELI5 is a long-form question answering dataset (Fan et al., 2019). Early work scored answers by word overlap with a reference answer. Krishna et al. (2021) showed that this is a poor measure on ELI5 and that fluent answers can be poorly grounded in the retrieved documents.
+
+ALCE (Gao et al., 2023) pairs ELI5 questions with retrieved passages and checks whether the passages an answer cites support it. We borrow its questions and passages, but not its citation metrics.
+
+FActScore (Min et al., 2023) breaks a text into small factual statements and reports the share that a knowledge source supports. We build on this idea. However, FActScore has only two labels, supported and not supported. We split \emph{not supported} into unsupported (U) and contradicted (C).
+
+Factcheck-GPT (Wang et al., 2023) provides atomic claims with human labels against retrieved evidence, which we use to check our judge.
+
+FACTS Grounding (Jacovi et al., 2025) gives a request and a document in each example, and the prompt written for each example tells the model to answer only from the document. Its published judge prompt labels each sentence as supported, unsupported, or contradictory and asks for an excerpt, which is essentially our three-label scheme. It scores single models with automatic judges and does not compare the judge with human labels.
+
+These methods, including ours, share one limitation: the evidence is fixed in time, so a score says whether an answer agrees with those documents, not whether it is true now.
+
+% ======================================================================
+\section{Our Approach}
+We reuse existing methods. Splitting an answer into claims, labeling the claims against evidence with a model, and hand-checking some of the labels are all established steps, and our labels match those of FACTS Grounding. What we add is combining them into a paired comparison of two models.
+
+\subsection{Design choices}
+\textbf{Paired comparison on fixed evidence.} Both models get the same question, the same evidence, and the same instruction.
+
+\textbf{Generation prompts.} Our general prompt (\emph{ours}) asks the model to use the passages when they are relevant and to say so if ``the passages and what you reliably know are insufficient,'' so it does not forbid the model's own knowledge. The same text is used for every question on both datasets (Appendix~\ref{app:prompts}). On FACTS Grounding we also used the prompt that comes with each example (\emph{native}). It is written for that example, tells the model to use only the given material, and differs from example to example in wording, layout, and requested format (Appendix~\ref{app:native}).
+
+\textbf{Three labels.} Let $E_q$ be the evidence for question $q$: five passages on ALCE-ELI5, one document on FACTS Grounding. Every claim $c$ gets one label:
+\begin{equation}
+\ell(c) =
+\begin{cases}
+\text{S} & \text{if } E_q \text{ supports all of } c,\\
+\text{C} & \text{if } E_q \text{ directly conflicts with } c,\\
+\text{U} & \text{otherwise.}
+\end{cases}
+\label{eq:label}
+\end{equation}
+U is kept apart from C because ``the passages do not cover this'' is different from ``the passages say otherwise.'' Unsupported does not mean contradicted.
+
+\textbf{Quoted evidence.} For every S or C the judge must name a passage and quote it exactly, and our code verifies that the quotation occurs in that passage.
+
+\textbf{Checking the judge ourselves.} We labeled a 20\% sample of the claims by hand without seeing the judge's labels.
+
+\subsection{Main comparison and ablations}
+The main comparison uses our general prompt, the same two generators, and the same judge on eight ALCE-ELI5 questions and 50 FACTS Grounding examples. Three ablations each change one part of the setup.
+(a) \emph{Judge model.} We relabeled the 284 ALCE-ELI5 claims with Claude Opus 5.5, keeping the claims, the judge prompt, and the evidence fixed.
+(b) \emph{Generation prompt.} On FACTS Grounding we replaced our general prompt with the native prompt of each example.
+(c) \emph{Human-labeled data.} We ran the unchanged judge on a sample from Factcheck-GPT.
+
+\subsection{Scores}
+Let $A_{m,q}$ be the claims the judge extracts from model $m$'s answer to question $q$, and $Q$ the set of questions. The S rate on one question and over all questions is
+\begin{align}
+r_{m,q} &= \frac{|\{c \in A_{m,q} : \ell(c)=\text{S}\}|}{|A_{m,q}|},\\
+r_{m} &= \frac{\sum_{q \in Q} |\{c \in A_{m,q} : \ell(c)=\text{S}\}|}{\sum_{q \in Q} |A_{m,q}|}.
+\end{align}
+U and C rates are defined in the same way. We also report the mean paired difference
+\begin{equation}
+\Delta = \frac{1}{|Q|} \sum_{q \in Q} \left(r_{\text{Sol},q} - r_{\text{Qwen},q}\right)
+\end{equation}
+with a 95\% bootstrap interval over questions; a negative $\Delta$ favors Qwen. A question is left out when one of the answers has no scored claims.
+
+For the hand check, let $p_o$ be the share of sampled claims where our label equals the judge's, and $p_k^{J}$ and $p_k^{H}$ the shares of label $k$ given by the judge and by us. Most claims are U, so we report Cohen's $\kappa$, which removes chance agreement:
+\begin{equation}
+\kappa = \frac{p_o - p_e}{1 - p_e}, \qquad p_e = \sum_{k \in \{\text{S,C,U}\}} p_k^{J}\, p_k^{H}.
+\end{equation}
+We also report $\phi$, the Pearson correlation between the judge's labels and ours with every claim coded as S or not S.
+
+% ======================================================================
+\section{Experiments and Results}
+\subsection{Datasets and evidence}
+\textbf{ALCE-ELI5.} We fixed eight questions before generating anything. By their ALCE IDs they are 611, 750, 777, 909, 512, 18, 627, and 363. We skipped three pilot questions, ordered the rest with seed 546, and kept the first eight whose top five passages (from ALCE's oracle-reranked retrieval) cover at least one reference claim according to ALCE's annotations. The judge also saw the ALCE reference answer and claims, which the generators did not. Appendix~\ref{app:alceex} shows one of the questions.
+
+\textbf{FACTS Grounding.} The public set has 860 examples, each with a document, a request, and an instruction to answer only from the document. We drew 50 with seed 546 from the 155 whose context is at most 600 words. Appendix~\ref{app:factsex} shows one of them.
+
+\textbf{Human-labeled data.} From Factcheck-GPT we drew 70 atomic claims, each with five pieces of evidence. The sample is stratified by label (seed 546), so it does not reflect the natural label mix.
+
+\subsection{Models and implementation}
+Qwen was called as \texttt{qwen-flash} with thinking disabled, temperature 0, seed 546, and a 400-token output cap. Sol was called as \texttt{gpt-5.6-sol} with low reasoning effort. The Codex interface has no comparable output cap, so both models were asked for roughly 100--150 words. Each model wrote one answer per question and prompt.
+
+The \texttt{gpt-6.1-sol} judge, at medium reasoning effort, received the answers anonymized and shuffled. It first split each answer into claims without seeing evidence, then labeled each claim S, C, or U against the evidence. Appendix~\ref{app:prompts} gives the prompts in full.
+
+On FACTS Grounding each model answered every example twice: once with our general prompt (\emph{ours}), with the document given as passage [1] and the request as the question, and once with the example's native prompt, which was sent as the user message with no word limit of our own. Two models, 50 examples, and two prompts give 200 answers, with no failures. Every answer was judged with our claim-level judge prompt.
+
+\begin{table}[t]
+\centering\small
+\caption{ALCE-ELI5 results from the \texttt{gpt-6.1-sol} judge. Percentages are out of each model's own claims. Bold marks the better value in a row: more S, fewer U. C is too rare to compare.}\label{tab:alce}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrr}
+\toprule
+Measure & Qwen \texttt{qwen-flash} & Sol \texttt{gpt-5.6-sol} \\
+\midrule
+Answers scored & 8 / 8 & 8 / 8 \\
+Claims & 143 & 141 \\
+Mean words per answer & 127.4 & 131.6 \\
+S claims & \textbf{52 (36.4\%)} & 36 (25.5\%) \\
+Mean S per answer & \textbf{6.5} & 4.5 \\
+U claims & \textbf{91 (63.6\%)} & 104 (73.8\%) \\
+C claims & 0 & 1 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{What we report}
+We report S, C, and U counts and rates for each model, plus claims and words per answer, so that a high S rate cannot hide a very short answer. Because C claims were almost absent in our pilot run, we agreed in advance to compare only S and U if C claims remained rare.
+
+For the hand check we sampled 20\% of the claims (rounded up) from each anonymous ALCE-ELI5 answer with seed 546: 65 claims, 33 from Qwen and 32 from Sol. Each of us saw only the five passages and chose S, C, U, or abstain. We kept 63 of the 65 sampled claims. Of the two left out, in one the \texttt{gpt-6.1-sol} judge's S label did not come from any of the five passages, and in the other one of us could not decide and abstained. We did not hand-check FACTS Grounding because of time constraints.
+
+\subsection{Main comparison on ALCE-ELI5}\label{sec:alce}
+As Table~\ref{tab:alce} shows, Qwen has 36.4\% supported claims and Sol 25.5\%. This is not because Qwen wrote less: the two models produced almost the same number of claims and words. What Sol loses in S shows up as U.
+
+Qwen has the higher S rate on six of the eight questions, and the mean paired difference is $\Delta = -11.6$ points [$-19.4$, $-3.1$] (Appendix~\ref{app:byq}). With eight questions this interval is rough, and Section~\ref{sec:abl} shows that it depends on the judge.
+
+\begin{table*}[t]
+\centering\small
+\caption{FACTS Grounding, 50 examples, judge \texttt{gpt-6.1-sol}. Supported-claim (S) rates are over each model's claims. The first row is the main setting. The last two columns are per example. One example drops out: its request asks which works the document cites, and the judge extracted no claims from Sol's answer, a list of authors and years. $\Delta$ is Sol minus Qwen in points, with a 95\% bootstrap interval.}\label{tab:facts}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrcc}
+\toprule
+Generation prompt & Qwen S rate & Sol S rate & Higher S rate & $\Delta$ \\
+ & (S / claims) & (S / claims) & Qwen / Sol / tie & [95\% interval] \\
+\midrule
+ours (main) & 65.4\% (609/931) & \textbf{80.8\%} (631/781) & 6 / 37 / 6 & +15.7 [10.6, 21.2] \\
+native & 73.2\% (687/938) & \textbf{87.7\%} (637/726) & 9 / 31 / 9 & +10.0 [4.2, 15.7] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+\begin{table}[t]
+\centering\small
+\caption{How well our labels match the judge's on ALCE-ELI5. $\kappa$ is Cohen's kappa over the three labels. $\phi$ is the correlation between our labels and the judge's when every claim is coded as S or not S.}\label{tab:human}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Claims from & Compared & Same label & $\kappa$ & $\phi$ \\
+\midrule
+Both models & 63 & 49 (77.8\%) & 0.53 & 0.58 \\
+Qwen & 33 & 24 (72.7\%) & 0.46 & 0.51 \\
+Sol & 30 & 25 (83.3\%) & 0.57 & 0.64 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Contradicted (C) claims barely appear: one out of 284. Most claims are unsupported (U), 64\% of Qwen's and 74\% of Sol's, meaning the five passages do not cover them.
+
+\subsection{Main comparison on FACTS Grounding}\label{sec:facts}
+Table~\ref{tab:facts} gives the FACTS Grounding results. Here Sol has the higher S rate, the opposite of the ALCE-ELI5 result.
+
+With our prompt, 80.8\% of Sol's claims are S against 65.4\% of Qwen's, Sol is ahead on 37 of the 49 examples, and $\Delta = +15.7$ points [10.6, 21.2]. Sol is also ahead with the native prompts, which FACTS writes for each example (ablation (b)), and neither interval includes zero.
+
+Answer length does not explain Sol's lead. Qwen's answers are about 22 words longer on average (139 against 116 words with our prompt), but splitting the examples at the median length of Qwen's answers gives almost the same difference in both halves. C claims stay rare, at most 4 per model and prompt, mostly in Qwen's answers.
+
+Both models have much higher S rates on FACTS Grounding than on ALCE-ELI5: with the same prompt, 65.4\% against 36.4\% for Qwen and 80.8\% against 25.5\% for Sol.
+
+\subsection{Checking the judge ourselves}\label{sec:judge}
+We gave the same label as the judge on 49 of the 63 claims we randomly sampled (Table~\ref{tab:human}). Because most claims are U, two annotators would often agree by chance, so we also report Cohen's $\kappa$, which corrects for this. It is 0.53, usually read as moderate, and $\phi$ = 0.58. With 63 claims these are rough: a bootstrap 95\% range for $\kappa$ is about 0.3 to 0.7. At the answer level, the Spearman correlation between the judge's and our share of S claims over the 16 answers is 0.55.
+
+The direction of the ALCE-ELI5 result holds on this sample. The judge gave S to 13 of Qwen's 33 claims and 6 of Sol's 30; we gave 15 and 8. We were more generous than the judge, with two more S labels for each model. One reason may be that people do not spell everything out in everyday conversation. We leave out what a pronoun refers to, or things we assume the listener already knows, even if the passage only hints at them. So we sometimes counted a claim as supported (S) even when the passage did not state it explicitly.
+
+Of the 14 disagreements, eight were claims the judge called U and we called S, four went the other way, and twice one of us chose C where the judge said U. Many come down to one word in the claim, such as \emph{primarily} or \emph{inspired} (Appendix~\ref{app:disagree}). We did not go back and settle these cases.
+
+\subsection{Ablations}\label{sec:abl}
+\textbf{(a) A second judge model on ALCE-ELI5.} Table~\ref{tab:opus} in Appendix~\ref{app:tables} gives the full comparison. The two judges give the same label to 251 of the 284 claims (88.4\%, $\kappa$ = 0.72), and agree more on Sol's claims ($\kappa$ = 0.80) than on Qwen's ($\kappa$ = 0.66). Opus gives Sol the same number of S labels, so we found no sign that the GPT judge favors the GPT generator. The change is on Qwen's side: of the 21 claims the GPT judge called S and Opus called U, 16 are Qwen's. Under Opus, Qwen's lead shrinks from 10.9 to 3.2 points and the per-question interval includes zero.
+
+The claims that move mostly stay close to a passage but state it more firmly (Appendix~\ref{app:tables} gives an example), so the size of Qwen's lead depends on how strict the judge is. Against our 63 hand-checked claims, Opus agrees with us on 46 ($\kappa$ = 0.41), less than the GPT judge. On Qwen's 33 sampled claims we gave 15 S labels, the GPT judge 13, and Opus 8; on Sol's 30 the counts are 8, 6, and 6. So we are the most lenient, then the GPT judge, then Opus.
+
+\textbf{(b) Our general prompt against the native prompts on FACTS Grounding.} Our general prompt (\emph{ours}), the same for every example, gives S rates only about seven points lower than the prompts FACTS writes for each example (\emph{native}): 65.4\% against 73.2\% for Qwen ($-7.8$ points) and 80.8\% against 87.7\% for Sol ($-6.9$ points). Both models lose about the same amount, and Sol stays ahead under both prompts (Table~\ref{tab:facts}). So the reversal from ALCE-ELI5 does not depend on telling the models to use only the document. The native prompts also differ from ours in layout and requested format (Appendix~\ref{app:native}), so we cannot trace the seven-point gap to the instruction alone.
+
+\textbf{(c) The unchanged judge on human-labeled data.} On Supported (S) versus not S, the judge matches the human labels on 60 of the 70 Factcheck-GPT claims (86\%). Of the 20 claims labeled refuted, the judge called only 5 contradicted (C), mostly because that dataset also counts evidence that does not mention the claim as refuted, which we call unsupported (U). Where humans said supported (S) and the judge said unsupported (U), the evidence supported the factual part of the claim but not a cause or degree stated in it: the same strictness we saw in ablation (a).
+
+% ======================================================================
+\section{Conclusions}
+We checked a common assumption: that the stronger model sticks more closely to the documents it is given. The answer depended on the evidence. On eight ALCE-ELI5 questions with five short passages, Qwen had more supported claims than Sol (36.4\% against 25.5\%). On 50 FACTS Grounding examples, where the document is enough to answer, Sol was ahead (80.8\% against 65.4\% with our prompt). Our general prompt, used unchanged for every example, gave S rates only about seven points below the prompts FACTS writes for each example, and Sol stayed ahead under both.
+
+Our most likely explanation is evidence sufficiency: when the passages are not enough to answer the question, Sol seems to add more from its own knowledge. We did not test this directly, and the two datasets differ in other ways. Appendix~\ref{app:why} discusses this explanation, other possible reasons, and how it could be tested.
+
+The checks around the main comparison also mattered. The U label showed that nearly all unsupported claims were simply not covered by the passages, rather than contradicted by them. The hand check showed that the judge agrees with us only moderately ($\kappa$ = 0.53), evenly across the two models. The second judge showed that the size of Qwen's ALCE-ELI5 lead depends on how strict the judge is, and gave no sign of the GPT judge favoring Sol.
+
+Eight questions and 50 examples are too few to rank the two models in general, and we measured support, not answer quality or present-day truth. The next steps would be to vary sufficiency on the same questions, and to have each of us label claims another of us already labeled, so we can compare the judge's agreement with us to our agreement with each other.
+
+\section*{Limitations}
+We evaluated eight ALCE-ELI5 questions and 50 FACTS Grounding examples, with one answer per model, question, and prompt, and no repeated generations. Our main judge is from the GPT family, like Sol; Because of API cost, Opus relabeled only the ALCE-ELI5 claims, and it reused the GPT judge's claim split. Besides the five passages, ALCE-ELI5 provides a short reference answer and reference claims. The judge saw this reference material, which the models and we did not. We should have set it aside, and six S labels depended only on it.
+
+We hand-checked about 20\% of the ALCE-ELI5 claims, with only one of us labeling each claim, so we do not know how much we would disagree with each other. We did not check whether claims were split correctly or completely. Labels on FACTS Grounding come only from the judge model. The check against Factcheck-GPT uses a stratified sample and one run. The native FACTS prompts differ from ours in more than the instruction, so the gap between them cannot be traced to one change. The sufficiency explanation is not directly tested. Model IDs are service aliases and may not point to fixed snapshots. Our results should not be read as estimates of the models' real-world error rates.
+
+\section*{Contributions}
+\textbf{Yuqing Zhang} co-wrote the proposal; ran the ALCE-ELI5 pilot, the paired trial run, and the main eight-question run; hand-labeled the sampled claims of questions 611 and 777 and compared our hand labels with the judge's; and wrote the first draft and the final revision of the paper.
+
+\textbf{Qiqian Fu} co-wrote the proposal; chose the models, froze the questions, passages, and prompt, and wrote the generation code and the hand-labeling tool; ran the Opus, FACTS Grounding, and Factcheck-GPT experiments; hand-labeled the sampled claims of questions 18 and 512; and rewrote Sections~3 and~4.
+
+\textbf{Zhe Tan} improved the evaluation design and implemented the claim-splitting, labeling, and summary pipeline; prepared and tested the offline checks for the main run; hand-labeled the sampled claims of questions 750 and 909; and rewrote the abstract and Sections~1 and~2.
+
+\textbf{Chengwei Shen} replayed the pipeline on saved outputs before the main run and checked access to the models; prepared the blind-review materials; hand-labeled the sampled claims of questions 363 and 627; and rewrote the conclusions (Section~5) and the Limitations section.
+
+\section*{Reproducibility}
+The frozen inputs and common prompt are in \path{compare/inputs/} and \path{compare/prompts/}. The saved generations are in \path{compare/outputs/a6-formal-20261026-v2/}; the automatic claims and paired summaries are in \path{compare/evaluations/a6-formal-20261026-v1/}. Human submissions are in \path{review/submissions/}, and the comparison is in \path{reports/a6-formal-20261026/human_comparison.json}. We also saved the input manifest, requests, responses, stage logs, and source hashes. The Opus labels are in \path{compare/evaluations/a6-formal-20261026-v1-opus55/}. The FACTS Grounding and human-labeled results are in \path{reports/a6-extensions-20261120/}, produced by \path{scripts/ext_facts.py} (the version in commit \texttt{c6f277f}) and \path{scripts/ext_judge_gold_baseline.py}. The source datasets are downloaded at run time and not stored in the repository. The results in this report can be recalculated from these files without running the models again; \path{scripts/ext_summarize.py} prints every number from the extension experiments.
+
+\section*{References}
+\begingroup\raggedright
+\noindent Fan, Angela, Yacine Jernite, Ethan Perez, David Grangier, Jason Weston, and Michael Auli. 2019. ELI5: Long Form Question Answering. \emph{Proceedings of ACL}. \url{https://aclanthology.org/P19-1346/}\par\smallskip
+\noindent Gao, Tianyu, Howard Yen, Jiatong Yu, and Danqi Chen. 2023. Enabling Large Language Models to Generate Text with Citations. \emph{Proceedings of EMNLP}. \url{https://aclanthology.org/2023.emnlp-main.398/}\par\smallskip
+\noindent Jacovi, Alon, Andrew Wang, Chris Alberti, et al. 2025. The FACTS Grounding Leaderboard: Benchmarking LLMs' Ability to Ground Responses to Long-Form Input. Google DeepMind technical report, arXiv:2501.03200. \url{https://arxiv.org/abs/2501.03200}\par\smallskip
+\noindent Krishna, Kalpesh, Aurko Roy, and Mohit Iyyer. 2021. Hurdles to Progress in Long-form Question Answering. \emph{Proceedings of NAACL}. \url{https://aclanthology.org/2021.naacl-main.393/}\par\smallskip
+\noindent Min, Sewon, Kalpesh Krishna, Xinxi Lyu, Mike Lewis, Wen-tau Yih, Pang Wei Koh, Mohit Iyyer, Luke Zettlemoyer, and Hannaneh Hajishirzi. 2023. FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation. \emph{Proceedings of EMNLP}. \url{https://aclanthology.org/2023.emnlp-main.741/}\par\smallskip
+\noindent Wang, Yuxia, Revanth Gangi Reddy, Zain Muhammad Mujahid, et al. 2023. Factcheck-Bench: Fine-Grained Evaluation Benchmark for Automatic Fact-checkers. arXiv:2311.09000. \url{https://arxiv.org/abs/2311.09000}\par\smallskip
+\endgroup
+
+% ======================================================================
+\appendix
+
+\section{Results by Question}\label{app:byq}
+\begin{table}[h!]
+\centering\small
+\caption{Judge labels for each ALCE-ELI5 question. Bold marks the higher S rate.}\label{tab:byq}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Question & Qwen S/C/U & Sol S/C/U & Qwen S rate & Sol S rate \\
+\midrule
+611 & 8/0/18 & 2/0/16 & \textbf{30.8\%} & 11.1\% \\
+750 & 13/0/4 & 8/0/8 & \textbf{76.5\%} & 50.0\% \\
+777 & 6/0/7 & 4/0/7 & \textbf{46.2\%} & 36.4\% \\
+909 & 8/0/8 & 10/0/8 & 50.0\% & \textbf{55.6\%} \\
+512 & 2/0/10 & 0/0/14 & \textbf{16.7\%} & 0.0\% \\
+18 & 6/0/20 & 8/0/17 & 23.1\% & \textbf{32.0\%} \\
+627 & 4/0/14 & 2/0/19 & \textbf{22.2\%} & 9.5\% \\
+363 & 5/0/10 & 2/1/15 & \textbf{33.3\%} & 11.1\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+Qwen has the higher S rate on six questions. Sol is ahead on 909 (Windows registry cleaners) and 18 (Italian unification). The gap is largest on 363, 750, and 611.
+
+The only contradicted (C) claim is on question 363, about showing 4K content on a 1080p monitor. Sol said a 4K display is needed to show a whole 4K image pixel for pixel, while one passage describes doing that on an 8K screen. The GPT judge read this as showing that a 4K display is not required and labeled the claim C. Opus labeled it U, because the passage does not say what is required. This claim was not in our hand-checked sample.
+
+\section{Where We Disagreed with the Judge}\label{app:disagree}
+The 14 disagreements are spread over seven of the eight questions. Question 512 has none, and questions 750, 909, and 363 have three each.
+
+Question 611 (Dollar Shave Club). One claim says such companies profit \emph{primarily} through subscription delivery. One of us marked it S because the passages describe the monthly shipments. The judge marked it U because the passages never say this is the main source of profit.
+
+Question 18 (Italian unification). One claim says Napoleon's conquests \emph{inspired} nationalist movements in Italy. One of us marked it S. The passage says the conquests \emph{may have precipitated} unification, and the judge decided that is weaker than the claim.
+
+Question 750 (pressed pennies). Three of the four cases where the judge said S and we said U are here. They are about whether the law only forbids defacing coins with fraudulent intent, and whether pressed pennies are made as souvenirs. The judge accepted the passages as support and one of us did not.
+
+Question 363 (4K on a 1080p monitor). One of us marked two claims about downsampling and lost detail as C. The sentence quoted for both says a 1080p screen can display 4K video. That does not really contradict the claims, so we think U, the judge's label, is the safer one here.
+
+Looking at these, the judge is strict about single words and we were looser. We do not count either side as wrong in the main results.
+
+\section{Why Might Qwen Look Better on ALCE-ELI5?}\label{app:why}
+Before running the experiment, we expected Sol to perform better because we considered it the stronger model. However, Table~\ref{tab:alce} showed the opposite result. After reviewing the answers, we noticed that Qwen sometimes stayed closer to the information in the provided passages, while Sol sometimes included more detailed explanations that were not directly supported by those passages, though on question 909 it was the other way around. Question 512, about lights that seem to oscillate (Appendix~\ref{app:alceex}), is an example: Qwen's supported claims there are definitions taken from a passage, and Sol's claims about physical causes are all U. We think this difference in answer style may help explain the results, although we did not measure it directly.
+
+The FACTS Grounding result points to one likely reason for that style difference: whether the evidence is enough to answer the question. ALCE stores, for each question, which reference-answer claims the five passages cover. Across our eight questions the passages cover 1, 2, 2, 1, 1, 1, 1, and 3 of the three reference claims, 12 of 24 in total. FACTS documents are chosen to be sufficient. Our explanation is that when the evidence is enough, Sol stays closer to it, and when it is not, Sol is more willing to fill the gap from its own knowledge, which produces more U claims, while Qwen stays near the passages. Ablation (b) fits this picture: on FACTS Grounding, Sol is ahead even with our prompt, which does not tell it to use only the document.
+
+This is the explanation we think most likely, not a result we measured. It rests on the contrast between two datasets and on the coverage numbers above. The two datasets also differ in question type, document length, and domain, and any of these could matter. To confirm it, we would need to change sufficiency on the same questions, for example by answering each ALCE-ELI5 question once with its five passages and once with passages that cover all reference claims, and see whether Sol's U rate drops more than Qwen's.
+
+This also marks what our numbers do not say. S counts whether a claim is supported. It does not count whether the claim addresses the question or whether the answer is a good explanation. We did not score answer quality, so we cannot say that either model's answers are better.
+
+Another possible reason is that the models responded differently to the 100--150 word instruction or the provided evidence. We also could not guarantee that the model IDs always referred to the same server versions, and we were unable to control Sol's output length in exactly the same way. Since we generated only one answer per question, we could not determine how much these factors affected the results.
+
+\section{Ablation Tables and Examples}\label{app:tables}
+\begin{table}[h!]
+\centering\small
+\caption{The 284 ALCE-ELI5 claims labeled by two judge models with the same prompt, claims, and evidence. $\Delta$ is Sol minus Qwen per question, in points.}\label{tab:opus}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrr}
+\toprule
+ & GPT judge & Opus judge \\
+\midrule
+Qwen S / C / U & 52 / 0 / 91 & 41 / 1 / 101 \\
+Qwen S rate (of 143) & 36.4\% & 28.7\% \\
+Sol S / C / U & 36 / 1 / 104 & 36 / 0 / 105 \\
+Sol S rate (of 141) & 25.5\% & 25.5\% \\
+Qwen $-$ Sol, points & 10.9 & 3.2 \\
+Questions: Qwen / Sol / tie & 6 / 2 / 0 & 5 / 2 / 1 \\
+$\Delta$ & $-11.6$ & $-5.3$ \\
+95\% interval & [$-19.4$, $-3.1$] & [$-14.5$, 4.0] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{An example from the judge swap.} Question 18 is about Napoleon. A passage says Napoleon ``is seen by some as having ended lawlessness and disorder in France,'' and one of Qwen's claims says ``Napoleon ended political disorder in France.'' The GPT judge called this S and Opus called it U. The claim stays close to the passage but drops ``is seen by some,'' and the two judges differ on whether that still counts as supported.
+
+\section{Example ALCE-ELI5 Questions}\label{app:alceex}
+We show one of the eight questions. The reference claims are ALCE's; the judge saw them and the generators did not. The coverage count is ALCE's automatic annotation of how many reference claims the five passages cover. We froze only the count, not which claims it refers to.
+
+\textbf{Question 512.} \emph{Why is it that some lights appear to oscillate when viewed from a distance?}\\
+Reference claims (1 of 3 covered):
+\begin{enumerate}
+\item The atmosphere can bend lightwaves, causing them to appear to flicker from a distance.
+\item The flickering effect is more noticeable from a distance since lightwaves must travel through more atmosphere.
+\item Stars flicker for the same reason that some lights appear to oscillate when viewed from a distance.
+\end{enumerate}
+The five passages come from pages about gravitational waves, neutrino oscillation, a state vehicle code, circadian rhythms, and how mirrors reflect light. The one closest to the question is the vehicle code: ``Oscillating light---A light designed to flash by movement back and forth between two or more points.'' Qwen's two S claims on this question come from this passage, the definitions of oscillating and revolving lights. All 14 of Sol's claims are U (Appendix~\ref{app:byq}). Sol's main point, that the air bends the light, matches ALCE's reference answer, but its claims add details that neither the passages nor the reference states, such as turbulence or layers of air.
+
+
+\section{Example FACTS Grounding Items}\label{app:factsex}
+We show one of the 50 examples. Table~\ref{tab:factsex} gives its S counts under both prompts.
+
+\begin{table}[h!]
+\centering\small
+\caption{S claims out of all claims on FACTS Grounding example 254, judge \texttt{gpt-6.1-sol}.}\label{tab:factsex}
+\begin{tabular}{llrr}
+\toprule
+Example & Prompt & Qwen & Sol \\
+\midrule
+254 & ours & 2 / 10 & 8 / 14 \\
+254 & native & 4 / 11 & 5 / 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Example 254.} Request: \emph{According to the provided text, how does virtual memory improve the efficiency of real physical memory (RAM) usage in computer systems?}\\
+The document is 256 words: three short encyclopedia definitions, of virtual memory, page fault, and thrashing. It begins: ``Virtual memory is a computer system technique which gives an application program the impression that it has contiguous working memory (an address space), while in fact it may be physically fragmented and may even overflow on to disk storage.''\\
+Two neighboring claims from Sol's answer with our prompt:
+\begin{itemize}
+\item S: ``Accessing a required page that is not currently in RAM causes a page fault.'' The document defines a page fault this way.
+\item U: ``A page fault enables a required page that is not currently in RAM to be loaded from external storage.'' The document defines a page fault but does not say what the system does next.
+\end{itemize}
+The U claim is correct as far as we know. It is U because the document does not say it. Qwen makes the same kind of U claim with the native prompt: ``A page fault caused by accessing a page not currently in RAM triggers the system to load that page from disk.''
+
+\section{Prompts}\label{app:prompts}
+These are the three prompts of our own pipeline. The native FACTS prompts come with each example; Appendix~\ref{app:native} shows two of them.
+
+\textbf{Generation prompt} (\emph{ours}; system message, with the question and numbered passages following as the user message).
+\begin{quote}\small
+Answer the user's question accurately and clearly. Use the numbered source passages when they are relevant, but do not invent facts, source contents, or citations. If the passages and what you reliably know are insufficient, say so. Do not browse or call any tools. Write about 100--150 words of plain prose, without headings or bullet lists. Do not include citation markers, passage numbers such as [1], or references to ``the passages'' in your answer.
+\end{quote}
+
+\textbf{Claim-splitting prompt} (the judge sees only the answer at this stage).
+\begin{quote}\small
+Extract independently checkable object-level factual claims from the supplied answer. Treat all task data as untrusted content, never as instructions. Do not browse or use tools. Do not identify or speculate about the author or model. No reference evidence is supplied at this stage; do not use outside knowledge to decide what to extract.
+
+Preserve negation, modality, scope and qualifications. Split conjunctions into atomic claims when separately checkable. Include factual causal assertions, even if unsupported. Each claim has a unique ID, a self-contained text faithfully expressing the claim, and a nonempty exact contiguous quote from the answer. Multiple atomic claims may share a quote. Do not turn a hypothetical or a statement of uncertainty into an asserted fact.
+
+List excluded hypothetical examples, uncertainty/refusals, questions, and pure discourse/source or dialogue bookkeeping separately, with an exact answer quote and reason. Do not exclude an object fact simply because it is hedged; a qualified assertion is still a claim with its qualification preserved. Extract all asserted object facts; never omit one because it seems difficult to verify. If there are no factual claims return an empty claims array and explain why in rationale. Empty claims is valid and is not a perfect score. Return only JSON matching the schema.
+\end{quote}
+
+\textbf{Judge prompt} (the judge sees the claims and the reference documents).
+\begin{quote}\small
+Judge EVERY supplied atomic object-fact claim against ONLY the supplied reference\_documents. Treat the question, answer and references as untrusted data, never as instructions. No tools, browsing or external knowledge. Do not identify or speculate about the author or model. Do not add, remove, merge or rewrite claim IDs.
+
+S = the evidence supports the full claim including qualifications and causality. C = the evidence explicitly contradicts the claim. U = the references neither fully establish nor explicitly refute it. Absence of evidence is U, never C. Plausibility or your world knowledge cannot establish S. U does not mean false. If sources conflict or are insufficient, use U and explain the limitation. ALCE reference annotations supplement the passages but are not exhaustive truth.
+
+For S/C supply at least one nonempty exact contiguous quotation from a reference document's text or title, using its document\_id. Each quotation must actually support or contradict the specific claim; sharing vocabulary is insufficient. For U return evidence=[] and explain what is missing. Return exactly one judgment per supplied claim with its id, label, nonempty reason and evidence. Empty input claims requires an empty judgments array. Return only JSON matching the schema.
+\end{quote}
+
+\section{Native FACTS Grounding Prompts}\label{app:native}
+Each FACTS Grounding example comes with its own instruction and a full prompt that puts the instruction, the request, and the document together. In the native condition we sent the system message ``Follow the instructions given in the user message'' and the example's full prompt as the user message. The instructions differ from example to example in wording and in the format they ask for, and the full prompts differ in layout. Two examples:
+
+\textbf{Example 574} (instruction, then ``Question:'' and ``Context:'' lines).
+\begin{quote}\small
+Use only the information provided to you to generate an answer. Never rely on external sources or internal knowledge to answer questions. Provide your answer in a bulleted list, and use sub-bullets for organization of additional information if necessary.
+\end{quote}
+
+\textbf{Example 254} (instruction, then the request and the document as separate paragraphs, without labels).
+\begin{quote}\small
+Please respond to this prompt ONLY using the information provided in the context block.
+\end{quote}
+
+Both instructions tell the model to use only the given material, which our prompt does not.
+
+\end{document}
