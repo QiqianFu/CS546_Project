@@ -4,6 +4,7 @@
 
 | 日期 | 决定 | 依据 / 影响 |
 |---|---|---|
+| 2026-11-25 | 论文终稿采用 FACTS Grounding 的 native/ours 生成提示词对照（Overleaf 版本），终稿为 `reports/final_acl/final_paper.tex` / `final_paper.pdf`。为方便老师检查，旧材料和中文文档移到 `archive/`，仓库其余部分改为英文。 | 用户决定。论文 Reproducibility 引用的数据与脚本保持原位；`scripts/ext_facts.py` 为 `c6f277f` 的 native/ours 版本。 |
 | 2026-10-19 | 项目比较两个**生成模型**的 S/C/U 表现，统一评测模型不作为比较对象。 | 小组当前方向；见 [README](../README.md) |
 | 2026-10-19 | 弱模型暂定 Qwen3，强模型为 GPT-5.6 Sol，评测模型为 GPT-6.1 Sol。Qwen3 具体版本待定。 | 组员给定的模型选择；正式运行前需锁定版本 |
 | 2026-10-19 | 建立四人共用的 Agent Arena，记录进度、决定和任务交接。 | 小组协作规则；见 [arena 说明](README.md) |

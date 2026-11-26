@@ -6,6 +6,6 @@ for candidate in .venv/bin/python .venv-local/bin/python python3 python; do
   fi
 done
 if [ -z "$PYTHON" ]; then
-  echo "没有找到 Python 3.8 以上版本，请先安装 Python：https://www.python.org/downloads/"
+  echo "Python 3.8 or newer was not found. Please install Python first: https://www.python.org/downloads/"
   exit 1
 fi

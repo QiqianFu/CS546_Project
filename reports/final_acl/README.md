@@ -1,13 +1,7 @@
-# Final project paper
+# Final paper
 
-`Final_Project_Report.pdf` is the four-page reading copy (three pages plus a one-page appendix). `paper.md` is the editable prose and `paper.tex` is an ACL LaTeX source using the included official `acl.sty`. The PDF was typeset locally in an ACL-like two-column layout because this machine has no TeX compiler; compile `paper.tex` in Overleaf or another TeX environment for exact ACL template output. The title block lists all four team members and the instructor.
+- [`final_paper.pdf`](final_paper.pdf): "Does the Stronger Model Stay Closer to the Documents? A Small Paired Study of Qwen and GPT on ALCE-ELI5 and FACTS Grounding", 9 pages in ACL final mode.
+- [`final_paper.tex`](final_paper.tex): its LaTeX source. It compiles in this folder with the ACL style files [`acl.sty`](acl.sty) and [`acl_natbib.bst`](acl_natbib.bst), for example `tectonic -X compile final_paper.tex`. To use it on Overleaf, upload it as `main.tex` together with the two style files.
+- [`agreement_stats.py`](agreement_stats.py): recomputes the hand-check agreement numbers in Section 4.6 and Table 3 (agreement, Cohen's κ, φ, the bootstrap range for κ, and the answer-level Spearman correlation) from [`../a6-formal-20261026/human_comparison.csv`](../a6-formal-20261026/human_comparison.csv). Standard library only: `python reports/final_acl/agreement_stats.py`.
 
-To rebuild the local PDF and LaTeX source after editing `paper.md`:
-
-```powershell
-python reports/final_acl/build_report.py
-```
-
-The script needs ReportLab and Times New Roman (Windows or macOS font folders). `python reports/final_acl/agreement_stats.py` recomputes the agreement numbers in Section 5 from `human_comparison.csv`.
-
-The paper uses the frozen A6 evaluation files for all scored results. Later Spotify engineering posts and Uber's 2025 Form 10-K are used only to discuss time-sensitive evidence; they did not change any S/C/U label.
+All scored results in the paper come from the saved evaluation files listed in its Reproducibility section; nothing in this folder calls a model. Earlier drafts of the report are kept in [`../../archive/final_acl_drafts/`](../../archive/final_acl_drafts/).

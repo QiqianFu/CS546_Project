@@ -1,4 +1,4 @@
-"""Recompute the agreement numbers in Section 5 (Table 2) of the final paper.
+"""Recompute the agreement numbers in Section 4.6 (Table 3) of the final paper.
 
 Reads reports/a6-formal-20261026/human_comparison.csv; standard library only.
 Run: python reports/final_acl/agreement_stats.py

@@ -55,16 +55,16 @@ class ReviewAppTest(unittest.TestCase):
         key = next(t["key"] for n in self.store.names() for t in self.store.tasks(n)
                    if t["answer_id"] == context["answers"][0]["answer_id"])
         owner = self.store.items[key]["reviewer"]
-        with self.assertRaisesRegex(ValueError, "段落 ID"):
+        with self.assertRaisesRegex(ValueError, "passage ID"):
             self.store.save(owner, {"key": key, "label": "S",
                                     "evidence": [{"document_id": "alce_reference", "quote": reference["text"][:30]}]})
 
     def test_s_requires_exact_quote_from_chosen_document(self):
         task = self.first("Qiqian")
         doc = task["reference_documents"][0]
-        with self.assertRaisesRegex(ValueError, "段落 ID"):
+        with self.assertRaisesRegex(ValueError, "passage ID"):
             self.store.save("Qiqian", {"key": task["key"], "label": "S", "evidence": []})
-        with self.assertRaisesRegex(ValueError, "逐字"):
+        with self.assertRaisesRegex(ValueError, "verbatim"):
             self.store.save("Qiqian", {"key": task["key"], "label": "S",
                                        "evidence": [{"document_id": doc["id"], "quote": "not in the document xyz"}]})
         saved = self.store.save("Qiqian", {"key": task["key"], "label": "S",
@@ -78,16 +78,16 @@ class ReviewAppTest(unittest.TestCase):
         doc = task["reference_documents"][0]
         saved = self.store.save("Zhe", {"key": task["key"], "label": "ABSTAIN",
                                         "evidence": [{"document_id": doc["id"], "quote": doc["text"][:20]}],
-                                        "notes": "拿不准"})
+                                        "notes": "not sure"})
         self.assertEqual(saved["evidence"], [])
-        self.assertEqual(saved["notes"], "拿不准")
+        self.assertEqual(saved["notes"], "not sure")
         self.assertEqual(self.store.save("Zhe", {"key": task["key"], "label": "U"})["label"], "U")
 
     def test_cannot_save_unknown_label_or_someone_elses_claim(self):
         task = self.first("Chengwei")
         with self.assertRaises(ValueError):
             self.store.save("Chengwei", {"key": task["key"], "label": "maybe"})
-        with self.assertRaisesRegex(ValueError, "分配"):
+        with self.assertRaisesRegex(ValueError, "assignment"):
             self.store.save("Zhe", {"key": task["key"], "label": "U"})
 
     def test_tolerant_reader_handles_excel_windows_1252_line(self):
@@ -96,7 +96,7 @@ class ReviewAppTest(unittest.TestCase):
         self.assertEqual(server.read_text_tolerant(path).splitlines()[2], "“cp1252”,y")
 
     def test_disagreements_match_saved_report_and_wait_for_all_reviews(self):
-        with self.assertRaisesRegex(ValueError, "尚未全部完成"):
+        with self.assertRaisesRegex(ValueError, "reviews are complete"):
             self.store.disagreements()
         completed = server.ReviewStore()
         items = completed.disagreements()
@@ -110,7 +110,7 @@ class ReviewAppTest(unittest.TestCase):
         self.assertEqual(len(self.store.disagreements()), 14)
         with self.store.path("Yuqing").open("a", encoding="utf-8") as stream:
             stream.write("\n")
-        with self.assertRaisesRegex(ValueError, "重算对比"):
+        with self.assertRaisesRegex(ValueError, "recompute the comparison"):
             self.store.disagreements()
 
     def test_http_api_saves_and_refuses_cross_origin(self):
@@ -120,10 +120,10 @@ class ReviewAppTest(unittest.TestCase):
         try:
             with urllib.request.urlopen(base + "/") as resp:
                 page = resp.read().decode("utf-8")
-            self.assertIn("A6 人工抽查", page)
-            self.assertIn("查看 14 条分歧", page)
+            self.assertIn("A6 hand check", page)
+            self.assertIn("View the 14 disagreements", page)
             with urllib.request.urlopen(base + "/disagreements") as resp:
-                self.assertIn("14 条人机分歧", resp.read().decode("utf-8"))
+                self.assertIn("14 human-judge disagreements", resp.read().decode("utf-8"))
             with self.assertRaises(urllib.error.HTTPError) as ctx:
                 urllib.request.urlopen(base + "/api/disagreements")
             self.assertEqual(ctx.exception.code, 409)

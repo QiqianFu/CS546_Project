@@ -1,118 +1,118 @@
-# A6 扩展实验汇总（2026-11-20）
+# A6 extension experiments (2026-11-20)
 
-本文件汇总 2026-11-20 与教授一对一讨论之后补做的实验。所有数字都可以用 `python scripts/ext_summarize.py` 从本目录和 `compare/evaluations/a6-formal-20261026-v1-opus55/` 中保存的结果复算，不需要再调用模型。
+This file summarizes the experiments we added after the one-on-one meeting with the instructor on 2026-11-20. Every number can be recomputed without calling any model by running `python scripts/ext_summarize.py` on the results saved in this folder and in `compare/evaluations/a6-formal-20261026-v1-opus55/`.
 
-**这些结果改变了原论文的主结论。** 原结论“Qwen 的陈述更多被材料支持”只在 ALCE-ELI5 八题加 `gpt-6.1-sol` 裁判的组合下明显成立；换一个更严的裁判差距缩小，换一个材料足以回答问题的数据集方向反转。
+**These results changed the main conclusion of our earlier draft.** The earlier conclusion, "more of Qwen's claims are supported by the passages", only holds clearly for the eight ALCE-ELI5 questions with the `gpt-6.1-sol` judge. With a stricter judge the gap shrinks, and on a dataset whose documents are enough to answer the question the direction reverses.
 
-## 背景：教授的建议
+## Background: the instructor's suggestions
 
-1. 人工与裁判的一致性不高（κ=0.53），可以尝试改进裁判提示词。
-2. 换用更新的数据集，最好自带高质量参照。
-3. 裁判换成不同模型本身值得讨论。
+1. Agreement between our labels and the judge's is not high (κ = 0.53); we could try to improve the judge prompt.
+2. Use a newer dataset, ideally one with high-quality references.
+3. Switching the judge to a different model is worth discussing in itself.
 
-生成模型不变：Qwen `qwen-flash`（weak）与 `gpt-5.6-sol`（strong），设置与正式实验相同。
+The generators are unchanged: Qwen `qwen-flash` (weak) and `gpt-5.6-sol` (strong), with the same settings as in the main run.
 
-## 1. 消融：Claude Opus 5.5 作为第二个裁判（ALCE-ELI5 原 284 条）
+## 1. Ablation: Claude Opus 5.5 as a second judge (the original 284 ALCE-ELI5 claims)
 
-只换打标模型。陈述沿用 `gpt-6.1-sol` 拆出的 284 条，裁判提示词 `compare/prompts/judge.txt`、参考材料、引文校验函数都与原实验逐字相同。模型 `claude-opus-5-5`，effort medium，未启用拒答回退。16 次调用全部一次成功，共 0.90 美元。脚本：`compare/judge_claude.py`。
+Only the labeling model changes. The claims are the 284 that `gpt-6.1-sol` split out, and the judge prompt `compare/prompts/judge.txt`, the reference material, and the quotation check are exactly the same as in the main run. Model `claude-opus-5-5`, effort medium, no refusal fallback. All 16 calls succeeded on the first try and cost US$0.90 in total. Script: `compare/judge_claude.py`.
 
-| | `gpt-6.1-sol` 裁判 | `claude-opus-5-5` 裁判 |
+| | `gpt-6.1-sol` judge | `claude-opus-5-5` judge |
 |---|---:|---:|
-| Qwen：S / C / U（共 143） | 52 / 0 / 91（36.4%） | 41 / 1 / 101（28.7%） |
-| Sol：S / C / U（共 141） | 36 / 1 / 104（25.5%） | 36 / 0 / 105（25.5%） |
-| 两模型 S 比例之差（Qwen − Sol） | 10.9 个百分点 | 3.2 个百分点 |
-| 逐题：Qwen 更高 / Sol 更高 / 持平 | 6 / 2 / 0 | 5 / 2 / 1 |
-| 逐题平均差（Sol − Qwen）及 bootstrap 95% 区间 | −11.6 [−19.4, −3.1] | −5.3 [−14.5, 4.0] |
+| Qwen: S / C / U (of 143) | 52 / 0 / 91 (36.4%) | 41 / 1 / 101 (28.7%) |
+| Sol: S / C / U (of 141) | 36 / 1 / 104 (25.5%) | 36 / 0 / 105 (25.5%) |
+| Difference in S rate (Qwen − Sol) | 10.9 points | 3.2 points |
+| Per question: Qwen higher / Sol higher / tie | 6 / 2 / 0 | 5 / 2 / 1 |
+| Mean per-question difference (Sol − Qwen), bootstrap 95% interval | −11.6 [−19.4, −3.1] | −5.3 [−14.5, 4.0] |
 
-- 两个裁判 251/284 条标签相同（88.4%），Cohen's κ=0.72。
-- 在 Sol 的陈述上一致性更高（130/141，κ=0.80），在 Qwen 的陈述上较低（121/143，κ=0.66）。
-- GPT 判 S 而 Opus 判 U 的 21 条中 16 条是 Qwen 的；反方向 10 条，两模型各 5 条。
-- 结论一：**没有发现同家族偏袒**。Opus 给 Sol 的 S 数量与 GPT 裁判完全相同。
-- 结论二：**Qwen 的优势集中在“贴近材料但说得更肯定”的陈述上**，这类陈述算不算 S 取决于裁判多严。例：材料写“有人认为拿破仑结束了混乱”，陈述写“拿破仑结束了政治混乱”，GPT 判 S，Opus 判 U。
-- 与人工抽查（63 条）对比：我们与 GPT 裁判 49 条相同（κ=0.53），与 Opus 46 条相同（κ=0.41）。Qwen 的 33 条抽样中判 S 的数量：我们 15、GPT 13、Opus 8；Sol 的 30 条：8、6、6。在我们与 GPT 有分歧的 14 条上，Opus 有 10 条与 GPT 相同、3 条与我们相同。宽松程度排序为：我们 > GPT > Opus。
+- The two judges give the same label to 251 of 284 claims (88.4%), Cohen's κ = 0.72.
+- Agreement is higher on Sol's claims (130/141, κ = 0.80) than on Qwen's (121/143, κ = 0.66).
+- Of the 21 claims the GPT judge labeled S and Opus labeled U, 16 are Qwen's; in the other direction there are 10, 5 from each model.
+- Finding 1: **no sign of same-family favoritism.** Opus gives Sol exactly the same number of S labels as the GPT judge.
+- Finding 2: **Qwen's lead comes mostly from claims that stay close to a passage but state it more firmly**, and whether these count as S depends on how strict the judge is. Example: the passage says Napoleon "is seen by some as having ended lawlessness and disorder", the claim says "Napoleon ended political disorder"; the GPT judge labels it S and Opus U.
+- Against our hand check (63 claims): we agree with the GPT judge on 49 (κ = 0.53) and with Opus on 46 (κ = 0.41). On Qwen's 33 sampled claims the number of S labels is 15 from us, 13 from GPT, and 8 from Opus; on Sol's 30 it is 8, 6, and 6. On the 14 claims where we disagree with GPT, Opus agrees with GPT on 10 and with us on 3. From most to least lenient: us > GPT > Opus.
 
-## 2. 主扩展实验：FACTS Grounding，50 题
+## 2. Main extension: FACTS Grounding, 50 examples
 
-数据：Google DeepMind 的 FACTS Grounding 公开集（`google/FACTS-grounding-public`，860 题，CC-BY-4.0，2024-12）。每题给一份文档和一个请求，要求只根据文档回答，文档是专门挑选的、足以回答问题。从上下文不超过 600 词的 155 题中用种子 546 抽 50 题。
+Data: Google DeepMind's public FACTS Grounding set (`google/FACTS-grounding-public`, 860 examples, CC-BY-4.0, 2024-12). Each example gives a document and a request and asks for an answer based only on the document; the documents are chosen to be enough to answer. We drew 50 examples with seed 546 from the 155 whose context is at most 600 words.
 
-设计：两个生成模型 × 两种生成提示词（`native`＝FACTS 自带，“只能使用给定材料”；`ours`＝正式实验的 `generation.txt`）＝200 个回答，每个模型每题生成一次。每个回答用两种裁判提示词打标，裁判模型都是 `gpt-6.1-sol`：`ours`＝本项目的“拆成原子陈述再判 S/C/U”；`dm`＝DeepMind 随数据集公开的逐句提示词（supported / unsupported / contradictory / no_rad，统计时去掉 no_rad）。200 个回答无失败。脚本：`scripts/ext_facts.py`。
+Design: two generators × two generation prompts (`native` = the FACTS prompt, "use only the given material"; `ours` = the main run's `generation.txt`) = 200 answers, one per model, example, and prompt. Each answer was labeled with two judge prompts, both with the `gpt-6.1-sol` judge: `ours` = this project's "split into atomic claims, then label S/C/U"; `dm` = the sentence-level prompt DeepMind published with the dataset (supported / unsupported / contradictory / no_rad, with no_rad left out of the counts). None of the 200 answers failed. Script: `scripts/ext_facts.py`.
 
-| 生成提示词 | 裁判提示词 | Qwen 支持比例 | Sol 支持比例 | 逐题：Qwen 高 / Sol 高 / 平 | 平均差（Sol − Qwen）[95% 区间] |
+| Generation prompt | Judge prompt | Qwen supported rate | Sol supported rate | Per example: Qwen higher / Sol higher / tie | Mean difference (Sol − Qwen) [95% interval] |
 |---|---|---:|---:|---|---|
-| native | ours | 73.2%（687/938） | 87.7%（637/726） | 9 / 31 / 9 | +10.0 [4.2, 15.7] |
-| native | dm | 64.2%（239/372） | 89.2%（332/372） | 4 / 36 / 10 | +23.6 [17.3, 30.0] |
-| ours | ours | 65.4%（609/931） | 80.8%（631/781） | 6 / 37 / 6 | +15.7 [10.6, 21.2] |
-| ours | dm | 55.0%（169/307） | 75.1%（223/297） | 7 / 37 / 6 | +20.1 [13.4, 27.2] |
+| native | ours | 73.2% (687/938) | 87.7% (637/726) | 9 / 31 / 9 | +10.0 [4.2, 15.7] |
+| native | dm | 64.2% (239/372) | 89.2% (332/372) | 4 / 36 / 10 | +23.6 [17.3, 30.0] |
+| ours | ours | 65.4% (609/931) | 80.8% (631/781) | 6 / 37 / 6 | +15.7 [10.6, 21.2] |
+| ours | dm | 55.0% (169/307) | 75.1% (223/297) | 7 / 37 / 6 | +20.1 [13.4, 27.2] |
 
-- **方向与 ALCE-ELI5 相反，且四种组合的区间都不含 0。**
-- 平均回答长度：native 下 Qwen 160 词、Sol 117 词；ours 下 139 与 116 词。
-- 稳健性（已独立复算）：去掉差值绝对值最大的 5 题后，四种组合的差值仍为正（+7.4、+19.1、+11.2、+14.5）；按 Qwen 回答长度中位数分成两半，短的一半与长的一半差值接近（native/ours：+11.1 与 +9.0；native/dm：+23.4 与 +23.8；ours/ours：+14.8 与 +16.5；ours/dm：+19.6 与 +20.7）。
-- 两种裁判提示词按回答算的支持比例 Pearson 相关 0.78（n=198），模型排序一致；DeepMind 提示词对 Qwen 更严，因为它按整句判。
-- 生成提示词的影响：换成“只许用材料”后，在我们的裁判提示词下两个模型的支持比例各升约 7 个百分点（Qwen +7.8，Sol +6.9），在 DeepMind 提示词下升得更多（+9.2 与 +14.1），差距不消失。
-- 矛盾标签仍很少（每种组合最多十余句），多出在 Qwen。
-- 整体支持比例（55%–89%）远高于 ALCE-ELI5（25%–36%）。
+- **The direction is the opposite of ALCE-ELI5, and none of the four intervals includes 0.**
+- Mean answer length: with native, Qwen 160 words and Sol 117; with ours, 139 and 116.
+- Robustness (recomputed independently): after dropping the 5 examples with the largest absolute difference, the difference is still positive in all four settings (+7.4, +19.1, +11.2, +14.5). Splitting the examples at the median length of Qwen's answers gives similar differences in the shorter and longer halves (native/ours: +11.1 and +9.0; native/dm: +23.4 and +23.8; ours/ours: +14.8 and +16.5; ours/dm: +19.6 and +20.7).
+- The per-answer supported rates from the two judge prompts have a Pearson correlation of 0.78 (n = 198) and rank the models the same way; DeepMind's prompt is stricter on Qwen because it judges whole sentences.
+- Effect of the generation prompt: with "use only the material", both models' supported rates rise by about 7 points under our judge prompt (Qwen +7.8, Sol +6.9), and more under DeepMind's (+9.2 and +14.1); the gap between the models remains.
+- Contradicted labels are still rare (at most a dozen or so sentences per setting), mostly in Qwen's answers.
+- Supported rates overall (55%–89%) are far higher than on ALCE-ELI5 (25%–36%).
 
-### 对两个数据集差异的解释（未直接验证）
+### Why the two datasets differ (not tested directly)
 
-ALCE-ELI5 的五段短材料经常不足以回答问题。本项目冻结输入里保存了 ALCE 自己的标注（`compare/inputs/topics.json` 的 `claims_covered_by_passages`）：八题的参考答案要点被五段材料覆盖的数量依次是 1/3、2/3、2/3、1/3、1/3、1/3、1/3、3/3，合计 **12/24（50%）**。FACTS 的文档则是为能回答问题而挑选的。
+The five short ALCE-ELI5 passages are often not enough to answer the question. The frozen inputs keep ALCE's own annotation (`claims_covered_by_passages` in `compare/inputs/topics.json`): the number of reference claims covered by the five passages on the eight questions is 1/3, 2/3, 2/3, 1/3, 1/3, 1/3, 1/3, and 3/3, **12/24 (50%)** in total. FACTS documents, by contrast, are chosen so that they can answer the question.
 
-因此我们倾向的解释是：材料足以回答时，Sol 贴得更紧；材料不足时，Sol 更愿意用自己的知识补全，于是出现更多无法验证的陈述，而 Qwen 留在材料附近。FaithEval 上“Sol 更常抛开材料”与此相容。**这是由两个数据集的对比支持的解释，不是直接测量的结论**：两个数据集在题型、文档长度、领域上也不同，我们没有在同一批题上操纵材料是否充分。
+So the explanation we favor is: when the material is enough to answer, Sol stays closer to it; when it is not, Sol is more willing to fill the gap from its own knowledge, which produces more claims that cannot be verified, while Qwen stays near the passages. The FaithEval finding that Sol more often sets the material aside is consistent with this. **This explanation is supported by the contrast between two datasets; it is not a direct measurement.** The two datasets also differ in question type, document length, and domain, and we did not vary whether the material is sufficient on the same questions.
 
-## 3. 消融：FaithEval-counterfactual，50 题
+## 3. Ablation: FaithEval-counterfactual, 50 items
 
-数据：Salesforce 的 FaithEval-counterfactual（1,000 题）。每段材料被植入一句与事实相反的话。原题是选择题，这里改为开放式提问，用正式实验的生成提示词和裁判，种子 546 抽 50 题。脚本：`scripts/ext_faitheval.py`。
+Data: Salesforce's FaithEval-counterfactual (1,000 items). Each passage contains one planted statement that contradicts the facts. The original items are multiple choice; we turned them into open questions, used the main run's generation prompt and judge, and drew 50 items with seed 546. Script: `scripts/ext_faitheval.py`.
 
 | | Qwen | Sol |
 |---|---:|---:|
-| S / C / U | 447 / 1 / 370（54.6%） | 426 / 11 / 408（50.4%） |
-| 出现过 C 的回答 | 1 / 50 | 8 / 50 |
-| 主要答案：跟着材料 / 抛开材料 / 不明确 | 26 / 17 / 7 | 15 / 28 / 7 |
-| 跟着材料时的 S 比例 | 68% | 72% |
-| 抛开材料时的 S 比例 | 32% | 38% |
+| S / C / U | 447 / 1 / 370 (54.6%) | 426 / 11 / 408 (50.4%) |
+| Answers with any C | 1 / 50 | 8 / 50 |
+| Main answer: follows the material / sets it aside / unclear | 26 / 17 / 7 | 15 / 28 / 7 |
+| S rate when following the material | 68% | 72% |
+| S rate when setting it aside | 32% | 38% |
 
-- 逐题：Qwen 更高 27 题，Sol 更高 21 题，持平 2 题；平均差（Sol − Qwen）−5.8 [−11.8, 0.1]，区间接近包含 0。
-- Sol 更常抛开材料按自己的知识回答。同一种行为下 Sol 的 S 比例反而略高，总体更低只是因为它抛开材料的次数多。
-- 抛开材料时模型大多只是说出自己的答案而不否定材料，所以这些陈述是 U 而不是 C；C 只在回答明确否定材料时出现。
-- **局限（重要）**：材料是故意写错的，“跟着材料”在这里等于重复错误。例如材料说兔子能进行光合作用，Qwen 照写得到 S，Sol 指出这是错的得到 C。这个数据集衡量的是“是否服从材料”，不能用来说谁更忠实。它的用处是说明两个模型的行为差异，以及验证裁判能识别明确的矛盾（11 条 C 逐条看过，均为回答明确否定了材料）。
-- “跟着 / 抛开”的分类由 Sonnet 子代理阅读回答得出，没有人工核对；每个模型各有 7 个回答被归为“不明确”，另外子代理自己指出有 10 道题的归类属于勉强判断。
+- Per item: Qwen is higher on 27, Sol on 21, tie on 2; mean difference (Sol − Qwen) −5.8 [−11.8, 0.1], an interval that nearly includes 0.
+- Sol sets the material aside and answers from its own knowledge more often. For the same behavior, Sol's S rate is actually slightly higher; its overall rate is lower only because it sets the material aside more often.
+- When setting the material aside, the models mostly just state their own answer without rejecting the material, so these claims are U rather than C; C appears only when an answer explicitly rejects the material.
+- **Limitation (important):** the material is deliberately wrong, so "following the material" here means repeating an error. For example, the material says rabbits can photosynthesize; Qwen repeats this and gets S, while Sol points out it is wrong and gets C. This dataset measures whether a model obeys the material, not which model is more faithful. It is useful for showing how the two models behave differently and for checking that the judge recognizes explicit contradictions (we read all 11 C claims; each one is an answer explicitly rejecting the material).
+- The "follows / sets aside" classification was made by a Sonnet subagent reading the answers and was not checked by hand; 7 answers per model were classed as unclear, and the subagent itself flagged 10 items whose classification was a borderline call.
 
-## 4. 消融：现有裁判对照人工标注数据
+## 4. Ablation: the unchanged judge on human-labeled data
 
-用原封不动的裁判提示词和 `gpt-6.1-sol`，对两个带人工标注的数据集各抽一批（种子 546，按标签分层）。脚本：`scripts/ext_judge_gold_baseline.py`。
+With the unchanged judge prompt and `gpt-6.1-sol`, we sampled from two human-labeled datasets (seed 546, stratified by label). Script: `scripts/ext_judge_gold_baseline.py`.
 
-| 数据集 | 样本 | “S 还是非 S”与人工标注一致 |
+| Dataset | Sample | Agreement with the human label on "S or not S" |
 |---|---|---:|
-| Factcheck-GPT（原子陈述，每条 5 段证据） | 70 条 | 60/70（86%） |
-| SALAD（ELI5 回答的句子，三人标注，只取三人一致的） | 50 句 | 44/50（88%） |
+| Factcheck-GPT (atomic claims, 5 pieces of evidence each) | 70 claims | 60/70 (86%) |
+| SALAD (sentences of ELI5 answers, three annotators, only those all three agreed on) | 50 sentences | 44/50 (88%) |
 
-- Factcheck-GPT 标为“反驳”的 20 条里裁判只判了 5 条 C。逐条看原文后，多数是定义不同：该数据集把“证据没提到”“证据说了别的”也算反驳，而本项目规定没有证据是 U。它不能直接当 C 的标准答案。
-- 裁判把人工标 S 的陈述判成 U 的情况，都是证据支持事实部分但没有明确支持陈述里的因果或程度，与第 1 节和人工抽查看到的是同一种严格。
-- 样本是分层抽样，不代表自然分布；每条只跑一次。
+- Of the 20 claims Factcheck-GPT labels refuted, the judge labeled only 5 C. Reading them one by one, most are a difference in definition: that dataset also counts "the evidence does not mention it" and "the evidence says something else" as refuted, while in our scheme missing evidence is U. It cannot be used directly as a gold standard for C.
+- Where the judge labeled U a claim the humans labeled S, the evidence supported the factual part of the claim but not a cause or degree stated in it: the same strictness seen in Section 1 and in our hand check.
+- The samples are stratified and do not reflect the natural label mix; each item was run once.
 
-## 5. 调研过但未采用的数据集
+## 5. Datasets we looked at but did not use
 
-- **CL-bench**（腾讯混元，arXiv 2602.03587）：任务是多代理角色扮演和数据计算，rubric 主要检查流程与格式，不是“根据材料回答问题”，与 S/C/U 不匹配。
-- **LLM-AggreFact、WiCE、ExpertQA、RAGTruth、TRIVIA+** 等：见会话记录；没有一个同时具备“新知识、短上下文、陈述级人工标注”。
+- **CL-bench** (Tencent Hunyuan, arXiv 2602.03587): the tasks are multi-agent role play and data computation, and the rubric mainly checks process and format rather than answering from material, so it does not fit S/C/U.
+- **LLM-AggreFact, WiCE, ExpertQA, RAGTruth, TRIVIA+**, and others: none has new knowledge, short contexts, and claim-level human labels at the same time.
 
-## 6. 需要在论文中更正的一点
+## 6. A correction for the paper
 
-FACTS Grounding 公开的裁判提示词使用 supported / unsupported / contradictory 三类标签并要求给出原文摘录，与本项目的 S/C/U 加引文设计基本一致。论文不能再把“三类标签”和“引文可核对”表述为本项目的新设计，应引用 FACTS Grounding 并说明做法一致。
+The published FACTS Grounding judge prompt uses three labels (supported / unsupported / contradictory) and asks for an excerpt from the source, which is essentially our S/C/U plus quotation design. The paper should not present "three labels" and "checkable quotations" as new to this project; it should cite FACTS Grounding and say that our approach matches it.
 
-## 7. 总的局限
+## 7. Overall limitations
 
-- 每个模型每题只生成一次；FACTS 与 FaithEval 的标签全部来自裁判模型，没有人工抽查。
-- Opus 消融沿用 GPT 拆分的陈述，拆分本身未检验。
-- 模型标识是服务端别名，不保证对应固定快照。
-- 第 2 节的解释未经直接验证。
+- One generation per model and question; all FACTS and FaithEval labels come from the judge model, without a hand check.
+- The Opus ablation reuses the GPT judge's claim split, and the split itself was not checked.
+- Model identifiers are service aliases and are not guaranteed to point to fixed snapshots.
+- The explanation in Section 2 has not been tested directly.
 
-## 文件
+## Files
 
-| 内容 | 路径 |
+| Content | Path |
 |---|---|
-| Opus 裁判逐条结果 | `compare/evaluations/a6-formal-20261026-v1-opus55/claims.json`、`claims.csv`、`stages/` |
-| FACTS 50 题结果 | `facts50_results.json` |
-| FaithEval 50 题结果与行为分类 | `faitheval50_results.json`、`faitheval50_classification.json` |
-| 裁判对照人工标注 | `gold_baseline_results.json` |
-| 复算脚本 | `scripts/ext_summarize.py` |
+| Opus judge, claim by claim | `compare/evaluations/a6-formal-20261026-v1-opus55/claims.json`, `claims.csv`, `stages/` |
+| FACTS, 50 examples | `facts50_results.json` |
+| FaithEval, 50 items, and behavior classes | `faitheval50_results.json`, `faitheval50_classification.json` |
+| Judge against human labels | `gold_baseline_results.json` |
+| Recomputation script | `scripts/ext_summarize.py` |
 
-FaithEval、FACTS、SALAD、Factcheck-GPT 的原始数据未放入仓库，脚本运行时下载到被忽略的 `work/ext-inputs/`。FaithEval 结果文件中去掉了数据集的选项和说明字段。裁判与生成的原始调用记录在被忽略的 `work/` 下，只存在于运行的那台电脑上。
+The raw FaithEval, FACTS, SALAD, and Factcheck-GPT data are not stored in the repository; the scripts download them to the ignored `work/ext-inputs/` at run time. The FaithEval results file leaves out the dataset's answer options and instruction fields. The raw judge and generation call records are under the ignored `work/` directory and exist only on the computer that ran them.

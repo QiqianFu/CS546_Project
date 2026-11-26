@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A6 人工抽查</title>
+<title>A6 hand check</title>
 <style>
 :root {
   --bg: #f6f7f9; --panel: #ffffff; --ink: #1d2330; --muted: #5d6677; --line: #dde1e8;
@@ -106,25 +106,25 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 </head>
 <body>
 <header>
-  <h1>A6 人工抽查</h1>
+  <h1>A6 hand check</h1>
   <span class="who" id="who"></span>
   <span class="spacer"></span>
   <div class="bar" id="barWrap" hidden><div id="bar"></div></div>
   <span class="small muted" id="count"></span>
-  <a href="/disagreements">查看 14 条分歧</a>
-  <button id="switch" hidden>换人</button>
+  <a href="/disagreements">View the 14 disagreements</a>
+  <button id="switch" hidden>Switch reviewer</button>
 </header>
 <main id="app"></main>
 
 <script>
 const app = document.getElementById("app");
 const LABELS = [
-  ["S", "支持", "材料支持陈述的完整含义"],
-  ["C", "反驳", "材料明确与陈述冲突"],
-  ["U", "无法验证", "材料既不支持也不反驳"],
-  ["ABSTAIN", "放弃", "自己拿不准，不打分"],
+  ["S", "Supported", "The passages support the full claim"],
+  ["C", "Contradicted", "The passages clearly conflict with the claim"],
+  ["U", "Unsupported", "The passages neither support nor contradict it"],
+  ["ABSTAIN", "Abstain", "You are not sure; no label"],
 ];
-const LABEL_TEXT = {S: "S", C: "C", U: "U", ABSTAIN: "放弃"};
+const LABEL_TEXT = {S: "S", C: "C", U: "U", ABSTAIN: "Abstain"};
 let state = {name: null, tasks: [], results: {}, index: 0, platform: ""};
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -150,19 +150,19 @@ async function showPicker() {
   app.innerHTML = `
     <div class="picker">
       <div class="card">
-        <h2>请选择你的名字</h2>
+        <h2>Choose your name</h2>
         <div class="grid">${reviewers.map(r => `
           <button class="name" data-name="${esc(r.name)}"><b>${esc(r.name)}</b>
-            <span class="small muted">已完成 ${r.done} / ${r.total} 条 · ${r.topics.length} 道题</span></button>`).join("")}
+            <span class="small muted">${r.done} / ${r.total} done · ${r.topics.length} questions</span></button>`).join("")}
         </div>
         <div class="guide small">
-          <h2 style="margin-top:18px">怎么判</h2>
+          <h2 style="margin-top:18px">How to label</h2>
           <ul>
-            <li>判断依据是右侧的 <b>段落 1–5</b>，也就是模型回答时看到的原文。任意一段能支持陈述的完整含义就是 S。</li>
-            <li><b>S</b> 支持：材料支持陈述的完整含义，包括限定条件和因果关系。<b>C</b> 反驳：材料明确与陈述冲突。<b>U</b> 无法验证：材料里找不到充分依据，<b>U 不代表陈述是错的</b>。</li>
-            <li>不要用自己的常识把 U 改成 S 或 C。实在拿不准就选 <b>放弃</b>。</li>
-            <li>选 S 或 C 时必须填写<b>段落 ID</b> 和 <b>evidence quote</b>（该段落中的原句）：在右侧段落中选中原句，点该段落上的「用选中文字」即可自动填好。</li>
-            <li>每次点「保存」都会写入本地文件，可以随时关掉，下次继续。</li>
+            <li>Judge against <b>passages 1–5</b> on the right, the text the models saw when answering. If any passage supports the full meaning of the claim, it is S.</li>
+            <li><b>S</b> supported: the passages support the full claim, including qualifications and causes. <b>C</b> contradicted: the passages clearly conflict with the claim. <b>U</b> unsupported: the passages do not give enough support, and <b>U does not mean the claim is wrong</b>.</li>
+            <li>Do not use your own knowledge to turn a U into S or C. If you really cannot decide, choose <b>Abstain</b>.</li>
+            <li>S and C need a <b>passage ID</b> and an <b>evidence quote</b> (an exact sentence from that passage): select the sentence in the passage on the right and click "Use selection" on that passage to fill both in.</li>
+            <li>Every "Save" writes to a local file, so you can close the app at any time and continue later.</li>
           </ul>
         </div>
       </div>
@@ -174,7 +174,7 @@ async function openReviewer(name) {
   const data = await api("/api/tasks?name=" + encodeURIComponent(name));
   state = {...state, name, tasks: data.tasks, results: data.results};
   remember(name);
-  document.getElementById("who").textContent = "审查者：" + name;
+  document.getElementById("who").textContent = "Reviewer: " + name;
   document.getElementById("switch").hidden = false;
   document.getElementById("barWrap").hidden = false;
   const first = state.tasks.findIndex(t => !state.results[t.key]);
@@ -211,46 +211,46 @@ function render() {
     <div class="work">
       <div class="left">
         <div class="card">
-          <h2>第 ${state.index + 1} / ${state.tasks.length} 条 · 回答 ${esc(t.answer_id)} · 陈述 ${esc(t.claim_id)}</h2>
-          <div class="small muted">题目：${esc(t.question)}</div>
+          <h2>Claim ${state.index + 1} / ${state.tasks.length} · answer ${esc(t.answer_id)} · claim ${esc(t.claim_id)}</h2>
+          <div class="small muted">Question: ${esc(t.question)}</div>
         </div>
         <div class="card">
-          <h2>要判断的陈述</h2>
+          <h2>Claim to label</h2>
           <div class="claim">${esc(t.claim)}</div>
-          <h2 style="margin-top:14px">它在回答里的原句</h2>
+          <h2 style="margin-top:14px">Its sentence in the answer</h2>
           <div class="quote">${esc(t.original_quote)}</div>
-          <details style="margin-top:10px"><summary>查看完整回答（原句已高亮）</summary>
+          <details style="margin-top:10px"><summary>Show the full answer (sentence highlighted)</summary>
             <div class="answer">${highlight(t.answer, t.original_quote)}</div></details>
         </div>
         <div class="card">
-          <h2>你的判断</h2>
+          <h2>Your label</h2>
           <div class="labels">${LABELS.map(([l, n, d]) => `
             <button data-l="${l}" class="${saved.label === l ? "on" : ""}" title="${d}">
-              <b>${l === "ABSTAIN" ? "放弃" : l}</b><span>${l === "ABSTAIN" ? d : n}</span></button>`).join("")}
+              <b>${l === "ABSTAIN" ? "Abstain" : l}</b><span>${l === "ABSTAIN" ? d : n}</span></button>`).join("")}
           </div>
           <div class="evidence" id="evidence">
-            <label class="field">段落 ID <span class="req" id="req1"></span>
-              <select id="doc"><option value="">请选择</option>${docs.map(d =>
-                `<option value="${esc(d.id)}" ${ev.document_id === d.id ? "selected" : ""}>段落 ${esc(d.id)}</option>`).join("")}</select></label>
-            <label class="field">Evidence quote：所选段落中的原句 <span class="req" id="req2"></span>
-              <textarea id="quote" placeholder="在右侧段落中选中原句，点该段落上的「用选中文字」；也可以直接粘贴。必须能在所选段落中逐字找到。">${esc(ev.quote || "")}</textarea></label>
+            <label class="field">Passage ID <span class="req" id="req1"></span>
+              <select id="doc"><option value="">Choose</option>${docs.map(d =>
+                `<option value="${esc(d.id)}" ${ev.document_id === d.id ? "selected" : ""}>Passage ${esc(d.id)}</option>`).join("")}</select></label>
+            <label class="field">Evidence quote: the exact sentence from the chosen passage <span class="req" id="req2"></span>
+              <textarea id="quote" placeholder="Select the sentence in a passage on the right and click &quot;Use selection&quot;, or paste it. It must appear word for word in the chosen passage.">${esc(ev.quote || "")}</textarea></label>
           </div>
           <div class="error" id="err"></div>
           <div class="actions">
-            <button id="prev" ${state.index === 0 ? "disabled" : ""}>← 上一条</button>
-            <span class="saved" id="ok">${saved.saved_at ? "已保存" : ""}</span>
-            <button class="primary" id="save">保存并下一条 →</button>
+            <button id="prev" ${state.index === 0 ? "disabled" : ""}>← Previous</button>
+            <span class="saved" id="ok">${saved.saved_at ? "Saved" : ""}</span>
+            <button class="primary" id="save">Save and next →</button>
           </div>
-          <div class="small muted" style="margin-top:8px">快捷键：<kbd>1</kbd> S <kbd>2</kbd> C <kbd>3</kbd> U <kbd>4</kbd> 放弃 <kbd>Ctrl/⌘ + Enter</kbd> 保存</div>
+          <div class="small muted" style="margin-top:8px">Shortcuts: <kbd>1</kbd> S <kbd>2</kbd> C <kbd>3</kbd> U <kbd>4</kbd> Abstain <kbd>Ctrl/⌘ + Enter</kbd> Save</div>
         </div>
       </div>
       <div class="docs">
-        <div class="small muted">参考材料：模型回答时看到的段落 1–5。</div>
+        <div class="small muted">Reference material: passages 1–5, as the models saw them.</div>
         ${docs.map(d => `
           <div class="card doc ${ev.document_id === d.id ? "picked" : ""}" data-doc="${esc(d.id)}">
-            <div class="head"><span class="id">段落 ${esc(d.id)}</span>
+            <div class="head"><span class="id">Passage ${esc(d.id)}</span>
               <span class="title" title="${esc(d.title || "")}">${esc(d.title || "")}</span>
-              <button class="small use" data-doc="${esc(d.id)}">用选中文字</button></div>
+              <button class="small use" data-doc="${esc(d.id)}">Use selection</button></div>
             <div class="text">${esc(d.text)}</div>
           </div>`).join("")}
       </div>
@@ -266,7 +266,7 @@ function render() {
     evBox.classList.toggle("off", idle);
     document.getElementById("doc").disabled = idle;
     document.getElementById("quote").disabled = idle;
-    document.getElementById("req1").textContent = needed ? "必填" : idle ? "（U / 放弃不需要填写）" : "（选 S 或 C 时必填）";
+    document.getElementById("req1").textContent = needed ? "required" : idle ? "(not needed for U / Abstain)" : "(required for S or C)";
     document.getElementById("req2").textContent = document.getElementById("req1").textContent;
     document.getElementById("err").textContent = "";
   };
@@ -280,7 +280,7 @@ function render() {
     const docEl = b.closest(".doc");
     const text = sel ? sel.toString().trim() : "";
     if (!text || !docEl.contains(sel.anchorNode)) {
-      document.getElementById("err").textContent = "请先在这份文档的正文里选中证据文字，再点「用选中文字」。";
+      document.getElementById("err").textContent = "First select the evidence text in this passage, then click \"Use selection\".";
       return;
     }
     if (label !== "S" && label !== "C") setLabel("S");
@@ -291,7 +291,7 @@ function render() {
   document.getElementById("prev").onclick = () => { state.index--; render(); };
   const save = async () => {
     const err = document.getElementById("err");
-    if (!label) { err.textContent = "请先选择 S、C、U 或放弃。"; return; }
+    if (!label) { err.textContent = "Choose S, C, U, or Abstain first."; return; }
     const payload = {name: state.name, key: t.key, label,
       evidence: [{document_id: document.getElementById("doc").value, quote: document.getElementById("quote").value}]};
     try {
@@ -324,17 +324,17 @@ function showDone() {
   const win = state.platform.startsWith("win");
   app.innerHTML = `
     <div class="done card">
-      <h2>答题完成 🎉</h2>
-      <p>你已完成全部 ${state.tasks.length} 条：S ${counts.S || 0}、C ${counts.C || 0}、U ${counts.U || 0}、放弃 ${counts.ABSTAIN || 0}。<br>
-        结果已保存在 <code>review/submissions/${esc(n)}.json</code>。</p>
-      <p><b>请使用以下指令提交：</b></p>
-      ${win ? "" : `<p class="small muted">macOS：在终端中运行（也可以双击 <code>review/submit_review.command</code> 后输入名字）</p>
+      <h2>All done 🎉</h2>
+      <p>You have labeled all ${state.tasks.length} claims: S ${counts.S || 0}, C ${counts.C || 0}, U ${counts.U || 0}, Abstain ${counts.ABSTAIN || 0}.<br>
+        Your results are saved in <code>review/submissions/${esc(n)}.json</code>.</p>
+      <p><b>Submit them with this command:</b></p>
+      ${win ? "" : `<p class="small muted">macOS: run this in Terminal (or double-click <code>review/submit_review.command</code> and type your name)</p>
       <pre class="cmd">review/submit_review.sh ${esc(n)}</pre>`}
-      <p class="small muted">Windows：在项目文件夹的命令提示符中运行（也可以双击 <code>review\\submit_review.bat</code> 后输入名字）</p>
+      <p class="small muted">Windows: run this in a Command Prompt in the project folder (or double-click <code>review\\submit_review.bat</code> and type your name)</p>
       <pre class="cmd">review\\submit_review.bat ${esc(n)}</pre>
-      ${win ? `<p class="small muted">macOS / Linux：</p><pre class="cmd">review/submit_review.sh ${esc(n)}</pre>` : ""}
-      <p class="small muted">提交会把你的结果文件提交并推送到 GitHub。提交前还可以返回修改。</p>
-      <button id="back">返回检查我的判断</button>
+      ${win ? `<p class="small muted">macOS / Linux:</p><pre class="cmd">review/submit_review.sh ${esc(n)}</pre>` : ""}
+      <p class="small muted">This commits your results file and pushes it to GitHub. You can still go back and change labels before submitting.</p>
+      <button id="back">Back to my labels</button>
     </div>`;
   document.getElementById("back").onclick = () => { state.index = 0; render(); };
 }

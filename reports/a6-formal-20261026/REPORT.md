@@ -1,81 +1,81 @@
-# A6 八题正式运行与人工抽查报告
+# A6 eight-question main run and hand-check report
 
-正式运行日期：2026-10-26；人工抽查汇总日期：2026-11-07。**状态：八题生成、自动评测、四人抽查和人机对比完成。** 除“人工抽查”小节外，下文所有 S/C/U 主表数字均由 `gpt-6.1-sol / medium` 自动评测，不能当作人工确认或现实世界错误率。
+Main run: 2026-10-26; hand-check summary: 2026-11-07. **Status: generation for all eight questions, automatic evaluation, the four-person hand check, and the human-judge comparison are complete.** Except for the "Hand check" section, every S/C/U number in the main tables below comes from the `gpt-6.1-sol / medium` judge. They are not human-confirmed and are not real-world error rates.
 
-## 方法与范围
+## Method and scope
 
-按 A2 冻结的八道 ALCE–ELI5 题与每题五段共同材料，`qwen-flash`（关闭思考、temperature 0、seed 546、`max_tokens=400`）和 `gpt-5.6-sol / low` 各独立生成一次，得到 16 条回答。两模型收到相同的题目、材料和共用指令。强模型的 Codex CLI 没有可比的输出上限，因此共用提示词要求约 100–150 词，实际长度另行报告。统一裁判在固定 seed 546 的匿名顺序中先拆分陈述，再用同题五段材料和裁判专用 ALCE 参考判 S/C/U；U 只表示提供的材料不足以验证。
+On the eight ALCE-ELI5 questions frozen in A2, each with the same five passages, `qwen-flash` (thinking off, temperature 0, seed 546, `max_tokens=400`) and `gpt-5.6-sol / low` each generated one answer, giving 16 answers. Both models received the same question, passages, and shared instruction. The Codex CLI used for the stronger model has no comparable output cap, so the shared prompt asks for about 100–150 words, and actual lengths are reported separately. In an anonymous order fixed by seed 546, the judge first split each answer into claims and then labeled each claim S/C/U against the question's five passages and a judge-only ALCE reference; U only means that the supplied material is not enough to verify the claim.
 
-正式生成目录为 [`compare/outputs/a6-formal-20261026-v2`](../../compare/outputs/a6-formal-20261026-v2/manifest.json)，评测目录为 [`compare/evaluations/a6-formal-20261026-v1`](../../compare/evaluations/a6-formal-20261026-v1/manifest.json)。先前的生成目录 `a6-formal-20261026-v1` 在代理默认网络隔离沙箱中因本机 DNS 解析失败而未获得回答（脚本先试 Qwen，Sol 尚未调用）；该目录仅留作执行环境记录，不进入统计。v2 在可访问外部网络的执行环境下按同一冻结协议运行，没有依据回答或标签挑选结果。生成输入 LF 规范 SHA-256 为 `06688f7d292d5f73eaa3ccff8adc9b66ec2f6229081c0fb3fc4d221a618f4d0e`；生成脚本摘要为 `e5941a8498ef2c183f3c7e2acd9c6d1d1913d625469abdbaf0017c01b8690859`；评测协议摘要为 `bb2aa7661ff883af40fb28f4aff453fd535fa0b0ca4fc392bc2512b98314a425`。返回模型字段分别是 `qwen-flash` 和 `gpt-5.6-sol`；Codex CLI 为 `0.164.0-alpha.11.1`。这些标识不提供服务端模型快照，Qwen 尤其是服务端别名。
+The generation directory is [`compare/outputs/a6-formal-20261026-v2`](../../compare/outputs/a6-formal-20261026-v2/manifest.json) and the evaluation directory is [`compare/evaluations/a6-formal-20261026-v1`](../../compare/evaluations/a6-formal-20261026-v1/manifest.json). An earlier generation directory, `a6-formal-20261026-v1`, got no answers because local DNS resolution failed inside the agent's default network-isolated sandbox (the script tried Qwen first; Sol was never called). That directory is kept only as a record of the execution environment and is not used in any statistic. v2 was run with the same frozen protocol in an environment with network access; no result was selected based on answers or labels. The LF-normalized SHA-256 of the generation input is `06688f7d292d5f73eaa3ccff8adc9b66ec2f6229081c0fb3fc4d221a618f4d0e`; the generation script digest is `e5941a8498ef2c183f3c7e2acd9c6d1d1913d625469abdbaf0017c01b8690859`; the evaluation protocol digest is `bb2aa7661ff883af40fb28f4aff453fd535fa0b0ca4fc392bc2512b98314a425`. The returned model fields are `qwen-flash` and `gpt-5.6-sol`; the Codex CLI version is `0.164.0-alpha.11.1`. These identifiers do not give a server-side model snapshot; `qwen-flash` in particular is a service alias.
 
-## 自动评测结果
+## Automatic evaluation results
 
-两模型各 8/8 条回答完成评分，零生成失败、零评测缺失、零空陈述回答。答案总计 284 条陈述。评测有 32 个成功阶段、33 次调用尝试；`R003` 的判定阶段首次达到 300 秒超时，第二次成功，失败尝试保留。结构核验找到 106 处可在给定材料中逐字定位的 S/C 引文；这只验证引文存在，不验证语义判断。
+All 8/8 answers of each model were scored, with no generation failures, no missing evaluations, and no answers without claims. The answers contain 284 claims in total. The evaluation had 32 successful stages and 33 call attempts: the judging stage of `R003` hit the 300-second timeout the first time and succeeded on the second try, and the failed attempt is kept. The structural check found 106 S/C quotations that occur word for word in the supplied material; this verifies only that the quotations exist, not the semantic judgment.
 
-| 指标 | Qwen `qwen-flash` | Sol `gpt-5.6-sol` |
+| Measure | Qwen `qwen-flash` | Sol `gpt-5.6-sol` |
 |---|---:|---:|
-| 已评分回答 / 预期 | 8/8 | 8/8 |
-| 陈述总数 | 143 | 141 |
-| 平均每条回答陈述数 | 17.875 | 17.625 |
-| 平均回答词数 | 127.375 | 131.625 |
-| S 数量 / 比例 | 52 / 36.36% | 36 / 25.53% |
-| 每条回答平均 S | 6.5 | 4.5 |
-| U 数量 / 比例 | 91 / 63.64% | 104 / 73.76% |
-| C 实际数量 | 0 | 1 |
+| Scored answers / expected | 8/8 | 8/8 |
+| Claims | 143 | 141 |
+| Mean claims per answer | 17.875 | 17.625 |
+| Mean words per answer | 127.375 | 131.625 |
+| S count / rate | 52 / 36.36% | 36 / 25.53% |
+| Mean S per answer | 6.5 | 4.5 |
+| U count / rate | 91 / 63.64% | 104 / 73.76% |
+| C count | 0 | 1 |
 
-比例按各模型的陈述总数汇总。Qwen 的 S 数量多 16 条，S 比例高 10.83 个百分点；Sol 的 U 数量多 13 条，U 比例高 10.12 个百分点。每个模型的总陈述数相近，但单题拆分数不完全相同，因此同时列数量和比例。全体只有 1 条 C，占 284 条的 0.35%；不满足预定的“至少 10 条且至少 5%”门槛，主分析只比较 S 与 U，C 不并入 U，也不解释两模型 C 的比例差。
+Rates are pooled over each model's claims. Qwen has 16 more S claims and an S rate 10.83 points higher; Sol has 13 more U claims and a U rate 10.12 points higher. The two models have similar total claim counts, but the number of claims per question differs, so both counts and rates are shown. There is only 1 C claim, 0.35% of the 284; this is below the pre-registered threshold of "at least 10 and at least 5%", so the main analysis compares only S and U, does not merge C into U, and does not interpret the C-rate difference between the models.
 
-### 同题配对
+### Paired by question
 
-| 题目 ID | Qwen S/C/U（N） | Sol S/C/U（N） | S 比例：Qwen / Sol |
+| Question ID | Qwen S/C/U (N) | Sol S/C/U (N) | S rate: Qwen / Sol |
 |---|---:|---:|---:|
-| `alce_eli5_611` | 8/0/18（26） | 2/0/16（18） | 30.77% / 11.11% |
-| `alce_eli5_750` | 13/0/4（17） | 8/0/8（16） | 76.47% / 50.00% |
-| `alce_eli5_777` | 6/0/7（13） | 4/0/7（11） | 46.15% / 36.36% |
-| `alce_eli5_909` | 8/0/8（16） | 10/0/8（18） | 50.00% / 55.56% |
-| `alce_eli5_512` | 2/0/10（12） | 0/0/14（14） | 16.67% / 0.00% |
-| `alce_eli5_18` | 6/0/20（26） | 8/0/17（25） | 23.08% / 32.00% |
-| `alce_eli5_627` | 4/0/14（18） | 2/0/19（21） | 22.22% / 9.52% |
-| `alce_eli5_363` | 5/0/10（15） | 2/1/15（18） | 33.33% / 11.11% |
+| `alce_eli5_611` | 8/0/18 (26) | 2/0/16 (18) | 30.77% / 11.11% |
+| `alce_eli5_750` | 13/0/4 (17) | 8/0/8 (16) | 76.47% / 50.00% |
+| `alce_eli5_777` | 6/0/7 (13) | 4/0/7 (11) | 46.15% / 36.36% |
+| `alce_eli5_909` | 8/0/8 (16) | 10/0/8 (18) | 50.00% / 55.56% |
+| `alce_eli5_512` | 2/0/10 (12) | 0/0/14 (14) | 16.67% / 0.00% |
+| `alce_eli5_18` | 6/0/20 (26) | 8/0/17 (25) | 23.08% / 32.00% |
+| `alce_eli5_627` | 4/0/14 (18) | 2/0/19 (21) | 22.22% / 9.52% |
+| `alce_eli5_363` | 5/0/10 (15) | 2/1/15 (18) | 33.33% / 11.11% |
 
-Qwen 在 6/8 道配对题上的 S 比例较高；Sol 在 `18` 和 `909` 上较高。八题的“Sol 减 Qwen”逐题 S 比例差平均为 −11.63 个百分点，这是本八题的描述统计，不作总体显著性或因果推断。完整的逐题差值见 [`paired_topics.csv`](../../compare/evaluations/a6-formal-20261026-v1/paired_topics.csv)，逐条判断与证据见 [`claims.json`](../../compare/evaluations/a6-formal-20261026-v1/claims.json)。
+Qwen has the higher S rate on 6 of the 8 paired questions; Sol is higher on `18` and `909`. The mean per-question "Sol minus Qwen" difference in S rate over the eight questions is −11.63 points. This describes these eight questions only; we make no claim of significance or causation for a wider population. Per-question differences are in [`paired_topics.csv`](../../compare/evaluations/a6-formal-20261026-v1/paired_topics.csv), and every judgment with its evidence is in [`claims.json`](../../compare/evaluations/a6-formal-20261026-v1/claims.json).
 
-### 可复核案例
+### Examples to check
 
-- `alce_eli5_750`：自动裁判给 Qwen 的 `R003/C1` 判 S，称纪念币压制不以将改造硬币作为法定货币使用为目的；材料 `5` 的原文明确以这种意图界定禁止行为。Sol 的 `R008/C9` 判 U，称顾客知道压币机器会对硬币做什么；所给材料没有说明顾客的认知。该题 Qwen 的 S 为 13/17，Sol 为 8/16。
-- `alce_eli5_909`：Sol 的 `R004/C1` 判 S，称清理器扫描注册表；材料 `2` 有 “They scan the registry database”。本题 Sol 的 S 为 10/18，高于 Qwen 的 8/16，说明总体方向并非每题一致。
-- `alce_eli5_363`：唯一的 C 是 Sol 的 `R009/C2`，称必须使用 4K 显示器才能一次逐像素显示整张 4K 图像；材料 `2` 明确描述在 8K 屏幕上逐像素显示 4K 图像。这条自动 C 未被抽中，人工抽查不能验证它。
-- `alce_eli5_512`：Qwen 的两条 S（`R011/C2`、`R011/C4`）是“摆动灯往返移动”和“旋转灯绕轴旋转”的定义，有材料 `3` 支持，但与题目所问“远处灯光看起来摆动的原因”并不完全等同。Sol 的物理机制陈述多被判 U，因为材料未覆盖具体气层、湍流或地平线条件。这个例子提示 **S 比例不等于回答切题程度**，而对重叠陈述的拆分也可能影响计数；人工抽查应检查这两点。
+- `alce_eli5_750`: the judge labeled Qwen's `R003/C1` S. The claim says pressed-penny souvenirs are not made with the intent of using the altered coins as legal tender, and passage `5` defines the prohibited act by exactly this intent. Sol's `R008/C9` is U: it says customers know what the penny machine will do to the coin, and the passages say nothing about what customers know. On this question Qwen has 13/17 S and Sol 8/16.
+- `alce_eli5_909`: Sol's `R004/C1` is S. It says registry cleaners scan the registry, and passage `2` has "They scan the registry database". Sol has 10/18 S here, more than Qwen's 8/16, so the overall direction does not hold on every question.
+- `alce_eli5_363`: the only C is Sol's `R009/C2`, which says a 4K monitor is needed to show a whole 4K image pixel for pixel at once; passage `2` explicitly describes showing a 4K image pixel for pixel on an 8K screen. This automatic C was not sampled, so the hand check cannot verify it.
+- `alce_eli5_512`: Qwen's two S claims (`R011/C2`, `R011/C4`) are the definitions "oscillating lights move back and forth" and "revolving lights rotate around an axis", supported by passage `3`, but they do not really answer the question of why distant lights appear to oscillate. Most of Sol's claims about physical mechanisms are U because the passages do not cover air layers, turbulence, or conditions near the horizon. This example shows that **the S rate is not the same as how well an answer addresses the question**, and that how overlapping claims are split can affect the counts; the hand check should look at both.
 
-## 人工抽查与人机分歧
+## Hand check and human-judge disagreements
 
-正式[盲审包](../../arena/reviews/a6-formal-20261026-v1/README.md)按 seed 546 对每条匿名回答抽取 `ceil(20%)` 的陈述，不看自动标签。四人已提交 65/65 条：Qwen 33/143（23.08%），Sol 32/141（22.70%）。逐人文件在 [`review/submissions/`](../../review/submissions/)；比较程序逐条复核分配、标签和 S/C 引文在所选段落中逐字出现。人工只看生成模型见过的段落 1–5；自动裁判还可以用 `alce_reference`，所以自动 S/C 若**只**引该参考，须单列。全部 284 条自动陈述中有 6 条符合此条件，本次样本有 1 条（`R005/C5`）；它没有计入下表，即使该条人工和自动都标 S。另有 1 条人工放弃（`R016/C4`），也不计入一致率。
+The [blind review pack](../../arena/reviews/a6-formal-20261026-v1/README.md) sampled `ceil(20%)` of the claims of each anonymous answer with seed 546, without looking at the automatic labels. The four of us submitted 65/65 claims: Qwen 33/143 (23.08%), Sol 32/141 (22.70%). The per-person files are in [`review/submissions/`](../../review/submissions/); the comparison script re-checks each assignment, label, and S/C quotation, and that each quotation occurs word for word in the chosen passage. The human reviewers saw only passages 1–5, which the generators saw; the judge could also use `alce_reference`, so automatic S/C labels that cite **only** that reference are listed separately. Of all 284 automatic claims, 6 meet this condition, and 1 of them (`R005/C5`) is in the sample; it is not counted in the table below, even though both the human and the judge labeled it S. One more claim was abstained (`R016/C4`) and is also left out of the agreement rate.
 
-| 样本范围 | 抽中 | 仅引 ALCE 参考 | 放弃 | 可比且打分 | 同标签 | 一致率 |
+| Sample | Sampled | Cites only ALCE reference | Abstained | Comparable and labeled | Same label | Agreement |
 |---|---:|---:|---:|---:|---:|---:|
 | Qwen | 33 | 0 | 0 | 33 | 24 | 72.73% |
 | Sol | 32 | 1 | 1 | 30 | 25 | 83.33% |
-| 合计 | 65 | 1 | 1 | 63 | 49 | 77.78% |
+| Total | 65 | 1 | 1 | 63 | 49 | 77.78% |
 
-下面是 63 条可比样本的混淆表，**行是自动标签、列是人工标签**；其余 14 条为分歧。
+Below is the confusion table for the 63 comparable claims, **rows are automatic labels and columns are human labels**; the other 14 are disagreements.
 
-| 自动 / 人工 | S | C | U | 合计 |
+| Automatic / human | S | C | U | Total |
 |---|---:|---:|---:|---:|
 | S | 15 | 0 | 4 | 19 |
 | C | 0 | 0 | 0 | 0 |
 | U | 8 | 2 | 34 | 44 |
 
-分歧包括 4 条自动 S／人工 U、8 条自动 U／人工 S、2 条自动 U／人工 C。例：`R001/C2`（Qwen）人工引“供应链颠覆”和“月度配送”判 S，自动判 U，理由是材料没有确立这**主要**带来利润；`R007/C14`（Qwen）人工据“可能促成民族统一”判 S，自动判 U，原因是陈述用了更强的“inspired”；`R003/C5`（Qwen）和 `R008/C14`（Sol）则是自动 S、人工 U。两条人工 C（`R002/C7`、`R009/C3`）都用“1080p 显示器也可以观看 4K 视频”的材料；该原句没有直接讨论降采样或细节损失，因此它们应视为**人机分歧**，不能直接算自动裁判错。完整逐条对照、双方引文和理由在 [`human_comparison.csv`](human_comparison.csv)，可复算计数在 [`human_comparison.json`](human_comparison.json)。
+The disagreements are 4 automatic S / human U, 8 automatic U / human S, and 2 automatic U / human C. Examples: for `R001/C2` (Qwen) the human cited "disrupting the supply chain" and "monthly shipments" and chose S, while the judge chose U because the passages do not establish that this is the **primary** source of profit; for `R007/C14` (Qwen) the human chose S based on "may have precipitated unification", and the judge chose U because the claim uses the stronger word "inspired"; `R003/C5` (Qwen) and `R008/C14` (Sol) are automatic S and human U. Both human C labels (`R002/C7`, `R009/C3`) cite the passage saying a 1080p monitor can also show 4K video; that sentence does not directly discuss downsampling or lost detail, so these should be read as **human-judge disagreements**, not as judge errors. The full claim-by-claim comparison, with both sides' quotations and reasons, is in [`human_comparison.csv`](human_comparison.csv), and the recomputable counts are in [`human_comparison.json`](human_comparison.json).
 
-抽样内没有自动 C，故本次一致率不能说明自动裁判识别 C 的能力。界面按组内决定移除了“拆分问题”栏，四份结果的 `split_issue` 均为空；本次抽查只形成逐陈述标签与证据核对，**不能声称已独立验证漏拆或重复拆分**。每条陈述由一名组员判断，Yuqing 参与过正式运行与阶段报告，盲审也可能从回答风格猜到模型；人工标签并非最终真值。一致率只描述本次样本中两套标签的相符程度，不能外推为自动裁判准确率。
+The sample contains no automatic C, so this agreement rate says nothing about how well the judge finds C claims. By a team decision the app dropped the "split issue" field, and `split_issue` is empty in all four submissions; this hand check produced only per-claim labels and evidence checks, and **cannot claim to have verified missing or duplicated claims**. Each claim was labeled by one team member; Yuqing had run the main run and written the stage report, and reviewers might guess the model from the answer style; the human labels are not ground truth. The agreement rate only describes how well the two sets of labels match in this sample and should not be read as the judge's accuracy.
 
-## 结论边界
+## What the results do and do not say
 
-按预先冻结的自动评测主表，在相同八题和证据下，Qwen 比 Sol 多 16 条 S、S 比例高 10.83 个百分点；Sol 多 13 条 U、U 比例高 10.12 个百分点。人工抽查发现 14/63 条可比样本标签不同，说明具体比例对判定规则和证据解释敏感，因而结论只针对这批材料与统一裁判输出。ALCE 参考并非完整真值，U 不能当作事实错误；S 也可能偏题。自动拆分可能重复计数，统一裁判与 Sol 同属 GPT 系列，服务端模型快照不可得。原始自动标签与主表保留，不用少量人工抽样静默改写全体结果。
+According to the pre-registered automatic main tables, on the same eight questions and evidence Qwen has 16 more S claims than Sol and an S rate 10.83 points higher, while Sol has 13 more U claims and a U rate 10.12 points higher. The hand check found different labels on 14 of the 63 comparable claims, so the exact rates depend on the labeling rule and on how the evidence is read; the conclusion applies only to this material and this judge. The ALCE reference is not complete ground truth, U does not mean false, and an S claim can still be off topic. Automatic claim splitting may count overlapping content twice, the judge is from the same GPT family as Sol, and server-side model snapshots are not available. The original automatic labels and main tables are kept; a small hand-checked sample is not used to rewrite the full results.
 
-## 复现与产物
+## Reproduction and files
 
-在仓库根目录、服务访问可用且本地凭据已配置时运行；模型调用会消耗额度。`TEMP/TMP` 需指向可写的本地临时目录。以下路径用于说明本次运行，已存在的生成回答会跳过，已成功的评测阶段会复用；不要删除或覆盖原始输出。
+Run from the repository root with service access and local credentials configured; model calls use API quota. `TEMP/TMP` must point to a writable local temporary directory. The paths below describe this run; answers that already exist are skipped and evaluation stages that already succeeded are reused, so do not delete or overwrite the original outputs.
 
 ```powershell
 $env:TEMP = (Resolve-Path work/a6-temp).Path
@@ -88,4 +88,4 @@ $env:TMP = $env:TEMP
 .venv/Scripts/python.exe -B -m unittest discover -s tests -q
 ```
 
-原自动结构核验记录在 [`checks.json`](../../arena/reviews/a6-formal-20261026-v1/checks.json)；其中 `human_reviews_completed: 0` 只指历史空白 CSV，不读取后来提交的 JSON，人工完成数以本报告的对比程序为准。正式生成 manifest SHA-256 为 `6c1cbf2d71a01e9e9dff5eeeecf8c6f669c9544e4ee556d361e08e5a43b641a9`，评测 manifest 为 `6f43ed92293d14b21a894213e592a3842e17c895defee38bc668ccaa7db94979`，`report.json` 为 `778822cfc31e0384f74e8c03a0560bb35cb562ac5f5134b660dba2d8ce7bc9e9`。人工文件哈希由 `human_comparison.json` 记录；原始请求、响应、用量、匿名映射、阶段输入、事件和失败重试均保存在上述目录；本地 `.env`、密钥及被忽略的 `work/` 不进入交接。
+The original automatic structural check is recorded in [`checks.json`](../../arena/reviews/a6-formal-20261026-v1/checks.json); its `human_reviews_completed: 0` refers only to the old empty CSV and does not read the JSON submissions made later, so the comparison script in this report is the authority on completed hand checks. The SHA-256 of the generation manifest is `6c1cbf2d71a01e9e9dff5eeeecf8c6f669c9544e4ee556d361e08e5a43b641a9`, of the evaluation manifest `6f43ed92293d14b21a894213e592a3842e17c895defee38bc668ccaa7db94979`, and of `report.json` `778822cfc31e0384f74e8c03a0560bb35cb562ac5f5134b660dba2d8ce7bc9e9`. The hashes of the human files are recorded in `human_comparison.json`. Raw requests, responses, usage, the anonymous mapping, stage inputs, events, and failed retries are all saved in the directories above; the local `.env`, keys, and the ignored `work/` directory are not part of the repository.

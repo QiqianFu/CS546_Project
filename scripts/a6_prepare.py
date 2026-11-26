@@ -104,7 +104,7 @@ def preflight():
             raise ValueError("Planned formal directory already exists; choose and record a new revision")
     topic_args = " ".join(TOPICS)
     return {"scope": "A6 offline preparation only; no formal generation, labels or human reviews",
-        "executor": "Zhe", "relay_source": "arena/handoffs/2026-10-26-a5-consolidated.zh-CN.md",
+        "executor": "Zhe", "relay_source": "archive/arena/handoffs/2026-10-26-a5-consolidated.zh-CN.md",
         "base_commit": "8f4aa309dcf0cf05211fe4a688b0858a4130b5ee", "topics": TOPICS,
         "inputs_sha256": manifest["output_sha256"], "protocol_sha256": protocol_hash(),
         "generation_script_sha256": text_hash(ROOT / "compare/generate.py"),

@@ -34,7 +34,7 @@ ASSIGNMENTS = APP_DIR / "assignments.json"
 SUBMISSIONS = APP_DIR / "submissions"
 LABELS = {"S", "C", "U", "ABSTAIN"}
 # Human reviewers judge only against what the generators saw (passages 1-5); the judge-only
-# ALCE reference is never served. See arena/DECISIONS.md, 2026-10-26.
+# ALCE reference is never served. See archive/arena/DECISIONS.md, 2026-10-26.
 HIDDEN_DOCUMENTS = {"alce_reference"}
 
 
@@ -112,16 +112,16 @@ class ReviewStore:
     def disagreements(self):
         """Show saved A6 disagreements only after all independent reviews are complete."""
         if any(row["done"] != row["total"] for row in self.summary()):
-            raise ValueError("四人的审查尚未全部完成，暂不显示自动标签。")
+            raise ValueError("Not all four reviews are complete yet, so automatic labels stay hidden.")
         comparison = json.loads(COMPARISON.with_suffix(".json").read_text(encoding="utf-8"))
         for name, expected in comparison["sources"]["submissions_sha256"].items():
             actual = hashlib.sha256(self.path(name).read_bytes()).hexdigest()
             if actual != expected:
-                raise ValueError("人工提交与已保存的人机对比不一致，请先重算对比。")
+                raise ValueError("The human submissions do not match the saved human-judge comparison; recompute the comparison first.")
         with COMPARISON.open(encoding="utf-8", newline="") as stream:
             rows = list(csv.DictReader(stream))
         if len(rows) != len(self.items) or {f"{r['answer_id']}/{r['claim_id']}" for r in rows} != set(self.items):
-            raise ValueError("人机对比文件与当前审查样本不一致。")
+            raise ValueError("The comparison file does not match the current review sample.")
         out = []
         for row in rows:
             if row["reference_only"] == "True" or row["human_label"] == "ABSTAIN":
@@ -130,7 +130,7 @@ class ReviewStore:
                 continue
             item = self.items[f"{row['answer_id']}/{row['claim_id']}"]
             if row["reviewer"] != item["reviewer"] or row["topic_id"] != item["topic_id"] or row["claim"] != item["claim"]:
-                raise ValueError("人机对比文件与当前审查材料不一致。")
+                raise ValueError("The comparison file does not match the current review materials.")
             out.append({
                 **item,
                 "model_role": row["model_role"], "reviewer": row["reviewer"],
@@ -145,10 +145,10 @@ class ReviewStore:
         key = payload.get("key", "")
         item = self.items.get(key)
         if item is None or item["reviewer"] != name:
-            raise ValueError("这条陈述不在你的分配列表中")
+            raise ValueError("This claim is not in your assignment list")
         label = payload.get("label")
         if label not in LABELS:
-            raise ValueError("标签必须是 S、C、U 或放弃")
+            raise ValueError("The label must be S, C, U, or ABSTAIN")
         evidence = []
         for ev in payload.get("evidence") or []:
             doc_id, quote = str(ev.get("document_id", "")).strip(), ev.get("quote", "").strip()
@@ -156,12 +156,12 @@ class ReviewStore:
                 continue
             docs = {d["id"]: d for d in item["reference_documents"]}
             if doc_id not in docs:
-                raise ValueError("请选择段落 ID")
+                raise ValueError("Choose a passage ID")
             if not quote or not (quote in docs[doc_id]["text"] or quote in docs[doc_id].get("title", "")):
-                raise ValueError(f"evidence quote 必须是段落 {doc_id} 中的原句（逐字一致）")
+                raise ValueError(f"The evidence quote must be copied verbatim from passage {doc_id}")
             evidence.append({"document_id": doc_id, "quote": quote})
         if label in {"S", "C"} and not evidence:
-            raise ValueError("选 S 或 C 时必须填写段落 ID 和 evidence quote")
+            raise ValueError("S and C labels need a passage ID and an evidence quote")
         return {"answer_id": item["answer_id"], "claim_id": item["claim_id"], "label": label,
                 "evidence": evidence if label in {"S", "C"} else [],
                 "split_issue": (payload.get("split_issue") or "").strip(),
@@ -172,7 +172,7 @@ class ReviewStore:
         with self.lock:
             data = self.load(name)
             if data.get("assignment_sha256") != self.assignment_sha256:
-                raise ValueError("分配方案已变化，请联系协调者")
+                raise ValueError("The assignment has changed; contact the coordinator")
             data["results"][payload["key"]] = result
             data["updated_at"] = result["saved_at"]
             self.submissions.mkdir(parents=True, exist_ok=True)
@@ -254,9 +254,9 @@ def main():
     port = args.port or free_port()
     server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(store))
     url = f"http://127.0.0.1:{port}/"
-    print(f"A6 人工抽查界面已启动：{url}")
-    print(f"结果每次保存后写入 {args.submissions}/<你的名字>.json")
-    print("关闭此窗口或按 Ctrl+C 退出。")
+    print(f"A6 hand-check app is running at {url}")
+    print(f"Each save writes your results to {args.submissions}/<your name>.json")
+    print("Close this window or press Ctrl+C to quit.")
     if not args.no_browser:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
     try:

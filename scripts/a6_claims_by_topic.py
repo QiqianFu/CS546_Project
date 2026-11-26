@@ -20,7 +20,7 @@ ROLES = (("weak", "qwen-flash"), ("strong", "gpt-5.6-sol"))
 
 def counts(items: list[dict[str, str]]) -> str:
     found = Counter(item["label"] for item in items)
-    return f"S={found['S']} / C={found['C']} / U={found['U']}（共 {len(items)} 条）"
+    return f"S={found['S']} / C={found['C']} / U={found['U']} ({len(items)} claims)"
 
 
 def markdown_text(value: str) -> str:
@@ -47,7 +47,7 @@ def evidence_items(item: dict[str, str]) -> list[dict[str, str]]:
 def render_html(topics: list[dict], by_pair: dict, response_by_pair: dict) -> None:
     parts = ["""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A6 逐题回答与 S/C/U 原子陈述</title>
+<title>A6 answers and S/C/U atomic claims by question</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#202a36;background:#f4f6f8}
 *{box-sizing:border-box}body{margin:0}header{background:#17324d;color:white;padding:28px max(24px,calc((100vw - 1380px)/2))}
@@ -72,27 +72,27 @@ main{max-width:1440px;margin:auto;padding:24px}.legend{display:flex;gap:12px;fle
 .note{font-size:.84rem;color:#5d6a78}.topic>.models{border-top:1px solid #edf0f2}
 @media(max-width:900px){.models{grid-template-columns:1fr}header{padding:24px}main{padding:14px}.claim-body{padding-left:14px}}
 </style></head><body>
-<header><h1>A6 逐题回答与 S/C/U 原子陈述</h1>
-<p>展开主题后，左右对照两个模型的完整回答与原子陈述。点击任意陈述，可看它对应的回答原句、自动判定理由和证据引文。</p>
-<p>标签由 gpt-6.1-sol 自动给出：S＝材料支持；C＝材料反驳；U＝材料无法验证。U 不表示事实错误。裁判还可使用生成模型未看到的 ALCE 参考；此类引文已特别标明。</p></header>
-<main><div class="legend"><span class="chip s">S 支持</span><span class="chip c">C 反驳</span><span class="chip u">U 无法验证</span><span>8 个主题 · 16 条回答 · 284 条原子陈述</span></div>"""]
+<header><h1>A6 answers and S/C/U atomic claims by question</h1>
+<p>Open a question to compare the two models' full answers and atomic claims side by side. Click any claim to see its sentence in the answer, the judge's reason, and the quoted evidence.</p>
+<p>Labels come from the gpt-6.1-sol judge: S = supported by the passages; C = contradicted; U = unsupported. U does not mean the claim is false. The judge could also use the ALCE reference, which the generators did not see; quotes from it are marked.</p></header>
+<main><div class="legend"><span class="chip s">S supported</span><span class="chip c">C contradicted</span><span class="chip u">U unsupported</span><span>8 questions · 16 answers · 284 atomic claims</span></div>"""]
     for index, topic in enumerate(topics):
         topic_id = topic["id"]
         q = html.escape(topic["question"])
-        parts.append(f'<details class="topic" {"open" if index == 0 else ""}><summary>{html.escape(topic_id)}：{q}<small>点击展开 / 收起两模型回答</small></summary><div class="models">')
+        parts.append(f'<details class="topic" {"open" if index == 0 else ""}><summary>{html.escape(topic_id)}: {q}<small>click to show / hide both answers</small></summary><div class="models">')
         for role, model in ROLES:
             pair = (topic_id, role)
             answer = json.loads((OUTPUTS / topic_id / f"{role}.json").read_text(encoding="utf-8"))["answer"]
-            parts.append(f'<section class="model"><h3>{html.escape(model)}（{html.escape(response_by_pair[pair]["answer_id"])}）</h3><p class="counts">{counts(by_pair[pair])}</p><strong>完整回答</strong><div class="answer">{html.escape(answer)}</div><strong>原子陈述</strong>')
+            parts.append(f'<section class="model"><h3>{html.escape(model)} ({html.escape(response_by_pair[pair]["answer_id"])})</h3><p class="counts">{counts(by_pair[pair])}</p><strong>Full answer</strong><div class="answer">{html.escape(answer)}</div><strong>Atomic claims</strong>')
             for item in by_pair[pair]:
                 label = item["label"]
                 citations = evidence_items(item)
                 parts.append(f'<details class="claim {label.lower()}"><summary><span class="chip {label.lower()}">{label}</span><span class="claim-id">{html.escape(item["claim_id"])}</span><span>{html.escape(item["claim"])}</span></summary><div class="claim-body">')
-                parts.append(f'<p><strong>回答原句：</strong>{html.escape(item["original_quote"])}</p><p><strong>判定理由：</strong>{html.escape(item["reason"])}</p>')
+                parts.append(f'<p><strong>Sentence in the answer:</strong> {html.escape(item["original_quote"])}</p><p><strong>Judge&rsquo;s reason:</strong> {html.escape(item["reason"])}</p>')
                 for citation in citations:
                     doc = citation["document_id"]
-                    name = "ALCE 参考（仅裁判可见）" if doc == "alce_reference" else f"段落 {doc}"
-                    parts.append(f'<div class="evidence"><strong>证据 · {html.escape(name)}：</strong>{html.escape(citation["quote"])}</div>')
+                    name = "ALCE reference (judge only)" if doc == "alce_reference" else f"passage {doc}"
+                    parts.append(f'<div class="evidence"><strong>Evidence · {html.escape(name)}:</strong> {html.escape(citation["quote"])}</div>')
                 parts.append('</div></details>')
             parts.append('</section>')
         parts.append('</div></details>')
@@ -133,18 +133,19 @@ def main() -> None:
             raise ValueError(f"Response tally mismatch: {pair}")
 
     lines = [
-        "# A6 正式实验：逐题回答与原子陈述",
+        "# A6 main run: answers and atomic claims by question",
         "",
-        "以下为 8 个主题中两模型的**完整原始回答**，以及 `gpt-6.1-sol / medium` "
-        "自动拆分并判定的全部原子事实陈述。S=材料支持，C=材料反驳，U=材料无法验证；"
-        "U 不等于事实错误。这里保留自动原始标签，未用人工抽查结果改写。",
+        "Below are both models' **full original answers** to the 8 questions, and every atomic "
+        "factual claim that `gpt-6.1-sol / medium` split out and labeled. S = supported by the "
+        "passages, C = contradicted, U = unsupported; U does not mean the claim is false. These are "
+        "the original automatic labels; the hand check did not change them.",
         "",
-        "每条下方列出对应的回答原句、自动判定理由，以及 S/C 的证据引文。"
-        "`alce_reference` 是仅供裁判使用的参考，生成模型没有看到。"
-        "也可打开 [交互式阅读版](CLAIMS_BY_TOPIC.html)，逐题展开阅读。"
-        "问题及冻结材料见 [topics.json](../../compare/inputs/topics.json)。",
+        "Under each claim are its sentence in the answer, the judge's reason, and, for S/C, the quoted "
+        "evidence. `alce_reference` is reference material for the judge only; the generators did not "
+        "see it. An [interactive version](CLAIMS_BY_TOPIC.html) shows one question at a time. "
+        "The questions and frozen passages are in [topics.json](../../compare/inputs/topics.json).",
         "",
-        "| 主题 | Qwen `qwen-flash` | GPT `gpt-5.6-sol` |",
+        "| Question | Qwen `qwen-flash` | GPT `gpt-5.6-sol` |",
         "|---|---:|---:|",
     ]
     for topic in topics:
@@ -156,7 +157,7 @@ def main() -> None:
 
     for topic in topics:
         topic_id = topic["id"]
-        lines.extend((f"## {topic_id}", "", f"**问题：** {topic['question']}", ""))
+        lines.extend((f"## {topic_id}", "", f"**Question:** {topic['question']}", ""))
         for role, model in ROLES:
             pair = (topic_id, role)
             answer_path = OUTPUTS / topic_id / f"{role}.json"
@@ -165,23 +166,23 @@ def main() -> None:
             if answer_record["model_role"] != role or answer_record["model"] != model:
                 raise ValueError(f"Answer model mismatch: {pair}")
             lines.extend((
-                f"### {model}（{response['answer_id']}）",
+                f"### {model} ({response['answer_id']})",
                 "",
-                "**原始回答**",
+                "**Original answer**",
                 "",
                 *(f"> {line}" if line else ">" for line in answer_record["answer"].splitlines()),
                 "",
-                f"**原子陈述：{counts(by_pair[pair])}**",
+                f"**Atomic claims: {counts(by_pair[pair])}**",
                 "",
             ))
             for item in by_pair[pair]:
                 lines.append(f"- **{item['claim_id']} · {item['label']}** {markdown_text(item['claim'])}")
-                lines.append(f"  - 回答原句：{markdown_text(item['original_quote'])}")
-                lines.append(f"  - 判定理由：{markdown_text(item['reason'])}")
+                lines.append(f"  - Sentence in the answer: {markdown_text(item['original_quote'])}")
+                lines.append(f"  - Judge's reason: {markdown_text(item['reason'])}")
                 for citation in evidence_items(item):
                     doc = citation["document_id"]
-                    name = "ALCE 参考（仅裁判可见）" if doc == "alce_reference" else f"段落 {doc}"
-                    lines.append(f"  - 证据 · {name}：{markdown_text(citation['quote'])}")
+                    name = "ALCE reference (judge only)" if doc == "alce_reference" else f"passage {doc}"
+                    lines.append(f"  - Evidence · {name}: {markdown_text(citation['quote'])}")
             lines.append("")
 
     DEST.write_text("\n".join(lines).rstrip("\n") + "\n", encoding="utf-8", newline="\n")

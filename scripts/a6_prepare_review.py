@@ -83,17 +83,17 @@ def prepare(run=RUN, evaluation=EVALUATION, out=OUT):
            "sample": [{"answer_id": c["answer_id"], "claim_id": c["claim_id"],
                        "automated_label": c["label"], "automated_reason": c["reason"],
                        "automated_evidence": c["evidence"]} for c in selected]}
-    instructions = """# A6 正式匿名人工抽查
+    instructions = """# A6 blind hand check
 
-`human_review.csv` 和 `human_review_context.json` 是交给审查者的材料，不含模型身份或自动标签。`coordinator_key.json` 仅供协调者使用；独立审查完成并保存前不要打开。回答风格仍可能暴露模型身份，因此盲审并不完全。
+`human_review.csv` and `human_review_context.json` are the materials for the reviewers; they contain neither model identities nor automatic labels. `coordinator_key.json` is for the coordinator only; do not open it before your independent review is finished and saved. Answer style may still reveal which model wrote an answer, so the review is not fully blind.
 
-逐行查看 CSV 时，请在上下文文件中阅读该题的完整回答和全部参考材料。检查陈述是否可独立核查、是否保留原文的限定条件；另通读完整回答，检查遗漏或重叠的事实陈述。
+While going through the CSV row by row, read the question's full answer and all reference material in the context file. Check whether each claim can be verified on its own and keeps the qualifications of the original sentence; also read the full answer to look for factual statements that were missed or split twice.
 
-填写 `reviewer_name`（审查者姓名）和 `review_label`（人工标签 S/C/U）：S 表示材料支持陈述完整含义，C 表示材料明确反驳，U 表示材料既不能充分支持也不能明确反驳。U 不等于事实错误。对 S/C，请在 `evidence_document_ids` 和 `evidence_quotes` 填写文档 ID 与可逐字定位的证据原文；拆分或遗漏问题写入 `split_issue`，其他说明写入 `notes`。CSV 字段名与题目、回答、证据原文保留英文，便于程序核对和逐字引用。
+Fill in `reviewer_name` and `review_label` (S/C/U): S means the material supports the full claim, C means the material clearly contradicts it, and U means the material neither fully supports nor clearly contradicts it. U does not mean the claim is false. For S/C, put the document ID and an evidence quote that can be found word for word in `evidence_document_ids` and `evidence_quotes`; write problems with the claim split in `split_issue` and anything else in `notes`.
 
-保存填写后的 CSV，再由协调者打开 `coordinator_key.json`，对照自动标签并另存分歧记录。自动评测的原始标签和主表保持不变。空白审查表不算已完成人工复核。
+After the CSV is saved, the coordinator opens `coordinator_key.json`, compares it with the automatic labels, and saves the disagreements separately. The original automatic labels and the main tables do not change. An empty review sheet does not count as a completed hand check.
 
-抽样规则：固定随机种子 546；不查看自动标签，对每条匿名回答抽取 `ceil(20%)` 的陈述。16 条回答都已评分，因此两个模型各自都达到至少 20% 的抽查比例。
+Sampling rule: fixed random seed 546; without looking at the automatic labels, take `ceil(20%)` of the claims of each anonymous answer. All 16 answers were scored, so each model's sample is at least 20% of its claims.
 """
     out.mkdir(parents=True, exist_ok=True)
     preserve_json(out / "human_review_context.json", context)
