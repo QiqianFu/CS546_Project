@@ -1,8 +1,11 @@
-"""A6 extension (2026-11-20): the unchanged judge against two human-labeled sets.
+"""A6 extension (2026-11-20): the unchanged judge against human-labeled data.
 
-70 Factcheck-GPT claims and 50 SALAD sentences (seed 546, stratified by gold label); see REPORT.md.
+70 Factcheck-GPT claims (seed 546, stratified by gold label); see REPORT.md.
 Source data is downloaded to the git-ignored work/ folder and not redistributed here.
 Run from the repo root: python scripts/ext_judge_gold_baseline.py
+
+The original run also judged 50 SALAD sentences (items B070-B119). That check is not in the final
+paper; the full script and its results are kept in archive/extensions_not_in_paper/.
 """
 import collections, json, random, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -49,35 +52,6 @@ def factcheck_items():
     return items
 
 
-def salad_items():
-    base = "https://raw.githubusercontent.com/timchen0618/LFQA-Verification/main/data/"
-    docs = {q["question_id"]: q["docs"] for q in json.loads(fetch(base + "docs/docs-webgpt.json", "salad_docs_webgpt.json"))}
-    buckets = collections.defaultdict(list)
-    for config in ("gpt3_wdoc", "alpaca_wdoc"):
-        for q in json.loads(fetch(base + f"annotations/annotations-{config}.json", f"salad_{config}.json")):
-            if q["question_id"] not in docs:
-                continue
-            answer = " ".join(a["answer"].strip() for a in q["annotations"])
-            for a in q["annotations"]:
-                labels = a["labels"]
-                top, count = collections.Counter(labels).most_common(1)[0]
-                if count == 3 and top in ("supported", "not_supported"):
-                    gold = top
-                elif count >= 2 and top == "partially":
-                    gold = "partially"
-                else:
-                    continue
-                buckets[gold].append((config, q, a, answer))
-    rng = random.Random(SEED)
-    items = []
-    for gold, n in (("supported", 20), ("not_supported", 20), ("partially", 10)):
-        for config, q, a, answer in rng.sample(buckets[gold], n):
-            refs = [{"id": str(i + 1), "title": d.get("title", ""), "text": d["text"]} for i, d in enumerate(docs[q["question_id"]])]
-            items.append({"set": "salad", "gold": gold, "claim": a["answer"].strip(), "question": q["question"],
-                          "answer": answer, "docs": refs, "config": config, "labels": a["labels"]})
-    return items
-
-
 def run(index_item):
     index, item = index_item
     claims = [{"id": "C1", "text": item["claim"], "quote": item["claim"]}]
@@ -94,11 +68,9 @@ def run(index_item):
 
 
 if __name__ == "__main__":
-    items = factcheck_items() + salad_items()
+    items = factcheck_items()
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else len(items)
-    todo = list(enumerate(items))[:limit] if limit < len(items) else list(enumerate(items))
-    if limit < len(items):  # smoke test: one from each set
-        todo = [todo[0], (70, items[70])]
+    todo = list(enumerate(items))[:limit]
     with ThreadPoolExecutor(max_workers=6) as pool:
         results = list(pool.map(run, todo))
     (OUT / ("gold_baseline_results.json" if limit >= len(items) else "gold_baseline_smoke.json")).write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")

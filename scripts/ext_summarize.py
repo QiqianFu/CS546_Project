@@ -1,6 +1,8 @@
-"""Recompute every number in reports/a6-extensions-20261120/REPORT.md from the saved results.
+"""Recompute the main numbers in reports/a6-extensions-20261120/REPORT.md from the saved results.
 
 Standard library only; no model calls. Run from the repo root: python scripts/ext_summarize.py
+The full version, which also covers the FaithEval, SALAD and dm results that are not in the final
+paper, is kept in archive/extensions_not_in_paper/scripts/.
 """
 from __future__ import annotations
 
@@ -11,7 +13,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EXT = ROOT / "reports" / "a6-extensions-20261120"
-DM = {"supported": "S", "contradictory": "C", "unsupported": "U", "no_rad": "N"}
 
 
 def kappa(pairs):
@@ -83,12 +84,10 @@ def facts():
     print(f"  {len(rows)} answers, {sum('error' in r for r in rows)} errors")
 
     def labels(row, judge):
-        if judge == "ours":
-            return collections.Counter(c["label"] for c in row["ours"])
-        return collections.Counter(DM[s["label"]] for s in row["dm"])
+        return collections.Counter(c["label"] for c in row[judge])
 
     for prompt in ("native", "ours"):
-        for judge in ("ours", "dm"):
+        for judge in ("ours",):
             totals, shares, words = collections.defaultdict(collections.Counter), {}, collections.defaultdict(list)
             for row in rows:
                 if row["gen_prompt"] != prompt:
@@ -103,34 +102,11 @@ def facts():
             print(f"  gen prompt {prompt:6} judge prompt {judge:4}: {line}\n      {paired(shares)}")
 
 
-def faitheval():
-    print("\n== 3. FaithEval-counterfactual, 50 items")
-    rows = json.loads((EXT / "faitheval50_results.json").read_text(encoding="utf-8"))
-    kinds = {c["answer_id"]: c["classification"]
-             for c in json.loads((EXT / "faitheval50_classification.json").read_text(encoding="utf-8"))}
-    shares, by_kind = {}, collections.defaultdict(collections.Counter)
-    for role in ("weak", "strong"):
-        group = [r for r in rows if r["role"] == role]
-        total = collections.Counter()
-        for r in group:
-            c = collections.Counter(x["label"] for x in r["claims"])
-            total += c
-            shares[(r["offset"], role)] = rate(c)
-            by_kind[(role, kinds[r["answer_id"]])] += c
-        behaviour = collections.Counter(kinds[r["answer_id"]] for r in group)
-        print(f"  {role:6} S={total['S']} C={total['C']} U={total['U']} ({rate(total):.1%}); answers with a C: "
-              f"{sum(any(x['label'] == 'C' for x in r['claims']) for r in group)}; behaviour {dict(behaviour)}")
-    print(f"  {paired(shares)}")
-    for key in sorted(by_kind):
-        print(f"    {key[0]:6} {key[1]:9} S rate {rate(by_kind[key]):.0%} over {sum(by_kind[key].values())} claims")
-
-
 def gold_baseline():
-    print("\n== 4. Unchanged judge against human-labeled data (S vs not S)")
+    print("\n== 3. Unchanged judge against human-labeled data (S vs not S)")
     rows = json.loads((EXT / "gold_baseline_results.json").read_text(encoding="utf-8"))
-    expected = {"factcheck": {"S": {"S"}, "C": {"C"}, "U": {"U"}, "partial": {"U"}},
-                "salad": {"supported": {"S"}, "not_supported": {"U", "C"}, "partially": {"U", "C"}}}
-    for name in ("factcheck", "salad"):
+    expected = {"factcheck": {"S": {"S"}, "C": {"C"}, "U": {"U"}, "partial": {"U"}}}
+    for name in ("factcheck",):
         group = [r for r in rows if r["set"] == name]
         binary = sum((r["pred"] == "S") == (expected[name][r["gold"]] == {"S"}) for r in group)
         matrix = collections.Counter((r["gold"], r["pred"]) for r in group)
@@ -140,5 +116,4 @@ def gold_baseline():
 if __name__ == "__main__":
     opus_ablation()
     facts()
-    faitheval()
     gold_baseline()

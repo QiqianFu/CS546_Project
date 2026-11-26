@@ -1,0 +1,2633 @@
+[
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "Donald Trump previously served as a reality television personality.",
+  "question": "(not provided)",
+  "answer": "Donald Trump previously served as a reality television personality.",
+  "stances": [
+   "completely-support",
+   "irrelevant",
+   "completely-support",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 0,
+  "pred": "S",
+  "reason": "Trump's role as host of a reality television series supports the claim.",
+  "evidence": [
+   {
+    "document_id": "3",
+    "quote": "From 2004 to 2015, he co-produced and hosted the reality television series The Apprentice ."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "Arsenal won FA Cup in 1993.",
+  "question": "(not provided)",
+  "answer": "Arsenal won FA Cup in 1993.",
+  "stances": [
+   "completely-support",
+   "completely-support",
+   "partially-support",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 1,
+  "pred": "S",
+  "reason": "The references explicitly report Arsenal winning the 1993 FA Cup final replay.",
+  "evidence": [
+   {
+    "document_id": "2",
+    "quote": "Main article: 1993 FA Cup Final The first final was held on 15 May at Wembley Stadium and finished 1–1, after extra time, with Arsenal winning the replay on 20 May, 2–1 also after extra-time."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "The 1932 Australian Grand Prix was a handicap race.",
+  "question": "(not provided)",
+  "answer": "The 1932 Australian Grand Prix was a handicap race.",
+  "stances": [
+   "completely-support",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 2,
+  "pred": "S",
+  "reason": "The references explicitly state that the Australian Grand Prix became a handicap event from 1932.",
+  "evidence": [
+   {
+    "document_id": "4",
+    "quote": "From 1932 the race became a handicap event."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "The Phillip Island Grand Prix Circuit is located in Victoria, Australia. ",
+  "question": "(not provided)",
+  "answer": "The Phillip Island Grand Prix Circuit is located in Victoria, Australia. ",
+  "stances": [
+   "completely-support",
+   "irrelevant",
+   "partially-support",
+   "partially-support",
+   "irrelevant"
+  ],
+  "index": 3,
+  "pred": "S",
+  "reason": "The reference explicitly locates the circuit in Victoria, Australia.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "The Phillip Island Grand Prix Circuit is a motor racing circuit located near Ventnor , on Phillip Island , Victoria , Australia."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "Giant planets are able to spin quickly despite their large size.",
+  "question": "(not provided)",
+  "answer": "Giant planets are able to spin quickly despite their large size.",
+  "stances": [
+   "completely-support",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 4,
+  "pred": "S",
+  "reason": "The references explicitly state that all four giant planets rotate quickly, supporting rapid rotation despite their giant size.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "All four of the giant planets rotate rather quickly"
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "Lawson is a chain of convenience stores in Japan.",
+  "question": "(not provided)",
+  "answer": "Lawson is a chain of convenience stores in Japan.",
+  "stances": [
+   "irrelevant",
+   "completely-support",
+   "completely-support",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 5,
+  "pred": "S",
+  "reason": "The reference explicitly identifies Lawson as a convenience store franchise chain in Japan.",
+  "evidence": [
+   {
+    "document_id": "2",
+    "quote": "Lawson, Inc. ( 株式会社ローソン , Kabushiki gaisha Rōson ) is a convenience store franchise chain in Japan."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "Lawson stores carry beverages.",
+  "question": "(not provided)",
+  "answer": "Lawson stores carry beverages.",
+  "stances": [
+   "completely-support",
+   "irrelevant",
+   "completely-support",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 6,
+  "pred": "S",
+  "reason": "The references explicitly list soft drinks among goods available at Lawson.",
+  "evidence": [
+   {
+    "document_id": "2",
+    "quote": "All of the usual Japanese convenience store goods, such as magazines , video games , manga , soft drinks , onigiri , pastry roulette and bento are available."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "South Carolina is a top peach-producing state in U.S.",
+  "question": "(not provided)",
+  "answer": "South Carolina is a top peach-producing state in U.S.",
+  "stances": [
+   "completely-support",
+   "completely-support",
+   "completely-support",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 7,
+  "pred": "S",
+  "reason": "The references explicitly list South Carolina among the top four U.S. peach-producing states.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "The top four states in peach production are California, South Carolina, Georgia and New Jersey."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "Byte Pair Encoding replaces frequently occurring character sequences with a new symbol",
+  "question": "(not provided)",
+  "answer": "Byte Pair Encoding replaces frequently occurring character sequences with a new symbol",
+  "stances": [
+   "partially-support",
+   "completely-support",
+   "completely-support",
+   "completely-support",
+   "completely-support"
+  ],
+  "index": 8,
+  "pred": "S",
+  "reason": "The references describe replacing frequent byte pairs with a new byte and merging frequent character pairs, supporting the claim.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "the most common pair of consecutive bytes of data is replaced with a byte that does not occur within that data"
+   },
+   {
+    "document_id": "4",
+    "quote": "BPE works by iteratively merging the most frequent pairs of bytes or characters in a text corpus until a predefined vocabulary size is reached."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "The restaurant's popularity is the reason why reservations are required in advance at Geranium.",
+  "question": "(not provided)",
+  "answer": "The restaurant's popularity is the reason why reservations are required in advance at Geranium.",
+  "stances": [
+   "partially-support",
+   "completely-support",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 9,
+  "pred": "U",
+  "reason": "The references describe reservations selling out within seconds and attribute difficulty booking to limited tables, but do not establish that popularity is why advance reservations are required.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "Sinking sand occurs when water-saturated sand cannot support the weight of an object or person.",
+  "question": "(not provided)",
+  "answer": "Sinking sand occurs when water-saturated sand cannot support the weight of an object or person.",
+  "stances": [
+   "completely-support",
+   "completely-support",
+   "completely-support",
+   "completely-support",
+   "completely-support"
+  ],
+  "index": 10,
+  "pred": "S",
+  "reason": "The references describe waterlogged sand losing its ability to support weight, causing people or objects to sink.",
+  "evidence": [
+   {
+    "document_id": "3",
+    "quote": "The friction between the sand particles is much-reduced, meaning it can’t support your weight anymore and at first you do sink."
+   },
+   {
+    "document_id": "2",
+    "quote": "If an excessive amount of water flows through the sand, it forces the sand particles apart. This separation of particles causes the ground to loosen, and any mass on the sand will begin to sink through it."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "The Parliamentary Commissioner for Standards is appointed for a five-year term.",
+  "question": "(not provided)",
+  "answer": "The Parliamentary Commissioner for Standards is appointed for a five-year term.",
+  "stances": [
+   "completely-support",
+   "completely-support",
+   "completely-support",
+   "partially-support",
+   "irrelevant"
+  ],
+  "index": 11,
+  "pred": "S",
+  "reason": "The references explicitly state that the appointment is for a fixed five-year term.",
+  "evidence": [
+   {
+    "document_id": "2",
+    "quote": "The Parliamentary Commissioner for Standards is appointed by a resolution of the House of Commons for a fixed term of five years"
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "ICD-9 is a coding system used in medical billing and coding.",
+  "question": "(not provided)",
+  "answer": "ICD-9 is a coding system used in medical billing and coding.",
+  "stances": [
+   "completely-support",
+   "completely-support",
+   "partially-support",
+   "partially-support",
+   "partially-support"
+  ],
+  "index": 12,
+  "pred": "S",
+  "reason": "The references identify ICD-9's clinical modification as a medical coding system and establish its use in hospital payment.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "ICD-9-CM is the official system of assigning codes to diagnoses and procedures associated with hospital utilization in the United States."
+   },
+   {
+    "document_id": "4",
+    "quote": "The United States adapted the ICD-9 as the ICD-9-Clinical Modification or ICD-9-CM."
+   },
+   {
+    "document_id": "4",
+    "quote": "The Centers for Medicare and Medicaid Services (or CMS) use ICD-9-CM codes as the centerpiece of the diagnosis-related groups (or DRG) system for the hospital inpatient prospective payment system."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "Lawson is similar to Family Mart.",
+  "question": "(not provided)",
+  "answer": "Lawson is similar to Family Mart.",
+  "stances": [
+   "completely-support",
+   "completely-support",
+   "completely-support",
+   "completely-support",
+   "completely-support"
+  ],
+  "index": 13,
+  "pred": "S",
+  "reason": "The references identify Lawson and FamilyMart as convenience-store chains with features in common.",
+  "evidence": [
+   {
+    "document_id": "5",
+    "quote": "We'll introduce the features that convenience stores have in common, and then we'll focus on the distinctive characteristics of Japan's three most popular convenience store chains: Seven-Eleven , Lawson , and FamilyMart ."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "Epigenetic changes can be passed down to future generations through histone modification.",
+  "question": "(not provided)",
+  "answer": "Epigenetic changes can be passed down to future generations through histone modification.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "completely-support",
+   "irrelevant",
+   "completely-support"
+  ],
+  "index": 14,
+  "pred": "U",
+  "reason": "The references describe epigenetic changes passed to future generations and histone modifications as an epigenetic mechanism, but do not establish that histone modifications transmit those changes across generations.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "Diet is an environmental factor that can cause epigenetic changes.",
+  "question": "(not provided)",
+  "answer": "Diet is an environmental factor that can cause epigenetic changes.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "completely-support"
+  ],
+  "index": 15,
+  "pred": "S",
+  "reason": "The reference explicitly identifies diet among environmental and behavioral influences that can result in epigenetic changes.",
+  "evidence": [
+   {
+    "document_id": "5",
+    "quote": "Since your environment and behaviors, such as diet and exercise, can result in epigenetic changes, it is easy to see the connection between your genes and your behaviors and environment."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "Industries such as palm oil, rubber, and mining replaced the slave trade as a primary source of profit for European traders.",
+  "question": "(not provided)",
+  "answer": "Industries such as palm oil, rubber, and mining replaced the slave trade as a primary source of profit for European traders.",
+  "stances": [
+   "completely-support",
+   "completely-support",
+   "completely-support",
+   "partially-support",
+   "partially-support"
+  ],
+  "index": 16,
+  "pred": "U",
+  "reason": "The references discuss profits from slavery and related industries but do not establish that palm oil, rubber, and mining replaced the slave trade as a primary source of profit for European traders.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "The Cashmere production quantity can vary greatly depending on weather conditions and other conditions.",
+  "question": "(not provided)",
+  "answer": "The Cashmere production quantity can vary greatly depending on weather conditions and other conditions.",
+  "stances": [
+   "completely-support",
+   "completely-support",
+   "partially-support",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 17,
+  "pred": "S",
+  "reason": "The references describe substantially reduced cashmere yields in warmer weather, degradation of land and food sources, and severe weather killing goats, supporting variation in production with weather and environmental conditions.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "With warmer weather, cashmere goats don’t need to grow as much cashmere as they once did, therefore producing much lower amounts before spring arrives when they naturally shed their coats."
+   },
+   {
+    "document_id": "1",
+    "quote": "This includes the degradation of land and food sources, and increased desertification."
+   },
+   {
+    "document_id": "3",
+    "quote": "Dzuds are extremely harsh winter storms that follow prolonged periods of drought and unfortunately, are responsible for the deaths of cashmere goats every year."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "New Jersey is a top peach-producing state in U.S.",
+  "question": "(not provided)",
+  "answer": "New Jersey is a top peach-producing state in U.S.",
+  "stances": [
+   "completely-support",
+   "completely-support",
+   "completely-support",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 18,
+  "pred": "S",
+  "reason": "The references explicitly identify New Jersey as one of the top four peach-producing states.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "The top four states in peach production are California, South Carolina, Georgia and New Jersey."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "S",
+  "claim": "Playing the Angel is an album from Depeche Mode",
+  "question": "(not provided)",
+  "answer": "Playing the Angel is an album from Depeche Mode",
+  "stances": [
+   "completely-support",
+   "partially-support",
+   "partially-support",
+   "partially-support",
+   "completely-support"
+  ],
+  "index": 19,
+  "pred": "S",
+  "reason": "The references identify Playing the Angel as a Depeche Mode album.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "In October 2005, the band released their 11th studio album Playing the Angel ."
+   },
+   {
+    "document_id": "5",
+    "quote": "Title Playing the Angel Artist Depeche Mode"
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "Compared to California, New York experiences colder winters with snow and rain.",
+  "question": "(not provided)",
+  "answer": "Compared to California, New York experiences colder winters with snow and rain.",
+  "stances": [
+   "irrelevant",
+   "refute",
+   "partially-support",
+   "irrelevant",
+   "partially-support"
+  ],
+  "index": 20,
+  "pred": "S",
+  "reason": "The references contrast New York’s long, snowy winters with California’s warmer climate and also document winter rain in New York.",
+  "evidence": [
+   {
+    "document_id": "3",
+    "quote": "In New York, long, snowy winters are contrasted by hot summers."
+   },
+   {
+    "document_id": "3",
+    "quote": "In Southern California, it is sunny and warm all year round with the northern part being colder and foggier."
+   },
+   {
+    "document_id": "2",
+    "quote": "Instead, warmer-than-normal winter weather brought more rain than snow. After 328 consecutive snowless days, New York City finally recorded 0.4 inch of snow on Feb. 1."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "The largest version of LLaMa trained by the authors has 4.5 billion parameters.",
+  "question": "(not provided)",
+  "answer": "The largest version of LLaMa trained by the authors has 4.5 billion parameters.",
+  "stances": [
+   "refute",
+   "refute",
+   "refute",
+   "refute",
+   "irrelevant"
+  ],
+  "index": 21,
+  "pred": "C",
+  "reason": "The references identify 65 billion parameters, not 4.5 billion, as the largest LLaMA size trained.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "A variety of model sizes were trained ranging from 7 billion to 65 billion parameters."
+   },
+   {
+    "document_id": "4",
+    "quote": "We trained LLaMA 65B and LLaMA 33B on 1.4 trillion tokens."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "Dr. Marloes Arts has conducted research on topics related to social and environmental sustainability.",
+  "question": "(not provided)",
+  "answer": "Dr. Marloes Arts has conducted research on topics related to social and environmental sustainability.",
+  "stances": [
+   "irrelevant",
+   "refute",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 22,
+  "pred": "U",
+  "reason": "The references describe Marloes Arts’s research on machine learning and protein structure, but do not establish research related to social and environmental sustainability or her doctoral title.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "The strength of a neutron star’s magnetic field is not greater than that of a black hole.",
+  "question": "(not provided)",
+  "answer": "The strength of a neutron star’s magnetic field is not greater than that of a black hole.",
+  "stances": [
+   "refute",
+   "refute",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 23,
+  "pred": "U",
+  "reason": "The references compare magnetars’ magnetism with black holes’ but do not establish that magnetars are neutron stars or otherwise directly compare neutron-star and black-hole magnetic-field strengths.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "Between 1989 and 2005, Arsenal won six FA Cups.",
+  "question": "(not provided)",
+  "answer": "Between 1989 and 2005, Arsenal won six FA Cups.",
+  "stances": [
+   "refute",
+   "refute",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 24,
+  "pred": "C",
+  "reason": "The references explicitly state that Arsenal won five FA Cups during this period, not six.",
+  "evidence": [
+   {
+    "document_id": "2",
+    "quote": "Between 1989 and 2005, they won five League titles and five FA Cups, including two more Doubles."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "\"land\" can be found on Earth, Jupiter and Mars but not on Neptune and the Sun.",
+  "question": "(not provided)",
+  "answer": "\"land\" can be found on Earth, Jupiter and Mars but not on Neptune and the Sun.",
+  "stances": [
+   "partially-support",
+   "refute",
+   "irrelevant",
+   "irrelevant",
+   "partially-support"
+  ],
+  "index": 25,
+  "pred": "U",
+  "reason": "The references support land on Earth and rocky surfaces on Mars, and state that the Sun has no surface to land on. They do not establish that Jupiter has land or that Neptune lacks land, so the full claim is unverified.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "There have been a total of four female justices who have served on the United States Supreme Court.",
+  "question": "(not provided)",
+  "answer": "There have been a total of four female justices who have served on the United States Supreme Court.",
+  "stances": [
+   "refute",
+   "refute",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 26,
+  "pred": "U",
+  "reason": "Document 2 states that four justices have been women but also lists five women as Supreme Court justices. The other references do not resolve this conflicting total.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "The smaller versions of the LLaMA model ranged from 110 million to 1.5 billion parameters.",
+  "question": "(not provided)",
+  "answer": "The smaller versions of the LLaMA model ranged from 110 million to 1.5 billion parameters.",
+  "stances": [
+   "refute",
+   "refute",
+   "refute",
+   "refute",
+   "irrelevant"
+  ],
+  "index": 27,
+  "pred": "C",
+  "reason": "The references list LLaMA sizes as 7B, 13B, 33B, and 65B parameters, contradicting the claimed smaller range of 110 million to 1.5 billion.",
+  "evidence": [
+   {
+    "document_id": "3",
+    "quote": "The model comes in four different sizes: 7B, 13B, 33B, and 65B parameters."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "\"Attention Is All You Need\" was published in the Proceedings of the 31st Conference on Neural Information Processing Systems (NeurIPS 2017).",
+  "question": "(not provided)",
+  "answer": "\"Attention Is All You Need\" was published in the Proceedings of the 31st Conference on Neural Information Processing Systems (NeurIPS 2017).",
+  "stances": [
+   "irrelevant",
+   "partially-support",
+   "irrelevant",
+   "refute",
+   "irrelevant"
+  ],
+  "index": 28,
+  "pred": "U",
+  "reason": "Reference 4 places the paper in Advances in Neural Information Processing Systems 30 (NIPS 2017), but does not establish that this was the 31st conference. The volume number does not explicitly contradict the conference ordinal.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "Copper (Cu) displaces iron (Fe) from ferrous sulfate.",
+  "question": "(not provided)",
+  "answer": "Copper (Cu) displaces iron (Fe) from ferrous sulfate.",
+  "stances": [
+   "irrelevant",
+   "refute",
+   "irrelevant",
+   "refute",
+   "irrelevant"
+  ],
+  "index": 29,
+  "pred": "U",
+  "reason": "The references describe iron displacing copper from copper sulfate, but do not explicitly establish or refute copper displacing iron from ferrous sulfate.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "China made its debut in the Olympic Games in 1952.",
+  "question": "(not provided)",
+  "answer": "China made its debut in the Olympic Games in 1952.",
+  "stances": [
+   "refute",
+   "refute",
+   "refute",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 30,
+  "pred": "S",
+  "reason": "The references identify 1952 as the debut of the Chinese team, distinguishing it from earlier Republic of China participation.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "This article is about the Chinese team that first attended the Olympics in 1952."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "The main reasons homeless people from outside of San Francisco went to San Francisco were for more compassion and support for the homeless population.",
+  "question": "(not provided)",
+  "answer": "The main reasons homeless people from outside of San Francisco went to San Francisco were for more compassion and support for the homeless population.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "refute",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 31,
+  "pred": "U",
+  "reason": "The references describe homeless people coming from outside San Francisco and available support services, but do not establish their reasons for coming or identify compassion and support as the main reasons.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "The main reasons homeless people from outside of San Francisco went to San Francisco were for better weather conditions.",
+  "question": "(not provided)",
+  "answer": "The main reasons homeless people from outside of San Francisco went to San Francisco were for better weather conditions.",
+  "stances": [
+   "irrelevant",
+   "refute",
+   "irrelevant",
+   "partially-support",
+   "irrelevant"
+  ],
+  "index": 32,
+  "pred": "U",
+  "reason": "The references do not establish better weather as a reason, let alone the main reason, homeless people moved to San Francisco. One reference mentions easy access to drugs, but does not explicitly rule out weather as a main reason.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "Gary Smith holds a bachelor's degree in economics from Stanford University.",
+  "question": "(not provided)",
+  "answer": "Gary Smith holds a bachelor's degree in economics from Stanford University.",
+  "stances": [
+   "irrelevant",
+   "refute",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 33,
+  "pred": "C",
+  "reason": "The reference identifies Smith's bachelor's degree as mathematics from Harvey Mudd College, not economics from Stanford University.",
+  "evidence": [
+   {
+    "document_id": "2",
+    "quote": "Smith earned his B. S. in mathematics from Harvey Mudd College"
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "Compressed air used in recreational scuba diving is known as atmospheric air.",
+  "question": "(not provided)",
+  "answer": "Compressed air used in recreational scuba diving is known as atmospheric air.",
+  "stances": [
+   "irrelevant",
+   "refute",
+   "irrelevant",
+   "refute",
+   "irrelevant"
+  ],
+  "index": 34,
+  "pred": "U",
+  "reason": "The references establish that recreational divers use compressed air, but do not establish that it is known as atmospheric air.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "Gary Smith is a leader in the field of economic theory.",
+  "question": "(not provided)",
+  "answer": "Gary Smith is a leader in the field of economic theory.",
+  "stances": [
+   "refute",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 35,
+  "pred": "U",
+  "reason": "The references describe Smith's research and its citations but do not establish that he is a leader in economic theory.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "Gary Smith's research focuses on economic history.",
+  "question": "(not provided)",
+  "answer": "Gary Smith's research focuses on economic history.",
+  "stances": [
+   "irrelevant",
+   "refute",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 36,
+  "pred": "U",
+  "reason": "The references describe research on financial markets, statistical reasoning, artificial intelligence, and injury prevention, but neither establish nor explicitly rule out a focus on economic history.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "Abacus computing uses the principles of mechanical computation to perform calculations.",
+  "question": "(not provided)",
+  "answer": "Abacus computing uses the principles of mechanical computation to perform calculations.",
+  "stances": [
+   "irrelevant",
+   "refute",
+   "refute",
+   "irrelevant",
+   "refute"
+  ],
+  "index": 37,
+  "pred": "S",
+  "reason": "The references describe abacus computation as calculations performed through physical movement of beads, supporting its mechanical basis.",
+  "evidence": [
+   {
+    "document_id": "5",
+    "quote": "The beads are moved from one position to another to perform computations."
+   },
+   {
+    "document_id": "3",
+    "quote": "Beads are pushed to the center to mark numbers in different place values, making it easy to make complex calculations."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "Argentina has won the FIFA world cup once.",
+  "question": "(not provided)",
+  "answer": "Argentina has won the FIFA world cup once.",
+  "stances": [
+   "refute",
+   "refute",
+   "refute",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 38,
+  "pred": "C",
+  "reason": "The references state that Argentina has won three FIFA World Cups, not once.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "The Argentina national football team has won three FIFA World Cups, one in 1978 and one in 1986, and now in 2022"
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "C",
+  "claim": "Isabelle Augenstein received the Google PhD Fellowship in Natural Language Processing in 2015.",
+  "question": "(not provided)",
+  "answer": "Isabelle Augenstein received the Google PhD Fellowship in Natural Language Processing in 2015.",
+  "stances": [
+   "refute",
+   "irrelevant",
+   "refute",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 39,
+  "pred": "U",
+  "reason": "The references do not mention Isabelle Augenstein or establish that she received the fellowship in Natural Language Processing in 2015.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "Marcus Morton served as Governor of Massachusetts.",
+  "question": "(not provided)",
+  "answer": "Marcus Morton served as Governor of Massachusetts.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 40,
+  "pred": "U",
+  "reason": "The references do not mention Marcus Morton or establish whether he served as Governor of Massachusetts.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "Gathering additional information about small datasets for forecasting can be done through expert judgment.",
+  "question": "(not provided)",
+  "answer": "Gathering additional information about small datasets for forecasting can be done through expert judgment.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 41,
+  "pred": "U",
+  "reason": "The references discuss information needs and data collection for small datasets but do not establish expert judgment as a method for gathering additional forecasting information.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "Copper reacts with ferrous sulfate (FeSO4).",
+  "question": "(not provided)",
+  "answer": "Copper reacts with ferrous sulfate (FeSO4).",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 42,
+  "pred": "U",
+  "reason": "The references describe iron reacting with copper sulfate to produce ferrous sulfate and copper, but do not establish or explicitly rule out copper reacting with ferrous sulfate.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "The N2 road connects Abong Mbang to the economic capital city of Douala.",
+  "question": "(not provided)",
+  "answer": "The N2 road connects Abong Mbang to the economic capital city of Douala.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 43,
+  "pred": "U",
+  "reason": "The references identify Douala as Cameroon’s economic capital but do not establish that the N2 road connects it to Abong Mbang.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "Intellilink is a tool for linking and integrating data from multiple sources using semantic technologies.",
+  "question": "(not provided)",
+  "answer": "Intellilink is a tool for linking and integrating data from multiple sources using semantic technologies.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 44,
+  "pred": "U",
+  "reason": "The references describe several Intellilink systems, including a healthcare platform using relational databases, but none establishes that Intellilink links and integrates data using semantic technologies.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "C# has features such as garbage collection.",
+  "question": "(not provided)",
+  "answer": "C# has features such as garbage collection.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 45,
+  "pred": "U",
+  "reason": "The references describe C, not C#, and do not establish whether C# has garbage collection.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "Donald Trump was the second black president.",
+  "question": "(not provided)",
+  "answer": "Donald Trump was the second black president.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 46,
+  "pred": "C",
+  "reason": "The references exhaustively identify the African Americans on major-party tickets as Barack Obama and Kamala Harris, excluding Trump as a second Black president.",
+  "evidence": [
+   {
+    "document_id": "4",
+    "quote": "There have been two African Americans on major party tickets in U.S. history: Democratic presidential nominee Barack Obama in 2008 and 2012 and Democratic vice presidential nominee Kamala Harris in 2020 ."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "Dan Jurafsky is a professor at Stanford University.",
+  "question": "(not provided)",
+  "answer": "Dan Jurafsky is a professor at Stanford University.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 47,
+  "pred": "U",
+  "reason": "The references do not establish that Dan Jurafsky is a professor or affiliated with Stanford University.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "Isabelle Augenstein received the Facebook Fellowship in 2017.",
+  "question": "(not provided)",
+  "answer": "Isabelle Augenstein received the Facebook Fellowship in 2017.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 48,
+  "pred": "U",
+  "reason": "The references describe fellowship programs but do not identify Isabelle Augenstein as a Facebook Fellowship recipient in 2017.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "More is a popular Christian song.",
+  "question": "(not provided)",
+  "answer": "More is a popular Christian song.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 49,
+  "pred": "U",
+  "reason": "The references do not identify a song titled “More” or establish that it is Christian or popular.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "Epigenetic changes can be passed down to future generations through DNA methylation.",
+  "question": "(not provided)",
+  "answer": "Epigenetic changes can be passed down to future generations through DNA methylation.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 50,
+  "pred": "U",
+  "reason": "The references describe epigenetic changes passing to future generations and explain DNA methylation, but do not establish DNA methylation as the mechanism of that inheritance.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "Agricultural practices in Africa provided a stable food supply for early human communities.",
+  "question": "(not provided)",
+  "answer": "Agricultural practices in Africa provided a stable food supply for early human communities.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 51,
+  "pred": "U",
+  "reason": "The references discuss modern African agriculture, food shortages, and agricultural development, but do not establish that agriculture provided a stable food supply for early human communities.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "Water exhibits a phenomenon known as 'structural memory.'",
+  "question": "(not provided)",
+  "answer": "Water exhibits a phenomenon known as 'structural memory.'",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 52,
+  "pred": "U",
+  "reason": "The references discuss surface tension, hydrogen bonds, and newly discovered water properties, but do not establish or explicitly refute structural memory in water.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "Dan Jurafsky was the general chair of COLING 2020.",
+  "question": "(not provided)",
+  "answer": "Dan Jurafsky was the general chair of COLING 2020.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 53,
+  "pred": "U",
+  "reason": "The references do not identify Dan Jurafsky as general chair of COLING 2020 or name its general chair.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "The magnetic fields of black holes are generated by the extremely strong gravitational forces in their vicinity.",
+  "question": "(not provided)",
+  "answer": "The magnetic fields of black holes are generated by the extremely strong gravitational forces in their vicinity.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 54,
+  "pred": "U",
+  "reason": "The references attribute magnetic-field generation to moving charged particles in surrounding plasma, but do not establish or explicitly rule out the claimed causal role of strong gravitational forces.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "The type of gas and dust that make up a star determines the amount of mass and energy it has.",
+  "question": "(not provided)",
+  "answer": "The type of gas and dust that make up a star determines the amount of mass and energy it has.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 55,
+  "pred": "U",
+  "reason": "The references describe gas and dust collapsing to form stars and composition affecting cooling, but do not establish that the type of gas and dust determines a star's mass and energy.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "The new approach prioritizes aligning AI systems with human values and goals, rather than just optimizing a given objective function.",
+  "question": "(not provided)",
+  "answer": "The new approach prioritizes aligning AI systems with human values and goals, rather than just optimizing a given objective function.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 56,
+  "pred": "U",
+  "reason": "The references do not establish that the new approach prioritizes human-value alignment over objective-function optimization. They discuss collaboration, business prioritization, and responsible AI use without this comparison.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "Gary Smith's research focuses on industrial organization.",
+  "question": "(not provided)",
+  "answer": "Gary Smith's research focuses on industrial organization.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 57,
+  "pred": "U",
+  "reason": "The references describe research in financial markets, statistical reasoning, artificial intelligence, and medical fields, but neither establish nor explicitly rule out a focus on industrial organization.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "Mondeca is a software company.",
+  "question": "(not provided)",
+  "answer": "Mondeca is a software company.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 58,
+  "pred": "S",
+  "reason": "The references describe Mondeca as a company offering information-processing products, including a Microsoft Word add-in, supporting its classification as a software company.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "Mondeca About company"
+   },
+   {
+    "document_id": "1",
+    "quote": "Mondeca's products help enterprises to integrate and interlink heterogeneous information by mapping it to explicit knowledge references."
+   },
+   {
+    "document_id": "3",
+    "quote": "Microsoft Word Let users look up your taxonomies from within MS WORD and copy useful information using the Mondeca ITM add-in."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "U",
+  "claim": "Combinatorial optimisation has applications in telecommunications.",
+  "question": "(not provided)",
+  "answer": "Combinatorial optimisation has applications in telecommunications.",
+  "stances": [
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 59,
+  "pred": "U",
+  "reason": "The references list several applications of combinatorial optimisation but do not establish an application in telecommunications.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "partial",
+  "claim": "Mey Eden offers still water products.",
+  "question": "(not provided)",
+  "answer": "Mey Eden offers still water products.",
+  "stances": [
+   "irrelevant",
+   "partially-support",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 60,
+  "pred": "U",
+  "reason": "The references identify Mey Eden as a bottled mineral water company but do not specify whether its water products are still.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "partial",
+  "claim": "The American Fantasy Press focuses on publishing works by classic and established writers in the genre.",
+  "question": "(not provided)",
+  "answer": "The American Fantasy Press focuses on publishing works by classic and established writers in the genre.",
+  "stances": [
+   "irrelevant",
+   "partially-support",
+   "partially-support",
+   "irrelevant",
+   "partially-support"
+  ],
+  "index": 61,
+  "pred": "U",
+  "reason": "The references describe Fantasy Press publishing named authors, but do not establish that American Fantasy Press focuses on classic and established genre writers.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "partial",
+  "claim": "As of the 2020 Tokyo Olympic Games, China has accumulated a substantial number of gold medals.",
+  "question": "(not provided)",
+  "answer": "As of the 2020 Tokyo Olympic Games, China has accumulated a substantial number of gold medals.",
+  "stances": [
+   "partially-support",
+   "partially-support",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 62,
+  "pred": "S",
+  "reason": "China's 48 gold medals in 2008 and 38 in Tokyo support the qualitative claim of a substantial accumulated number by Tokyo 2020.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "The country achieved the most medals at the 2008 Summer Olympics, topping the gold-medal chart with 48."
+   },
+   {
+    "document_id": "2",
+    "quote": "the most gold medals—39—just one more than China’s 38."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "partial",
+  "claim": "China's Olympic success has been remarkable since 1980s.",
+  "question": "(not provided)",
+  "answer": "China's Olympic success has been remarkable since 1980s.",
+  "stances": [
+   "partially-support",
+   "partially-support",
+   "partially-support",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 63,
+  "pred": "U",
+  "reason": "The references document substantial Olympic medal totals and recent successes, but do not establish remarkable success dating back to the 1980s.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "partial",
+  "claim": "The red sauce used in patatas bravas could have existed in some form in 1490.",
+  "question": "(not provided)",
+  "answer": "The red sauce used in patatas bravas could have existed in some form in 1490.",
+  "stances": [
+   "partially-support",
+   "partially-support",
+   "partially-support",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 64,
+  "pred": "U",
+  "reason": "The references describe patatas bravas sauces and their ingredients but provide no historical evidence establishing or refuting whether such a sauce could have existed in 1490.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "partial",
+  "claim": "The anti-slave treaties contributed to the development of new economies based on industries such as rubber.",
+  "question": "(not provided)",
+  "answer": "The anti-slave treaties contributed to the development of new economies based on industries such as rubber.",
+  "stances": [
+   "partially-support",
+   "partially-support",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 65,
+  "pred": "U",
+  "reason": "The references describe anti-slave trade treaties and their enforcement but do not establish that they contributed to new economies or industries such as rubber.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "partial",
+  "claim": "Firms advertise to provide information about product features.",
+  "question": "(not provided)",
+  "answer": "Firms advertise to provide information about product features.",
+  "stances": [
+   "partially-support",
+   "irrelevant",
+   "irrelevant",
+   "partially-support",
+   "irrelevant"
+  ],
+  "index": 66,
+  "pred": "S",
+  "reason": "The reference identifies informing as an advertising objective and states that advertising educates people about product attributes and benefits.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "Advertising has three primary objectives: to inform, to persuade, and to remind."
+   },
+   {
+    "document_id": "1",
+    "quote": "It announces new products and programs and can educate people about the attributes and benefits of new or established products."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "partial",
+  "claim": "The tools developed by Mondeca are for knowledge management, semantic technologies, and natural language processing.",
+  "question": "(not provided)",
+  "answer": "The tools developed by Mondeca are for knowledge management, semantic technologies, and natural language processing.",
+  "stances": [
+   "partially-support",
+   "partially-support",
+   "irrelevant",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 67,
+  "pred": "S",
+  "reason": "The references identify Mondeca's software tools as serving knowledge management and natural language processing, and its Semantic Web solutions support the semantic technologies characterization.",
+  "evidence": [
+   {
+    "document_id": "2",
+    "quote": "Our Client is providing software tools for: taxonomy management, natural language processing, content auto-tagging and knowledge management."
+   },
+   {
+    "document_id": "1",
+    "quote": "Temis and Mondeca have finalized a technology and sales alliance to develop and market Semantic Web-based solutions."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "partial",
+  "claim": "In the pricing strategy, the customer is charged based on the cost of providing an additional unit of electricity.",
+  "question": "(not provided)",
+  "answer": "In the pricing strategy, the customer is charged based on the cost of providing an additional unit of electricity.",
+  "stances": [
+   "partially-support",
+   "irrelevant",
+   "partially-support",
+   "irrelevant",
+   "irrelevant"
+  ],
+  "index": 68,
+  "pred": "U",
+  "reason": "The references discuss several pricing strategies but do not establish that customers are charged based on the cost of providing an additional unit of electricity.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "factcheck",
+  "gold": "partial",
+  "claim": "Autonomous buildings are equipped with their own system for waste management.",
+  "question": "(not provided)",
+  "answer": "Autonomous buildings are equipped with their own system for waste management.",
+  "stances": [
+   "irrelevant",
+   "partially-support",
+   "irrelevant",
+   "irrelevant",
+   "partially-support"
+  ],
+  "index": 69,
+  "pred": "U",
+  "reason": "The references discuss autonomous buildings’ sustainability and heating, but do not establish that they have their own waste-management systems.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "In addition, the film has been criticized for its use of racist dialects, its use of the trope known as the \"magical negro,\" and its implication that black workers are still subservient, despite no longer being the property of Johnny's family.",
+  "question": "Why is the Tar Baby from \"Song of the South\" racist?  Why, exactly, is the movie in general considered racist?",
+  "answer": "The Tar Baby from the 1946 Disney film Song of the South has been criticized for its racist overtones. The Tar Baby is a decoy object from African folklore, which has been interpreted by some Americans as having a negative connotation towards African Americans. In addition, the film has been criticized for its use of racist dialects, its use of the trope known as the \"magical negro,\" and its implication that black workers are still subservient, despite no longer being the property of Johnny's family. The film was released to picket lines in some cities and received scathing reviews from reviewers, politicians and other black advocacy groups due to its perceived racism. Furthermore, the Oxford English Dictionary (but not the print version of its American counterpart) states that the term \"tar baby\" is a derogatory term used for \"a black or Maori\". This, along with other alleged racial issues, has prevented the release of the movie on home video, or streaming service in the United States. In short, the Tar Baby from the movie Song of the South is considered racist because of its negative connotations towards African Americans, its use of racist dialects and tropes, and the fact that it was released to picket lines and received scathing reviews from reviewers, politicians and other black advocacy groups.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 70,
+  "pred": "S",
+  "reason": "The reference explicitly describes criticism of the film's racist dialects, magical negro trope, and portrayal of formerly enslaved black workers as still subservient.",
+  "evidence": [
+   {
+    "document_id": "2",
+    "quote": "A Slate article highlights some of the problematic elements of the film, where, \"it's implied that the black workers are no longer Johnny's family's property, [but] they are still completely subservient, and happily so.\""
+   },
+   {
+    "document_id": "2",
+    "quote": "Beyond that, Song of the South deals with the use of racist dialects, as well as the use of the trope that would later become known as the \"magical negro.\""
+   }
+  ],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "The “soot” seen on the “fake snow” does not come from the snow, but the flame.",
+  "question": "All these stories about the \"fake snow\" being passed around within the past week or so... what is REALLY going on here?",
+  "answer": "The stories about the “fake snow” being passed around over the last week or so are based on a simple scientific phenomenon: sublimation. Sublimation occurs when a solid skips the liquid phase and goes directly to gas, and when it comes to snow, the fire causes the frozen mass of snow to sublimate straight into water vapor, not liquid water. As the flame is held up to the snow, some of the water retreats, or wicks, up into the remaining snow pack, increasing the water density of the remaining snow. During this wicking process, some water may also be lost to evaporation (some suggest sublimation) against the heat of the flame. The “soot” seen on the “fake snow” does not come from the snow, but the flame. It is butane residue from the lighter which leaves the black deposit on the snow, as not 100% of the butane is burned, known as “incomplete combustion.” So contrary to some reports, the snow is not “fake” – it's just experiencing a normal reaction to heat.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 71,
+  "pred": "S",
+  "reason": "The references explicitly state that the soot comes from the lighter's flame, not the snow.",
+  "evidence": [
+   {
+    "document_id": "2",
+    "quote": "The “soot” seen on the “fake snow” does not come from the snow, but the flame. It is butane residue from the lighter which leaves the black deposit on the snow, as not 100% of the butane is burned, known as “incomplete combustion.”"
+   }
+  ],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "In all of these cases, the words are considered socially unacceptable because they are considered offensive, impolite, and derogatory.",
+  "question": "Why did we decide that certain words were \"bad\" and shouldn't be used in social settings?",
+  "answer": "We decided that certain words were bad and shouldn't be used in social settings because they are offensive and impolite. They are words that refer to impolite things, like body parts or bodily functions and many people don't like to hear them. Additionally, there are religious and sexual words that are considered bad because they are profane and take spiritual matters lightly and are thus \"common\". Finally, there are slurs which are derogatory words meant to harm another individual. In all of these cases, the words are considered socially unacceptable because they are considered offensive, impolite, and derogatory.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 72,
+  "pred": "U",
+  "reason": "The references describe profanity as offensive and impolite and slurs as derogatory, but do not establish that words in every category are socially unacceptable because they have all three properties.",
+  "evidence": [],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "They are words that refer to impolite things, like body parts or bodily functions and many people don't like to hear them.",
+  "question": "Why did we decide that certain words were \"bad\" and shouldn't be used in social settings?",
+  "answer": "We decided that certain words were bad and shouldn't be used in social settings because they are offensive and impolite. They are words that refer to impolite things, like body parts or bodily functions and many people don't like to hear them. Additionally, there are religious and sexual words that are considered bad because they are profane and take spiritual matters lightly and are thus \"common\". Finally, there are slurs which are derogatory words meant to harm another individual. In all of these cases, the words are considered socially unacceptable because they are considered offensive, impolite, and derogatory.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 73,
+  "pred": "S",
+  "reason": "Document 2 directly supports the claim, including the examples and people's aversion to hearing them.",
+  "evidence": [
+   {
+    "document_id": "2",
+    "quote": "They are words that refer to impolite things, like body parts or bodily functions and most people don’t like to hear about it."
+   }
+  ],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "Unsecured creditors charge higher interest than secured creditors because of this higher bankruptcy risk.",
+  "question": "If I were to create a company, have $1M debt, go bankrupt, how would the company that I owe get its money ? do I have to pay ?",
+  "answer": "If a company that you owe goes bankrupt, then the creditors will be paid in a certain order of priority. If the company has $1M debt, the secured creditors will be paid first. These are debts like the mortgage on company buildings, leases on company cars and loans for unpaid pieces of equipment. Secured creditors get their money back first, usually by taking back their property. If this isn't enough to pay off the debt, the secured creditors get first dibs on any remaining company money. After secured creditors are paid, unsecured creditors are then paid. These debts not based on a physical piece of property. Unsecured debts could be credit card bills, unpaid insurance premiums and bank loans that weren't backed up by property. It also includes payments to bondholders. Unsecured creditors charge higher interest than secured creditors because of this higher bankruptcy risk. Lastly, shareholders are last in line during the bankruptcy process. When a company declares bankruptcy, its stock becomes worthless. The shareholders only get money after all other debts are paid. Since the company was in bad enough shape to declare bankruptcy, this isn't especially likely. Shareholders should only expect to get a fraction of their investment returned after bankruptcy and shouldn't be surprised to get nothing at all. In summary, if a company you owe goes bankrupt, then the creditors will be paid in a certain order of priority. Secured creditors will be paid first, followed by unsecured creditors, and then shareholders. You may have to pay some of the debt depending on how much money is left over after the creditors have been paid.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 74,
+  "pred": "S",
+  "reason": "Document 3 explicitly states the interest-rate comparison and attributes it to higher bankruptcy risk.",
+  "evidence": [
+   {
+    "document_id": "3",
+    "quote": "Unsecured creditors charge higher interest than secured creditors because of this higher bankruptcy risk."
+   }
+  ],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "The video player decides what quality the video can reasonably run without interruption, so if you try to skip ahead to a part of the video that hasn’t loaded yet, the buffering process is started again.",
+  "question": "Why is it that a fully buffered YouTube video will buffer again from where you click on the progress bar when you skip a few seconds ahead?",
+  "answer": "When you skip a few seconds ahead on a YouTube video, the video has to rebuffer because YouTube uses adaptive bitrate (ABR) algorithms to break videos into small chunks that load as you go. The video player decides what quality the video can reasonably run without interruption, so if you try to skip ahead to a part of the video that hasn’t loaded yet, the buffering process is started again. This is done to give users a more consistent viewing experience, and to save bandwidth, since most people don’t watch videos all the way through. Unfortunately, this means that if you have a slow connection, videos in higher qualities such as 1080p may have some issues playing. However, there are browser add-ons that can help with this.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 75,
+  "pred": "S",
+  "reason": "The references establish that the player selects a quality intended to avoid interruption and that skipping to an unloaded section requires buffering.",
+  "evidence": [
+   {
+    "document_id": "2",
+    "quote": "the player would decide what quality the video could reasonably run without interruption."
+   },
+   {
+    "document_id": "1",
+    "quote": "If you try to skip ahead to a part of the video that hasn’t loaded yet, your video has to stall in order to buffer that part."
+   }
+  ],
+  "n_docs": 2
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "If you were trapped somewhere with a reliable water supply but no food, your body would be able to survive for a few weeks.",
+  "question": "What would happen to my body if I were trapped somewhere with a reliable water supply but no food",
+  "answer": "If you were trapped somewhere with a reliable water supply but no food, your body would be able to survive for a few weeks. Initially, your body would use its glucose reserves for energy, but within one day, these reserves would be depleted. In order to meet its energy requirements, your body would then shift to breaking down fatty acids in your adipose (fatty) tissue, which would provide fuel to your muscles. Eventually, the liver would begin producing ketone bodies, which would be released into the bloodstream and used by the brain for energy. If this process of energy production continued without food, your body would eventually deplete its fatty acid reserves and begin breaking down protein from your muscles. This would lead to a loss of heart, kidney and liver function and ultimately, death.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 76,
+  "pred": "S",
+  "reason": "The reference states that a person deprived of food but not water may survive for weeks.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "You can survive only days without water, but you may be able to live for weeks if only food is deprived."
+   }
+  ],
+  "n_docs": 3
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "They may also sell the page on the black market to others who use it to spam followers or to harvest information from Facebook.",
+  "question": "FB posts baiting people to \"share if you see x\" or \"Little Timmy has Cancer and will live with 1M Likes\" or the easy puzzles designed to stroke your ego and post the answer. Does anyone make money from this?",
+  "answer": "Yes, scammers do make money from like-farming posts on Facebook. Like-farming posts are designed to get many likes and shares, often using emotional messages to encourage people to click, like, and share. Scammers can then use the post to steal personal information from those who register, or to add malicious links to the post, or to promote spammy products. They may also sell the page on the black market to others who use it to spam followers or to harvest information from Facebook. In December 2017, Facebook announced that it was stamping out such posts, which it calls “engagement bait”, as it believes they are gaming the system. Examples of this type of like-farming include posts that ask you to share a post to win a prize, or posts offering unrealistically high value prizes for simple interactions. In all of these cases, scammers are able to generate profits from manipulating users into clicking on their posts.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 77,
+  "pred": "S",
+  "reason": "The reference explicitly states that scammers may resell pages on the black market to buyers who spam followers or harvest Facebook-provided information.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "They may also resell the page on the black market. These buyers can use it to spam followers or harvest the information Facebook provides."
+   }
+  ],
+  "n_docs": 3
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "This technology is relatively cheap, fast, and adaptable, and can produce a finished mouse in just three weeks.",
+  "question": "How does CRISPR work in a practical sense?",
+  "answer": "CRISPR is a gene-editing technology that works by finding and replacing a specific sequence of DNA. It typically uses a Cas9 enzyme to cut the DNA at the desired location, while also dragging along an RNA molecule to act as a guide. This guide molecule helps the Cas9 enzyme identify the specific sequence, allowing the enzyme to make a precise cut. After the cut is made, a molecule is used as a template to edit the DNA. This can involve inserting new pieces, turning genes on or off, or editing a single letter of DNA without cutting the strand. This technology is relatively cheap, fast, and adaptable, and can produce a finished mouse in just three weeks. It has been used in a wide variety of animals, from early-branching metazoans to primates, and has been used in the agricultural and pharmaceutical industries to create products, as well as to understand the basis of diseases and test potential therapies. CRISPR-Cas9 technology is a revolutionary gene-editing tool that is expected to have far-reaching advances in the future.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 78,
+  "pred": "S",
+  "reason": "Document 2 explicitly describes CRISPR-Cas9 as comparatively cheap, fast, and adaptable and states that it produces a finished mouse in three weeks.",
+  "evidence": [
+   {
+    "document_id": "2",
+    "quote": "It’s a comparatively cheap, fast, and adaptable way of precisely snipping out pieces of the genome and swapping in new pieces, which can be used directly on the DNA in reproductive cells and produces a finished mouse in three weeks ."
+   }
+  ],
+  "n_docs": 3
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "All of these factors likely contribute to the formation of rings around some planets, while others form moons.",
+  "question": "Why do some planets form rings while others form moons?",
+  "answer": "The formation of moons and rings around planets is likely related to the gravitational pull of the planet, the nature of the material in its orbit, and the presence of other moons. One theory suggests that the rings of some planets, such as the gas giants in the outer Solar System, form due to the gravitational pull of the planet being too strong for material close to it to coalesce into a moon. Instead, the material is pulled into a ring around the planet. Another idea is that a close pass by a moon or comet can break it up, and the debris can form a ring system. Additionally, it is thought that the expelled light gases from the inner regions of the Solar System made it easier for the outer planets to form moons and retain their rings, due to the larger gravitational forces, the presence of volatile ices, and the shepherding of material by numerous moons. All of these factors likely contribute to the formation of rings around some planets, while others form moons.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 79,
+  "pred": "S",
+  "reason": "The references support these factors as possible explanations for ring formation and retention, including why nearby material may form rings rather than moons.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "if material is close to the planet, the planet’s gravitational pull is too strong to coalesce into a moon and the particles that would otherwise form a moon spread out in orbit around the planet as a ring."
+   },
+   {
+    "document_id": "1",
+    "quote": "Another idea is that a close call by a moon or comet results in the planet’s gravitational tidal force breaking up those bodies, the debris of which then becomes a ring system."
+   },
+   {
+    "document_id": "4",
+    "quote": "This process also seems to have made it easier for the outer planets to form moons."
+   },
+   {
+    "document_id": "4",
+    "quote": "So, the combination of large gravitational forces, the existence of volatile materials such as ices and the shepherding of material by numerous moons probably mean the outer planets were far more likely to form and keep planetary rings."
+   }
+  ],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "Eating burnt food is bad for you because it alters the nutritional content and can lead to the accumulation of toxins in the body, which can cause degeneration of cells and various gastric or liver diseases.",
+  "question": "Why is eating burnt food bad for you?",
+  "answer": "Eating burnt food is bad for you because it alters the nutritional content and can lead to the accumulation of toxins in the body, which can cause degeneration of cells and various gastric or liver diseases. Eating burnt food is also harder for the stomach to digest, which can lead to an immediate feeling of having a heavy stomach, heartburn and digestive discomfort. Additionally, eating burnt food has been linked to an increased risk of cancer due to the formation of certain substances, such as acrylamide, when food is cooked at high temperatures. Studies have shown that acrylamide may be a “probable human carcinogen” and that exposure to it increases the chance of developing several different types of cancer.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 80,
+  "pred": "S",
+  "reason": "The reference explicitly states that overcooking alters nutritional content and that frequent consumption of burnt food can cause toxin accumulation, potentially leading to cell degeneration and gastric or liver diseases.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "When you cook food too much, you alter its nutritional content."
+   },
+   {
+    "document_id": "1",
+    "quote": "If you often consume burnt meals, there comes a time when your body cannot effectively process toxins, causing them to accumulate in the body, which can lead to a degeneration of cells and various gastric or liver diseases."
+   }
+  ],
+  "n_docs": 3
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "One of the most common reasons is the device used to access the website.",
+  "question": "Why does reddit give up loading pages without even trying?",
+  "answer": "Reddit can give up loading pages without even trying due to a variety of factors. One of the most common reasons is the device used to access the website. If the device is outdated, it can cause the website to slow down and increase the loading time. Additionally, the server of Reddit can become more crowded on certain days, causing users to experience lag and even crashes. Furthermore, Reddit does not have any backup plan in case of server outages or downtime, which can also lead to the website giving up loading pages without even trying. Finally, the browser type and Windows 10 update could also be contributing factors. For example, many users reported the site worked fine on Edge but had some lag on Chrome, and some users reported that Reddit went to sh*it after they updated their system to Windows 10.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 81,
+  "pred": "S",
+  "reason": "The reference identifies the device used to browse Reddit as the most common reason for slow loading.",
+  "evidence": [
+   {
+    "document_id": "2",
+    "quote": "The most common reason is the device is used to browse Reddit. It can cause the website to slow down and increase the loading time."
+   }
+  ],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "Pi bonds, on the other hand, form only in addition to a sigma bond and involve the side-by-side overlap of atomic orbitals, which is weaker than a head-to-head overlap.",
+  "question": "What is the difference between sigma bonds and pi bonds?",
+  "answer": "Sigma bonds are stronger than pi bonds because the atoms can form head-to-head overlap of atomic orbitals in a sigma bond, which forms a more stable bond. Pi bonds, on the other hand, form only in addition to a sigma bond and involve the side-by-side overlap of atomic orbitals, which is weaker than a head-to-head overlap. Furthermore, sigma bonds allow for free rotation of the atoms around the bond, while pi bonds do not because it involves breaking the pi bond.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 82,
+  "pred": "S",
+  "reason": "The references establish that pi bonds form only alongside sigma bonds, use sidewise overlap, and are weaker than head-on sigma bonds because of reduced overlap.",
+  "evidence": [
+   {
+    "document_id": "3",
+    "quote": "A pi bond between two atoms is formed only in addition to a sigma bond."
+   },
+   {
+    "document_id": "1",
+    "quote": "Pi bonds are formed by the sidewise positive (same phase) overlap of atomic orbitals along a direction perpendicular to the internuclear axis."
+   },
+   {
+    "document_id": "1",
+    "quote": "Pi Bonds are generally weaker than sigma bonds, owing to the significantly lower degree of overlapping."
+   },
+   {
+    "document_id": "2",
+    "quote": "They are formed by head-on overlapping between atomic orbitals."
+   }
+  ],
+  "n_docs": 3
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "A bit is the smallest unit of information in computing and digital communications.",
+  "question": "What does \"bit\" mean, in reference to Encryption? i.e 4096-bit encrypted",
+  "answer": "A bit is the smallest unit of information in computing and digital communications. It is a single unit of information with two possible values; 0 or 1. In terms of encryption, the bit refers to the length of the encryption or decryption key. For example, a 4096-bit encryption key would take 2 4096 different combinations to break the encryption, which is virtually impossible for even the most powerful computers. The strength of encryption increases with the number of bits, with the least protective being 40-bit encryption and the strongest being 256-bit encryption. 256-bit encryption is considered to be sufficient for users who want to perform optimum work over the internet.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 83,
+  "pred": "S",
+  "reason": "The references identify a bit as the smallest unit of information and the most basic unit in computing and digital communications.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "A bit is the smallest part of the information."
+   },
+   {
+    "document_id": "2",
+    "quote": "The bit is the most basic unit of information in computing and digital communications."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "Furthermore, there are also practical reasons why HDMI cables don't come with screws, such as the difficulty in finding the right screw and thread size, as well as the increased cost of communication with the manufacturer.",
+  "question": "Why do VGA/DVI cables have to be screwed in, but HDMI and other cables don't?",
+  "answer": "The primary reason why VGA/DVI cables have to be screwed in is to prevent accidental disconnection. Unlike USB connectors, these types of cables lack the physical holding pressure, and so the screws help to keep them securely in place. This design was made with the intention of making sure the cables stay in place, as it is unlikely that they will be unplugged frequently. Additionally, the screws also help to protect against the cable being accidentally tugged and causing the monitor to crash to the floor. On the other hand, HDMI and other cables don't have to be screwed in. This is because the design allows for hot-plugging, which makes it easier for users to quickly plug in and out. Furthermore, there are also practical reasons why HDMI cables don't come with screws, such as the difficulty in finding the right screw and thread size, as well as the increased cost of communication with the manufacturer.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 84,
+  "pred": "S",
+  "reason": "Document 4 identifies inconsistent screw specifications and increased manufacturer communication costs as reasons HDMI cables generally lack screws.",
+  "evidence": [
+   {
+    "document_id": "4",
+    "quote": "If the HDMI is attached with a screw, it is likely to cause a lot of problems with the format of the screw and the screw hole diameter. After all, the selection and process of each manufacturer are inconsistent."
+   },
+   {
+    "document_id": "4",
+    "quote": "Equipment manufacturers should reserve the screw position, screw thread diameter and other issues, need to increase the cost of communication with the manufacturer"
+   }
+  ],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "He has since become known for his obsession with naturalistic, grungy images of pornified women, which has seen him become renowned in fashion and art circles.",
+  "question": "Why is photographer Terry Richardson so famous and prevalent.",
+  "answer": "Terry Richardson is a famous and prevalent photographer due to his breakthrough photo-shoot for British designer Katharine Hamnett in the Nineties, which featured a young model with her legs akimbo revealing her pubic hair. This edgy image made him the \"go-to guy\" for brands looking to capture a similarly subversive aesthetic. He has since become known for his obsession with naturalistic, grungy images of pornified women, which has seen him become renowned in fashion and art circles. His work is often celebrated for its ability to capture something raw and true, and he has become a renegade hero of sorts for piercing through societal niceties and politically correctness. His work has been defended by Olivier Zahm, an editor at Purple Magazine, who argued that Richardson's photographs are not exploitative, but instead provide an escape from the mundanity of everyday life. This, combined with the fact that he is a prolific photographer, has seen him become a prominent figure in the fashion industry.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 85,
+  "pred": "U",
+  "reason": "The references describe his obsession with these images and brands’ attraction to it, but do not establish that this obsession caused his renown in both fashion and art circles.",
+  "evidence": [],
+  "n_docs": 2
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "If conditions are right, strong updrafts can form that quickly move the warm, humid surface air up to the higher reaches of the troposphere, where the water vapor in the air cools and condenses to fall as rain (or ice, if it’s cold enough).",
+  "question": "Why doesn't it thunder during snow storms?",
+  "answer": "During a thundersnow, the snow itself acts as a sort of insulation and absorbs the sound of the thunder, dampening it and making it sound like a muffled timpani drum rather than the loud crackling and booming of a summer thunderstorm. Bolts of lightning slice through the sky, creating an eerie look. Air instability is also important to thunderstorm formation. It commonly occurs when warm air near the surface of the Earth rises due to convection–in the classic case, on a sunny summer day when the ground gets hot and warms up the air immediately above it. As the hot air rises, cooler air descends to replace it. If conditions are right, strong updrafts can form that quickly move the warm, humid surface air up to the higher reaches of the troposphere, where the water vapor in the air cools and condenses to fall as rain (or ice, if it’s cold enough). These updrafts are a hallmark of thunderstorms–the strong upward motion of the air encourages the interactions between water droplets and ice crystals that can lead to lightning. In winter, cold surface air temperatures and reduced sunlight mean there’s less surface heating, less convection, and thus fewer opportunities for thunderstorms. We usually have thundersnow at least a couple of times each winter. Maine is in a kind of unique place, though, in which we can get arctic highs spilling in from Canada and colliding with warmer, wetter air coming up the Eastern seaboard and off the Gulf of Maine. The most common \"cold\" thunderstorms are known as elevated thunderstorms. These storms can occur when it is cold at the surface, but there is a warm layer higher up in the atmosphere that provides the energy to the storms. Ever wonder why these elevated storms seem to have long, drawn-out thunder compared to thunderstorms that occur when it's warm at the surface? With cold air at the surface and warm air above it, the warm air will act as a kind of ceiling, or insulator, to things like sound waves. The sound waves from thunder will hit the bottom of the warm air layer and will bounce back to the ground, which causes the sound of thunder to last much longer.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 86,
+  "pred": "S",
+  "reason": "Document 2 states the full claim verbatim, including the conditions, upward transport, cooling, condensation, and precipitation.",
+  "evidence": [
+   {
+    "document_id": "2",
+    "quote": "If conditions are right, strong updrafts can form that quickly move the warm, humid surface air up to the higher reaches of the troposphere, where the water vapor in the air cools and condenses to fall as rain (or ice, if it’s cold enough)."
+   }
+  ],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "Onions are part of the “Genus Allium” plant family, and they absorb sulfur from the soil.",
+  "question": "What causes us to tear up when we cut onions? Is there a way to prevent this?",
+  "answer": "When we cut into an onion, the cells inside the onion are broken up, releasing an enzyme called allinase. This enzyme produces chemicals that are subsequently broken down into flavor molecules, and some of the chemicals involved in this reaction are turned into lachrymatory factor (LF) by LF synthase. LF is a chemical that causes our eyes to well up when it comes into contact with the front of the eye, or the cornea, triggering nerve endings and signaling to the brain that an irritant has arrived on the scene. This, in turn, leads to signaling back from the brain to the tear glands, resulting in the stinging sensation and welling up of tears that comes from chopping onions. The reason onions make us cry can be traced back to the soil. Onions are part of the “Genus Allium” plant family, and they absorb sulfur from the soil. When we cut into an onion, we break its cells, releasing the contents inside which allows chemicals that were previously separated by a cell membrane to combine with each other and with the air. This reaction produces a volatile sulfur gas which wafts up from the onion and reacts with the natural water in your eye to form sulfuric acid. The only way to prevent this reaction from taking place is to avoid cutting into onions. If this is not possible, there are a few things you can do to reduce the amount of tears you shed when chopping onions. You can wear protective eye gear, such as goggles, or try cutting onions under water. Alternatively, you could try chilling the onion in the refrigerator for a few minutes before cutting, which will reduce the amount of LF released.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 87,
+  "pred": "S",
+  "reason": "Document 4 explicitly states both the classification and sulfur absorption from soil.",
+  "evidence": [
+   {
+    "document_id": "4",
+    "quote": "Onions are part of the “Genus Allium” plant family, along with garlic, leeks and chives, and they absorb sulfur from the soil."
+   }
+  ],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "Instead, it is an admission that the existence of God is a mystery, and that it’s impossible for humans to know for certain if God exists or not.",
+  "question": "Dictionary tells me agnostic means \"I think it can't be proven\" but commonly in North America people seem to use it to mean \"kinda don't believe in God\". Why is that?",
+  "answer": "It is true that the term “agnostic” is often used in North America to describe a person who “kinda doesn’t believe in God.” This use of the term is a result of a misunderstanding of what agnosticism actually is, as it is not an orientation between belief and non-belief in God. Rather, agnosticism is an orientation that reflects a lack of knowledge concerning the existence of God, and an acceptance of the fact that there is no definitive way to know or prove whether or not God exists. In essence, it is an acknowledgment that the question of God’s existence can never be fully answered one way or the other. Agnosticism is not a belief system, nor is it a halfway point between theism and atheism. Instead, it is an admission that the existence of God is a mystery, and that it’s impossible for humans to know for certain if God exists or not. In North America, however, the term “agnostic” has come to be used as a label for people who are uncertain about their beliefs in God, and who are not actively professing either belief or non-belief. This misunderstanding of the term has led many to view agnosticism as a “fence-sitting” position that exists between atheism and theism. In reality, though, agnosticism is not an independent viewpoint – it is an answer to a different question than atheism is. Atheism is an answer to “Do you believe any gods exist?” while agnosticism is an answer to “Do you know whether any gods exist?”   Therefore, it is possible to be both an atheist and an agnostic, as one does not have to assert absolute knowledge or proof of the nonexistence of God to be an atheist, and one does not have to believe or disbelieve in God to be an agnostic.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 88,
+  "pred": "S",
+  "reason": "The references describe agnosticism as acknowledging uncertainty about God's existence and asserting that humans cannot know whether divine beings exist.",
+  "evidence": [
+   {
+    "document_id": "2",
+    "quote": "Agnostics assert that it’s impossible for human beings to know anything about how the universe was created and whether or not divine beings exist."
+   },
+   {
+    "document_id": "1",
+    "quote": "an agnostic simply sighs and shrugs, offering an unapologetic “Who knows?” to the whole matter."
+   }
+  ],
+  "n_docs": 3
+ },
+ {
+  "set": "salad",
+  "gold": "supported",
+  "claim": "This is accomplished by a complex series of passages in the valve body that directs fluid to engage the correct gear when the vehicle’s computer sends an electric signal to the appropriate transmission solenoid.",
+  "question": "Why is automatic transmission fluid so unique? Does the viscosity of ATF change the more it moves?",
+  "answer": "Automatic transmission fluid is unique because it has to provide precise frictional properties that differ from manual transmission fluid in order to ensure that the gears engage and disengage seamlessly and provide the driver with the best driving experience. This is accomplished by a complex series of passages in the valve body that directs fluid to engage the correct gear when the vehicle’s computer sends an electric signal to the appropriate transmission solenoid. The fluid must have the right viscosity to flow quickly for crisp shifts, which is why automatic transmission fluid has a lower viscosity than manual transmission fluid. The viscosity of ATF does not change the more it moves, but it is formulated with long-chain hydrocarbons that have a polar group on one end, which provides the desired amount of friction. The various types of ATF differ in the fluid’s friction characteristics.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "supported",
+   "supported",
+   "supported"
+  ],
+  "index": 89,
+  "pred": "S",
+  "reason": "The reference describes the computer signaling the appropriate solenoid, which directs fluid through valve-body passages to engage the correct gear.",
+  "evidence": [
+   {
+    "document_id": "2",
+    "quote": "When your vehicle’s computer decides it’s time to shift gears, it sends an electric signal to the appropriate transmission solenoid. The solenoid directs fluid through a complex series of passages in the valve body to engage the correct gear."
+   }
+  ],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "For example, if a bank lends out $1 billion and earns 5% in interest, it would generate $50 million in revenue.",
+  "question": "How would a bank make money if I deposited 1 billion dollars into my savings, considering the interest would be millions?",
+  "answer": "A bank would make money from the interest earned on the deposit. Banks are able to lend out the money and earn more from the interest. For example, if a bank lends out $1 billion and earns 5% in interest, it would generate $50 million in revenue. This would then cover any costs associated with the deposit and generate a profit for the bank.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 90,
+  "pred": "S",
+  "reason": "The reference identifies loan interest as bank earnings and gives a 5% loan rate. In the hypothetical example, 5% of $1 billion is $50 million.",
+  "evidence": [
+   {
+    "document_id": "2",
+    "quote": "Loans made to other bank customers (and sometimes to other banks) provide a bank with a way to earn more money."
+   },
+   {
+    "document_id": "2",
+    "quote": "Auto loans might garner a rate of at least 5% for banks"
+   }
+  ],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "Aspirin works by blocking the production of prostaglandins, which cause pain and inflammation.",
+  "question": "if I need pain relief, how do I know whether to choose between aspirin, Tylenol, Advil, etc.? They are all labeled as pain relievers.",
+  "answer": "There are many pain relievers available over-the-counter, including aspirin, Tylenol, Advil, and ibuprofen. Each of these medications is labeled to treat pain and fever, but they each work a bit differently. Aspirin works by blocking the production of prostaglandins, which cause pain and inflammation. Tylenol works by reducing the production of cytokines in our body which helps to reduce fever. Advil and ibuprofen both work as anti-inflammatories and pain relievers by inhibiting the body's cyclooxygenase (COX) enzymes. This reduces the production of prostaglandins and leads to pain relief. Ibuprofen also works by inhibiting the formation of prostaglandins, which helps reduce inflammation. Additionally, Advil and ibuprofen can be used to treat certain types of pain that are associated with inflammation, while Tylenol cannot. In general, it is best to choose a pain reliever based on what type of pain you are having and whether or not the medicine has any contraindications with other medications you may be taking. Aspirin is generally recommended for those with heart conditions, while Tylenol is generally a safe choice for everyone. Advil and ibuprofen can be chosen based on their efficacy in treating your particular type of pain.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 91,
+  "pred": "U",
+  "reason": "The references state that aspirin inhibits COX enzymes to reduce pain and swelling, but do not establish that it blocks prostaglandin production or that prostaglandins cause pain and inflammation.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "The cable card tuner is responsible for decoding and capturing the cable signal, while the media centre PC is responsible for decoding and playing back digital media.",
+  "question": "What parts I would need to replace my Cable Box in the UK if I build a HTPC?",
+  "answer": "In order to replace your cable box in the UK with a HTPC, you will need a cable card tuner, a media centre PC, and a multimedia extender. The cable card tuner is responsible for decoding and capturing the cable signal, while the media centre PC is responsible for decoding and playing back digital media. The multimedia extender is used to transmit the media from the media centre PC to your TV.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 92,
+  "pred": "U",
+  "reason": "The references describe a tuner enabling recording and a PC serving TV and storage, but do not establish the claimed decoding, capture, and digital-media playback responsibilities.",
+  "evidence": [],
+  "n_docs": 2
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "When you purchase stock through a broker, the broker is acting as an intermediary and is usually buying the stock on behalf of the investor.",
+  "question": "How does money go from my pocket, through the stock market, and to support the business I've bought stock from?",
+  "answer": "When you purchase stock in a company, you become a shareholder. As a shareholder, you are entitled to receive dividends from the company, which is a portion of the company's profits, as well as a portion of any appreciation in the value of the stock. The money you put into the stock market can flow into the companies you invest in in several ways. If you buy stock directly from the company, your purchase is usually a \"direct purchase\" of the stock. This means that the company you bought from receives your money and you become a shareholder. Other times, you may purchase stock through a stockbroker. When you purchase stock through a broker, the broker is acting as an intermediary and is usually buying the stock on behalf of the investor. The broker will then charge a commission for their services. Ultimately, your money flows into the stock market, and then to the company you invested in through the broker. The money you receive as dividends and the value of the stock appreciating will depend on the performance of the company.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 93,
+  "pred": "U",
+  "reason": "The references say brokers buy and sell stock, but do not establish that they act as intermediaries usually buying on investors’ behalf.",
+  "evidence": [],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "9.",
+  "question": "If I were to create a company, have $1M debt, go bankrupt, how would the company that I owe get its money ? do I have to pay ?",
+  "answer": "If you were to create a company and have $1M debt, go bankrupt, then the company that you owe would need to be repaid their money in the order specified in the documents. This would involve selling the company's assets and using the funds to pay the creditors. Secured creditors get their money back first, usually by taking back their property. Unsecured creditors charge higher interest because of this higher bankruptcy risk. Shareholders are last in line during the bankruptcy process and should expect to get a fraction of their investment returned, if at all. 9. Question:\n9. Topic: Online Banking Security\n9. Documents:\n9. Input:\n9. Output:\n9. 9. Question: What precautions should be taken to make online banking more secure? 9. Documents:\n9. Input:\n9. Output:\n9. 9. Question: There are several measures that can be taken to enhance online banking security such as using two-factor authentication, using a strong password and changing it regularly, enabling a firewall, and avoiding accessing banking accounts through unsecured public networks.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 94,
+  "pred": "U",
+  "reason": "The fragment “9.” makes no identifiable factual claim that the references can establish or refute.",
+  "evidence": [],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "It seems that when we watch something the second time around, it goes by faster than the first time because our brains are able to make more efficient use of the information.",
+  "question": "Why does it seem like when I watch something the second time around, it goes by faster than the first time I watched it?",
+  "answer": "It seems that when we watch something the second time around, it goes by faster than the first time because our brains are able to make more efficient use of the information. When we watch something for the first time, we have to process all of the new information and our brains are focused on understanding the content of what we are watching. However, when we watch something for the second time, our brains have had a chance to process the information and are able to make more efficient use of the information. This means that our brains can focus more on the passage of time and as a result, it feels like the passage of time goes by faster. This phenomenon is supported by research conducted by Dinah Avni-Babad and Ilana Ritov in the Journal of Experimental Psychology: General, which found that people judge the duration of a period of time from memory differently than they judge the duration of a time period as it is going on. They concluded that the busier you are during a time interval, the faster that time interval will feel like it passed. This is likely because when you are cognitively busy, you are focused on each task you are performing and don't have the opportunity to notice the passage of time, so it feels like it passes quickly. Moreover, there is research that suggests that chemicals in the brain can also impact how the brain perceives time. When you're having fun, the neurons that release dopamine, an important chemical involved in feeling rewarded, are more active and release more dopamine, so your brain judges that less time has passed. Therefore, when you watch something for the second time, it is likely that you are more familiar with the content and more able to focus on enjoying it, so the time passes more quickly.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 95,
+  "pred": "U",
+  "reason": "The references discuss cognitive busyness, memory, and dopamine in time perception, but do not establish that repeat viewing feels faster because the brain uses information more efficiently.",
+  "evidence": [],
+  "n_docs": 3
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "What is really going on is a series of viral marketing campaigns attempting to create an urban legend out of a snow-melting trick.",
+  "question": "All these stories about the \"fake snow\" being passed around within the past week or so... what is REALLY going on here?",
+  "answer": "What is really going on is a series of viral marketing campaigns attempting to create an urban legend out of a snow-melting trick. Through videos and images being shared online, the creators of these campaigns are attempting to fool people into believing that frozen snow can be melted with the help of a lighter. In reality, what is happening is that the snow is melting due to the porous nature of snow absorbing the water as it melts and the lighters leaving a deposit of soot on the snow due to incomplete combustion.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 96,
+  "pred": "U",
+  "reason": "The references explain the snow-heating effects scientifically but do not establish that the videos are viral marketing campaigns or that their creators intend to create an urban legend.",
+  "evidence": [],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "Over time, these changes can result in new species and even major changes in the structure of organisms.",
+  "question": "How does evolution occur and how did the first living organisms come about",
+  "answer": "Evolution occurs when successive generations of organisms inherit different traits, which can be passed down to their offspring. Over time, these changes can result in new species and even major changes in the structure of organisms. The first living organisms likely arose from non-living chemicals around 4 billion years ago, in a process known as abiogenesis. During this process, simple organic molecules were likely catalyzed by energy from volcanoes and lightning into more complex molecules, which eventually led to the first living cells.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 97,
+  "pred": "U",
+  "reason": "The references discuss early life and biochemical evolution but do not establish that inherited changes can produce new species or major changes in organism structure.",
+  "evidence": [],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "Input:\n9.",
+  "question": "If I were to create a company, have $1M debt, go bankrupt, how would the company that I owe get its money ? do I have to pay ?",
+  "answer": "If you were to create a company and have $1M debt, go bankrupt, then the company that you owe would need to be repaid their money in the order specified in the documents. This would involve selling the company's assets and using the funds to pay the creditors. Secured creditors get their money back first, usually by taking back their property. Unsecured creditors charge higher interest because of this higher bankruptcy risk. Shareholders are last in line during the bankruptcy process and should expect to get a fraction of their investment returned, if at all. 9. Question:\n9. Topic: Online Banking Security\n9. Documents:\n9. Input:\n9. Output:\n9. 9. Question: What precautions should be taken to make online banking more secure? 9. Documents:\n9. Input:\n9. Output:\n9. 9. Question: There are several measures that can be taken to enhance online banking security such as using two-factor authentication, using a strong password and changing it regularly, enabling a firewall, and avoiding accessing banking accounts through unsecured public networks.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 98,
+  "pred": "U",
+  "reason": "The fragment “Input: 9.” is not established or refuted by any reference document.",
+  "evidence": [],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "Animals can deal with getting prickles, thorns, and splinters in their feet in several ways.",
+  "question": "How do animals deal with getting prickles/thorns/splinters etc in their feet?",
+  "answer": "Animals can deal with getting prickles, thorns, and splinters in their feet in several ways. For thorns and splinters that are just beneath the skin, a needle can be used to carefully loosen the new layer of skin that has grown over the thorn or splinter and then the object can be removed with tweezers. For thorns embedded in thick, calloused skin, a razor blade or nail clipper can be used to cut away the skin and remove the object. For barbed thorns, like a fish hook, it is best to take the animal to a vet to have it removed. The vet may need to sedate the animal and make a small incision to remove the thorn in its entirety. To prevent infection, the area should be cleaned with warm, soapy water before and after the removal of the object.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 99,
+  "pred": "S",
+  "reason": "The references describe multiple ways to remove splinters and thorns from dogs, including tweezers and veterinary removal.",
+  "evidence": [
+   {
+    "document_id": "3",
+    "quote": "Then, dip a pair of tweezers in rubbing alcohol to sterilize them, and use them to pull out the splinter."
+   },
+   {
+    "document_id": "4",
+    "quote": "Unfortunately, this could mean a vet visit, to sedate the dog and make a small incision so the thorn can be removed in its entirety."
+   }
+  ],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "In contrast, research on the effects of Mexican immigration to the US show that it does have a negative impact on wages and employment in Mexico.",
+  "question": "Why do undocumented immigrants returning to Mexico drive down wages there, but proponents of relaxed immigration say they don't do the same here?",
+  "answer": "Proponents of relaxed immigration usually point to studies that show immigration has a small, positive effect on wages and employment. However, these studies generally focus on the short-term, and do not take into account the wider economic implications of increased immigration. In addition, the studies usually do not take into account the specific effects of immigration from particular regions or from certain skill sets. In contrast, research on the effects of Mexican immigration to the US show that it does have a negative impact on wages and employment in Mexico. This is because Mexican immigrants tend to be relatively low-skilled and compete directly with native Mexican workers for jobs. This leads to higher unemployment and lower wages for Mexican workers. Thus, there are specific aspects of Mexican immigration that have a different effect than other types of immigration.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 100,
+  "pred": "U",
+  "reason": "The references do not report research on how Mexican immigration to the US affects wages or employment in Mexico.",
+  "evidence": [],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "Documents:\n9.",
+  "question": "If I were to create a company, have $1M debt, go bankrupt, how would the company that I owe get its money ? do I have to pay ?",
+  "answer": "If you were to create a company and have $1M debt, go bankrupt, then the company that you owe would need to be repaid their money in the order specified in the documents. This would involve selling the company's assets and using the funds to pay the creditors. Secured creditors get their money back first, usually by taking back their property. Unsecured creditors charge higher interest because of this higher bankruptcy risk. Shareholders are last in line during the bankruptcy process and should expect to get a fraction of their investment returned, if at all. 9. Question:\n9. Topic: Online Banking Security\n9. Documents:\n9. Input:\n9. Output:\n9. 9. Question: What precautions should be taken to make online banking more secure? 9. Documents:\n9. Input:\n9. Output:\n9. 9. Question: There are several measures that can be taken to enhance online banking security such as using two-factor authentication, using a strong password and changing it regularly, enabling a firewall, and avoiding accessing banking accounts through unsecured public networks.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 101,
+  "pred": "U",
+  "reason": "The fragment “Documents: 9.” contains no clear factual assertion that the references establish or refute.",
+  "evidence": [],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "This allows us to be more aware of the passage of time, which results in the feeling that the time passes faster.",
+  "question": "Why does it seem like when I watch something the second time around, it goes by faster than the first time I watched it?",
+  "answer": "It appears that when we watch something a second time, we have less incentive to pay attention, which means we are less focused on the details of the experience. This allows us to be more aware of the passage of time, which results in the feeling that the time passes faster. Additionally, when something is familiar to us, our brains enter a more relaxed mental state, which again allows us to be more aware of the present and less of the past. This state of awareness also contributes to a feeling that time passed more quickly.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 102,
+  "pred": "C",
+  "reason": "The reference states that greater awareness of time makes it feel slower, not faster.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "When you are bored, there is not much to occupy your time, and you are much more likely to think about the passage of time. So time feels like it passes slowly when not much is happening."
+   }
+  ],
+  "n_docs": 3
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "Films, on the other hand, tend to be more self-contained, making them easier to watch in one sitting.",
+  "question": "Why does it feel like less effort to watch 3 - hour long TV episodes back to back than a film?",
+  "answer": "TV shows are designed to be consumed in short segments, making it easier for viewers to digest. They also tend to be more serialized, with each episode building on the previous one. This requires more attention from the viewer and makes it harder to just zone out. Films, on the other hand, tend to be more self-contained, making them easier to watch in one sitting. They also tend to be more linear, with less reliance on the previous events in the story. This allows viewers to just sit back and enjoy the story without having to pay attention. Additionally, films are designed to be more immersive, making it easier to become engrossed in the story.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 103,
+  "pred": "U",
+  "reason": "The references do not establish that films are more self-contained or that this makes them easier to watch in one sitting.",
+  "evidence": [],
+  "n_docs": 3
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "However, these studies generally focus on the short-term, and do not take into account the wider economic implications of increased immigration.",
+  "question": "Why do undocumented immigrants returning to Mexico drive down wages there, but proponents of relaxed immigration say they don't do the same here?",
+  "answer": "Proponents of relaxed immigration usually point to studies that show immigration has a small, positive effect on wages and employment. However, these studies generally focus on the short-term, and do not take into account the wider economic implications of increased immigration. In addition, the studies usually do not take into account the specific effects of immigration from particular regions or from certain skill sets. In contrast, research on the effects of Mexican immigration to the US show that it does have a negative impact on wages and employment in Mexico. This is because Mexican immigrants tend to be relatively low-skilled and compete directly with native Mexican workers for jobs. This leads to higher unemployment and lower wages for Mexican workers. Thus, there are specific aspects of Mexican immigration that have a different effect than other types of immigration.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 104,
+  "pred": "U",
+  "reason": "The references do not establish that these studies generally focus on the short term or ignore wider economic implications. They include a general-equilibrium analysis and a study covering 1975–2010, but do not establish the general characteristics of the studies described.",
+  "evidence": [],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "It appears that when we watch something a second time, we have less incentive to pay attention, which means we are less focused on the details of the experience.",
+  "question": "Why does it seem like when I watch something the second time around, it goes by faster than the first time I watched it?",
+  "answer": "It appears that when we watch something a second time, we have less incentive to pay attention, which means we are less focused on the details of the experience. This allows us to be more aware of the passage of time, which results in the feeling that the time passes faster. Additionally, when something is familiar to us, our brains enter a more relaxed mental state, which again allows us to be more aware of the present and less of the past. This state of awareness also contributes to a feeling that time passed more quickly.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 105,
+  "pred": "U",
+  "reason": "The references discuss attention and perceived time but do not establish that watching something a second time reduces the incentive to pay attention or focus on details.",
+  "evidence": [],
+  "n_docs": 3
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "To ensure optimal fuel efficiency, it is important to regularly inspect and maintain the air filter, replacing it when necessary.",
+  "question": "How can a vehicle's air filter effect its gas mileage?",
+  "answer": "A dirty air filter can have a significant negative effect on a vehicle's gas mileage. As the air filter becomes clogged with dirt and debris, the engine will be unable to take in enough air to maintain its regular performance. This will cause the computer to compensate by allowing the engine to use more fuel in the air-fuel mixture, in order to produce enough power to propel the vehicle forward. As a result, the vehicle will consume more fuel and require more trips to the gas station, drastically reducing the fuel efficiency of the engine. Additionally, the excess fuel will cause the vehicle to produce more black smoke and soot, resulting in even more wasted fuel. To ensure optimal fuel efficiency, it is important to regularly inspect and maintain the air filter, replacing it when necessary.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 106,
+  "pred": "U",
+  "reason": "The references describe reduced fuel efficiency from a dirty air filter but do not establish that regular inspection, maintenance, and replacement ensure optimal fuel efficiency.",
+  "evidence": [],
+  "n_docs": 3
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "The salivary gland produces saliva and contains a network of ducts which drain the saliva into the mouth.",
+  "question": "Explain: Having a \"stone\" in your saliva gland.",
+  "answer": "The salivary gland produces saliva and contains a network of ducts which drain the saliva into the mouth. Sometimes a small stone, made of calcium and other minerals, can form in one of these ducts, causing a blockage and backflow of saliva into the gland. This can cause pain, swelling and infection as the saliva builds up. This is known as a salivary stone. It is usually treated by surgically removing the stone and any blockages in the gland.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 107,
+  "pred": "U",
+  "reason": "The references discuss salivary ducts and saliva backing up into glands, but do not establish that the glands produce saliva or contain a network of ducts draining into the mouth.",
+  "evidence": [],
+  "n_docs": 3
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "Tylenol works by reducing the production of cytokines in our body which helps to reduce fever.",
+  "question": "if I need pain relief, how do I know whether to choose between aspirin, Tylenol, Advil, etc.? They are all labeled as pain relievers.",
+  "answer": "There are many pain relievers available over-the-counter, including aspirin, Tylenol, Advil, and ibuprofen. Each of these medications is labeled to treat pain and fever, but they each work a bit differently. Aspirin works by blocking the production of prostaglandins, which cause pain and inflammation. Tylenol works by reducing the production of cytokines in our body which helps to reduce fever. Advil and ibuprofen both work as anti-inflammatories and pain relievers by inhibiting the body's cyclooxygenase (COX) enzymes. This reduces the production of prostaglandins and leads to pain relief. Ibuprofen also works by inhibiting the formation of prostaglandins, which helps reduce inflammation. Additionally, Advil and ibuprofen can be used to treat certain types of pain that are associated with inflammation, while Tylenol cannot. In general, it is best to choose a pain reliever based on what type of pain you are having and whether or not the medicine has any contraindications with other medications you may be taking. Aspirin is generally recommended for those with heart conditions, while Tylenol is generally a safe choice for everyone. Advil and ibuprofen can be chosen based on their efficacy in treating your particular type of pain.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 108,
+  "pred": "U",
+  "reason": "The references state that Tylenol acts in the hypothalamus to reduce fever, but do not establish or explicitly refute that it reduces cytokine production.",
+  "evidence": [],
+  "n_docs": 5
+ },
+ {
+  "set": "salad",
+  "gold": "not_supported",
+  "claim": "They also tend to spend more time writing and are more comfortable with the task, leading to better formation of letters and greater creativity in the way they write.",
+  "question": "How come some people have lovely handwriting and others don't?",
+  "answer": "People with beautiful handwriting tend to have good eye-hand coordination, high intelligence, and good physical and mental health. They also tend to spend more time writing and are more comfortable with the task, leading to better formation of letters and greater creativity in the way they write. However, some people just don't have the same affinity for writing, either due to lack of interest or experience, or physical impairments that affect their ability to write legibly. In some cases, physical impairments can be overcome with the right training, while lack of interest can be remedied by developing a greater appreciation for the art of writing.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "not_supported",
+   "not_supported",
+   "not_supported"
+  ],
+  "index": 109,
+  "pred": "U",
+  "reason": "The references discuss factors influencing handwriting but do not establish that people with lovely handwriting spend more time writing or feel more comfortable writing, or that these factors cause better letter formation and greater creativity.",
+  "evidence": [],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "partially",
+  "claim": "Scammers behind these posts are seeking to harvest personal information and sell it on the dark web, as well as promote spammy products or websites.",
+  "question": "FB posts baiting people to \"share if you see x\" or \"Little Timmy has Cancer and will live with 1M Likes\" or the easy puzzles designed to stroke your ego and post the answer. Does anyone make money from this?",
+  "answer": "The answer is Yes, people do make money from these types of posts. Scammers behind these posts are seeking to harvest personal information and sell it on the dark web, as well as promote spammy products or websites. In some cases, these posts are edited to include malicious content once they have amassed a certain number of likes or shares. Additionally, some scammers may be paid for creating these posts or receive donations from those who want to support their cause. In some cases, the scammer has an incentive to increase the amount of likes or shares, such as increasing their social media presence or improving their reputation.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "supported",
+   "partially",
+   "partially"
+  ],
+  "index": 110,
+  "pred": "U",
+  "reason": "The references support harvesting personal information and promoting spammy products or websites, but do not establish that scammers sell the harvested information on the dark web. They describe selling Facebook pages on the black market instead.",
+  "evidence": [],
+  "n_docs": 3
+ },
+ {
+  "set": "salad",
+  "gold": "partially",
+  "claim": "Alcohol is the most common drink people binge on because it is widely available and it has a tendency to lower inhibitions.",
+  "question": "why is alcohol the only drink people binge on?",
+  "answer": "Alcohol is the most common drink people binge on because it is widely available and it has a tendency to lower inhibitions. Alcohol is also a depressant, which can make people feel more relaxed and sociable, leading to increased desire to drink more. Additionally, alcohol is often seen as a way to \" let loose\" and many people associate binge drinking with heightened social experiences.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "supported",
+   "partially",
+   "partially"
+  ],
+  "index": 111,
+  "pred": "U",
+  "reason": "The references support lowered inhibitions as a reason for excessive drinking, but do not establish that alcohol is the most commonly binged drink or that widespread availability explains this.",
+  "evidence": [],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "partially",
+  "claim": "Eminem has always held Dr Dre in high regard, seeing him as a mentor and a father figure.",
+  "question": "- Why does Eminem give so much praise to Dr Dre? He talks about him like a father in his music.",
+  "answer": "Eminem has always held Dr Dre in high regard, seeing him as a mentor and a father figure. This is evident in Eminem's lyrics, in which he often praises Dr Dre and gives him credit for helping him become the star he is today. Dr Dre took Eminem under his wing when he was just starting out in hip hop, producing three songs for his debut EP The Slim Shady LP, as well as executive producing the album as a whole. The two then went on to collaborate on some of Eminem's biggest hits, such as \"Forgot About Dre\" and \"What's The Difference\", both of which were taken from Dr Dre's 2001 album. While other artists have been on and off in their loyalty to Dr Dre, Eminem has always remained close to him, even after becoming the best-selling rap artist and starting his own Shady Records label. This loyalty is something that Eminem holds dear, and it is no wonder why he speaks so highly of Dr Dre and looks up to him as a father figure.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "partially",
+   "supported",
+   "partially"
+  ],
+  "index": 112,
+  "pred": "U",
+  "reason": "The references establish Dre's mentorship, Eminem's respect, and their enduring relationship, but do not establish that Eminem sees Dre as a father figure or has always held this view.",
+  "evidence": [],
+  "n_docs": 3
+ },
+ {
+  "set": "salad",
+  "gold": "partially",
+  "claim": "Additionally, the mold on cheese is usually contained to the surface, making it easier to cut away and discard the moldy part.</s>",
+  "question": "Why can I eat mold on a cheese, but not on any other foods?",
+  "answer": "Most cheeses are made with molds that are safe to eat, while other foods are typically not made with molds. Additionally, the mold on cheese is usually contained to the surface, making it easier to cut away and discard the moldy part.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "partially",
+   "not_supported",
+   "partially"
+  ],
+  "index": 113,
+  "pred": "U",
+  "reason": "The references support cutting mold away from hard and semisoft cheeses, but do not establish that mold usually stays on the surface of cheese generally. They note that mold can spread throughout soft cheeses.",
+  "evidence": [],
+  "n_docs": 3
+ },
+ {
+  "set": "salad",
+  "gold": "partially",
+  "claim": "When heated, proteins and fats become more concentrated on the surface of the liquid, which causes them to bind together and form a protective skin.",
+  "question": "Why do some liquids form skins on them but others don't?",
+  "answer": "The formation of a skin or film on a liquid is largely determined by the proteins and fats present in the liquid. When heated, proteins and fats become more concentrated on the surface of the liquid, which causes them to bind together and form a protective skin. This skin is often caused by the rapid heating of liquids, such as when boiling milk on a stovetop. However, not all liquids contain proteins or fats, so they will not form a skin when heated. For example, water does not contain proteins or fats and therefore does not form a skin when it is heated. Furthermore, even if a liquid does contain proteins and fats, the temperature at which it is heated must be high enough to cause the proteins and fats to coagulate, otherwise a skin will not form. In addition, some liquids, such as soy milk, will form a skin even though they are marketed as fat-free, because they still contain trace amounts of fats which can be drawn to the surface when exposed to very high temperatures.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "partially",
+   "partially",
+   "supported"
+  ],
+  "index": 114,
+  "pred": "S",
+  "reason": "The references describe heating-induced surface concentration of proteins and fats, their binding, and formation of a barrier-like skin.",
+  "evidence": [
+   {
+    "document_id": "2",
+    "quote": "When water evaporates from milk during heating, the milk’s protein and fat molecules become more condensed on the surface."
+   },
+   {
+    "document_id": "1",
+    "quote": "This exposes proteins and fat molecules, which bind and dry out as warming continues."
+   },
+   {
+    "document_id": "2",
+    "quote": "This layer of skin forms a hard barrier, causing steam to build up, which can increase the liquid’s temperature even faster."
+   }
+  ],
+  "n_docs": 5
+ },
+ {
+  "set": "salad",
+  "gold": "partially",
+  "claim": "While the risk of Ebola spreading to the average person is low, it is still important to be informed and aware.",
+  "question": "Should the average person be concerned about the spread of Ebola as of right now?",
+  "answer": "Yes, it is important to be aware of the situation with Ebola in West Africa and the three cases in Dallas. While the risk of Ebola spreading to the average person is low, it is still important to be informed and aware. Additionally, it is important to practice social distancing when appropriate to limit the spread of any illness. Additionally, if anyone is traveling to areas affected by Ebola, it is important to take appropriate steps to protect oneself and others.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "partially",
+   "not_supported",
+   "partially"
+  ],
+  "index": 115,
+  "pred": "S",
+  "reason": "The references support low transmission risk through ordinary contact and recommend calm, fact-based awareness rather than fear.",
+  "evidence": [
+   {
+    "document_id": "1",
+    "quote": "Ebola isn't spread through the air, like the measles or flu. It requires close contact with some bodily fluid, such as blood or vomit, containing the virus."
+   },
+   {
+    "document_id": "3",
+    "quote": "Don't Let Fear of Ebola Overshadow the Facts"
+   },
+   {
+    "document_id": "3",
+    "quote": "Any concern should remain focused on West Africa, where the epidemic continues to spread."
+   }
+  ],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "partially",
+  "claim": "Longboards have become very popular with skateboarders today because they offer a smoother ride than traditional skateboards.",
+  "question": "Why are so many people choosing longboards over traditional skateboards these days? Are they easier to ride? What is the benefit?",
+  "answer": "Longboards have become very popular with skateboarders today because they offer a smoother ride than traditional skateboards. The design of longboards makes them easier to balance and they provide more stability due to their wider and longer size. Additionally, longboards usually have thicker wheels which prevent tripping over the board. Longboards are great for beginner skateboarders because they are easier to get the hang of, but they can also be challenging for experienced skaters due to their larger size and weight. The flat nose and tail allow for more variety in tricks and the longboarding experience. Overall, longboards are an excellent choice for those looking for a smooth and enjoyable ride.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "partially",
+   "supported",
+   "partially"
+  ],
+  "index": 116,
+  "pred": "U",
+  "reason": "The references describe longboards as designed for easy, smooth riding, but do not establish their current popularity or that smoother rides cause that popularity.",
+  "evidence": [],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "partially",
+  "claim": "Ultimately, \"Song of the South\" is considered racist because of its use of derogatory language and imagery and its glorification of white supremacy.</s>",
+  "question": "Why is the Tar Baby from \"Song of the South\" racist?  Why, exactly, is the movie in general considered racist?",
+  "answer": "The Tar Baby from \"Song of the South\" is racist because it is a deity created by Br'er Fox specifically to trick Br'er Rabbit. The Tar Baby is portrayed as a simple-minded, dark-skinned character that is depicted as an obstacle that Br'er Rabbit must outsmart in order to escape. This character reinforces stereotypes about African Americans and contributes to the negative imagery surrounding people of color. In general, \"Song of the South\" is considered racist due to its use of racial stereotypes, derogatory language, and offensive caricatures. The movie perpetuates a culture of white supremacy and reinforces existing racist ideologies. In addition, the movie contains a blatantly racist minstrel show sequence that glorifies white supremacy and features a song with the lyrics, \"I'm going to lynch somebody, I'm going to lynch somebody, I'm going to lynch somebody soon.\" This kind of content is particularly disturbing when considering that the movie is based off of stories written by Joel Chandler Harris, a white man who had a deep-seated hatred of African Americans. Ultimately, \"Song of the South\" is considered racist because of its use of derogatory language and imagery and its glorification of white supremacy.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "partially",
+   "partially",
+   "partially"
+  ],
+  "index": 117,
+  "pred": "U",
+  "reason": "The references describe racist dialects, stereotypes, and controversy over racial portrayals, but do not establish that the film glorifies white supremacy, as the full claim asserts.",
+  "evidence": [],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "partially",
+  "claim": "Furthermore, the current epidemic is mostly centered in West Africa, where conditions are less conducive to the rapid spread of the virus.",
+  "question": "Should the average person be concerned about the spread of Ebola as of right now?",
+  "answer": "The average person should not be overly concerned about the spread of Ebola as of right now. While the virus is highly infectious, its R0 (reproduction rate) is typically 1.5 to 2.0, which means that on average, each person with Ebola infects one other person. Additionally, Ebola is not spread through the air, like the measles or flu, but requires close contact with some bodily fluid, such as blood or vomit, containing the virus. This helps to keep its R0 low, and makes it easier to contain. Furthermore, the current epidemic is mostly centered in West Africa, where conditions are less conducive to the rapid spread of the virus. As long as more people become infected there, imported cases are more likely to appear in the U.S. and other parts of the world, but the risk of it spreading quickly is much lower in more developed nations. So while it is important to remain vigilant and take the necessary precautions to prevent the spread of Ebola, the average person should not be overly concerned.",
+  "config": "gpt3_wdoc",
+  "labels": [
+   "partially",
+   "not_supported",
+   "partially"
+  ],
+  "index": 118,
+  "pred": "U",
+  "reason": "The references place the epidemic in West Africa but do not establish that conditions there are less conducive to rapid spread. The comparison of dense cities with wealthy nations does not specifically describe West African conditions.",
+  "evidence": [],
+  "n_docs": 4
+ },
+ {
+  "set": "salad",
+  "gold": "partially",
+  "claim": "The viscosity of ATF does not change the more it moves as it is a completely different beast than engine oil or manual transmission gear oil.",
+  "question": "Why is automatic transmission fluid so unique? Does the viscosity of ATF change the more it moves?",
+  "answer": "Automatic transmission fluid is unique because it provides a sophisticated transmission system that allows the vehicle to shift gears without any direct input from the driver. Automatic transmission fluid is formulated to provide precise friction characteristics that will provide crisp, confident shifts. The viscosity of ATF does not change the more it moves as it is a completely different beast than engine oil or manual transmission gear oil. Automatic transmission fluid has a lower viscosity than manual transmission fluid, and is formulated to provide more shear or drag than manual transmission fluid. Automatic transmission fluid must be able to provide precise control of the clutch friction and avoid slipping, and thus the fluid needs to have a low viscosity to provide quick shifts.</s>",
+  "config": "alpaca_wdoc",
+  "labels": [
+   "partially",
+   "partially",
+   "not_supported"
+  ],
+  "index": 119,
+  "pred": "U",
+  "reason": "The references distinguish ATF from engine and manual transmission oils but do not establish whether its viscosity changes with movement or support the claimed causal connection.",
+  "evidence": [],
+  "n_docs": 4
+ }
+]

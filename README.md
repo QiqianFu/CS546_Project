@@ -64,7 +64,7 @@ We think evidence sufficiency is the most likely reason for the reversal, but we
 | [`compare/evaluations/a6-formal-20261026-v1/`](compare/evaluations/a6-formal-20261026-v1/) | Claims, labels, evidence, and paired summaries from the GPT judge. |
 | [`compare/evaluations/a6-formal-20261026-v1-opus55/`](compare/evaluations/a6-formal-20261026-v1-opus55/) | The same claims relabeled by Claude Opus 5.5. |
 | [`reports/a6-formal-20261026/`](reports/a6-formal-20261026/) | Report of the main ALCE-ELI5 run, the human-judge comparison (`human_comparison.csv` / `.json`), and a readable copy of every answer and claim (`CLAIMS_BY_TOPIC.md`, `CLAIMS_BY_TOPIC.html`). |
-| [`reports/a6-extensions-20261120/`](reports/a6-extensions-20261120/) | FACTS Grounding, Factcheck-GPT, and other extension results, with their report. |
+| [`reports/a6-extensions-20261120/`](reports/a6-extensions-20261120/) | FACTS Grounding and Factcheck-GPT results, with the report of the extension experiments (including the Opus second judge). |
 | [`review/`](review/) | The local app we used for the hand check, and our four submissions in `review/submissions/`. |
 | [`arena/reviews/`](arena/reviews/) | The blind review packs (sampled claims, context, and the coordinator key) that the review app and validation scripts read. |
 | [`scripts/`](scripts/) | Experiment and validation scripts (`ext_*` for the extensions, `a6_*` for the main run and hand check, `a5_*` for the pilot run). |
