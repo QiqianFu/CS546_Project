@@ -58,7 +58,7 @@ We think evidence sufficiency is the most likely reason for the reversal, but we
 | Path | What it contains |
 |---|---|
 | [`reports/final_acl/`](reports/final_acl/) | The final paper (`final_paper.tex` / `.pdf`), the ACL style files, and `agreement_stats.py`, which recomputes the hand-check agreement numbers. |
-| [`compare/inputs/`](compare/inputs/), [`compare/prompts/`](compare/prompts/) | The frozen ALCE-ELI5 questions and passages, and the generation, claim-splitting, and judge prompts (Appendix G of the paper). |
+| [`compare/inputs/`](compare/inputs/), [`compare/prompts/`](compare/prompts/) | The frozen ALCE-ELI5 questions and passages, and the generation, claim-splitting, and judge prompts (Appendix G of the paper shows the generation and judge prompts). |
 | [`compare/generate.py`](compare/generate.py), [`compare/evaluate.py`](compare/evaluate.py), [`compare/judge_claude.py`](compare/judge_claude.py), [`compare/freeze_inputs.py`](compare/freeze_inputs.py) | Generation, the two-stage blind S/C/U evaluation, the Opus relabeling, and the rule that froze the eight questions. |
 | [`compare/outputs/a6-formal-20261026-v2/`](compare/outputs/a6-formal-20261026-v2/) | The 16 saved ALCE-ELI5 answers, with raw requests and responses. |
 | [`compare/evaluations/a6-formal-20261026-v1/`](compare/evaluations/a6-formal-20261026-v1/) | Claims, labels, evidence, and paired summaries from the GPT judge. |

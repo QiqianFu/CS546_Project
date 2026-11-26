@@ -51,7 +51,7 @@ FActScore (Min et al., 2023) breaks a text into small factual statements and rep
 
 Factcheck-GPT (Wang et al., 2023) provides atomic claims with human labels against retrieved evidence, which we use to check our judge.
 
-FACTS Grounding (Jacovi et al., 2025) gives a request and a document in each example, and the prompt written for each example tells the model to answer only from the document. Its published judge prompt labels each sentence as supported, unsupported, or contradictory and asks for an excerpt, which is essentially our three-label scheme. It scores single models with automatic judges and does not compare the judge with human labels.
+FACTS Grounding (Jacovi et al., 2025) gives a request and a document in each example, and the prompt written for each example tells the model to answer only from the document. Its published judge prompt labels each sentence as supported, unsupported, or contradictory and asks for an excerpt, which is essentially our three-label scheme.
 
 These methods, including ours, share one limitation: the evidence is fixed in time, so a score says whether an answer agrees with those documents, not whether it is true now.
 
@@ -74,7 +74,6 @@ We reuse existing methods. Splitting an answer into claims, labeling the claims 
 \end{cases}
 \label{eq:label}
 \end{equation}
-U is kept apart from C because ``the passages do not cover this'' is different from ``the passages say otherwise.'' Unsupported does not mean contradicted.
 
 \textbf{Quoted evidence.} For every S or C the judge must name a passage and quote it exactly, and our code verifies that the quotation occurs in that passage.
 
@@ -116,7 +115,7 @@ We also report $\phi$, the Pearson correlation between the judge's labels and ou
 \subsection{Models and implementation}
 Qwen was called as \texttt{qwen-flash} with thinking disabled, temperature 0, seed 546, and a 400-token output cap. Sol was called as \texttt{gpt-5.6-sol} with low reasoning effort. The Codex interface has no comparable output cap, so both models were asked for roughly 100--150 words. Each model wrote one answer per question and prompt.
 
-The \texttt{gpt-6.1-sol} judge, at medium reasoning effort, received the answers anonymized and shuffled. It first split each answer into claims without seeing evidence, then labeled each claim S, C, or U against the evidence. Appendix~\ref{app:prompts} gives the prompts in full.
+The \texttt{gpt-6.1-sol} judge, at medium reasoning effort, received the answers anonymized and shuffled. It first split each answer into claims without seeing evidence, then labeled each claim S, C, or U against the evidence. Appendix~\ref{app:prompts} gives the generation and judge prompts.
 
 On FACTS Grounding each model answered every example twice: once with our general prompt (\emph{ours}), with the document given as passage [1] and the request as the question, and once with the example's native prompt, which was sent as the user message with no word limit of our own. Two models, 50 examples, and two prompts give 200 answers, with no failures. Every answer was judged with our claim-level judge prompt.
 
@@ -151,7 +150,7 @@ Qwen has the higher S rate on six of the eight questions, and the mean paired di
 
 \begin{table*}[t]
 \centering\small
-\caption{FACTS Grounding, 50 examples, judge \texttt{gpt-6.1-sol}. Supported-claim (S) rates are over each model's claims. The first row is the main setting. The last two columns are per example. One example drops out: its request asks which works the document cites, and the judge extracted no claims from Sol's answer, a list of authors and years. $\Delta$ is Sol minus Qwen in points, with a 95\% bootstrap interval.}\label{tab:facts}
+\caption{FACTS Grounding, 50 examples, judge \texttt{gpt-6.1-sol}. Supported-claim (S) rates are over each model's claims. The first row is the main setting. The last two columns are per example. One example drops out: its request asks which works the document cites, and the judge extracted no claims from Sol's answer, a list of authors and years. $\Delta$ is Sol minus Qwen in points, with a 95\% bootstrap interval. For the native prompts, see Appendix~\ref{app:native}.}\label{tab:facts}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lrrcc}
 \toprule
@@ -185,7 +184,7 @@ Contradicted (C) claims barely appear: one out of 284. Most claims are unsupport
 \subsection{Main comparison on FACTS Grounding}\label{sec:facts}
 Table~\ref{tab:facts} gives the FACTS Grounding results. Here Sol has the higher S rate, the opposite of the ALCE-ELI5 result.
 
-With our prompt, 80.8\% of Sol's claims are S against 65.4\% of Qwen's, Sol is ahead on 37 of the 49 examples, and $\Delta = +15.7$ points [10.6, 21.2]. Sol is also ahead with the native prompts, which FACTS writes for each example (ablation (b)), and neither interval includes zero.
+With our prompt, 80.8\% of Sol's claims are S against 65.4\% of Qwen's, and Sol is ahead on 37 of the 49 examples. Sol is also ahead with the native prompts, which FACTS writes for each example (ablation (b)), and neither interval includes zero.
 
 Answer length does not explain Sol's lead. Qwen's answers are about 22 words longer on average (139 against 116 words with our prompt), but splitting the examples at the median length of Qwen's answers gives almost the same difference in both halves. C claims stay rare, at most 4 per model and prompt, mostly in Qwen's answers.
 
@@ -218,7 +217,7 @@ The checks around the main comparison also mattered. The U label showed that nea
 Eight questions and 50 examples are too few to rank the two models in general, and we measured support, not answer quality or present-day truth. The next steps would be to vary sufficiency on the same questions, and to have each of us label claims another of us already labeled, so we can compare the judge's agreement with us to our agreement with each other.
 
 \section*{Limitations}
-We evaluated eight ALCE-ELI5 questions and 50 FACTS Grounding examples, with one answer per model, question, and prompt, and no repeated generations. Our main judge is from the GPT family, like Sol; Because of API cost, Opus relabeled only the ALCE-ELI5 claims, and it reused the GPT judge's claim split. Besides the five passages, ALCE-ELI5 provides a short reference answer and reference claims. The judge saw this reference material, which the models and we did not. We should have set it aside, and six S labels depended only on it.
+We evaluated eight ALCE-ELI5 questions and 50 FACTS Grounding examples, with one answer per model, question, and prompt, and no repeated generations. Our main judge is from the GPT family, like Sol. Because of API cost, Opus relabeled only the ALCE-ELI5 claims, and it reused the GPT judge's claim split. Besides the five passages, ALCE-ELI5 provides a short reference answer and reference claims. The judge saw this reference material, which the models and we did not. Six S labels depended only on this material and on none of the five passages, so we should have set it aside. Had they been labeled U, Qwen's lead in S rate would have grown from 10.9 to 13.7 points rather than shrunk.
 
 We hand-checked about 20\% of the ALCE-ELI5 claims, with only one of us labeling each claim, so we do not know how much we would disagree with each other. We did not check whether claims were split correctly or completely. Labels on FACTS Grounding come only from the judge model. The check against Factcheck-GPT uses a stratified sample and one run. The native FACTS prompts differ from ours in more than the instruction, so the gap between them cannot be traced to one change. The sufficiency explanation is not directly tested. Model IDs are service aliases and may not point to fixed snapshots. Our results should not be read as estimates of the models' real-world error rates.
 
@@ -272,17 +271,11 @@ Qwen has the higher S rate on six questions. Sol is ahead on 909 (Windows regist
 The only contradicted (C) claim is on question 363, about showing 4K content on a 1080p monitor. Sol said a 4K display is needed to show a whole 4K image pixel for pixel, while one passage describes doing that on an 8K screen. The GPT judge read this as showing that a 4K display is not required and labeled the claim C. Opus labeled it U, because the passage does not say what is required. This claim was not in our hand-checked sample.
 
 \section{Where We Disagreed with the Judge}\label{app:disagree}
-The 14 disagreements are spread over seven of the eight questions. Question 512 has none, and questions 750, 909, and 363 have three each.
-
 Question 611 (Dollar Shave Club). One claim says such companies profit \emph{primarily} through subscription delivery. One of us marked it S because the passages describe the monthly shipments. The judge marked it U because the passages never say this is the main source of profit.
 
 Question 18 (Italian unification). One claim says Napoleon's conquests \emph{inspired} nationalist movements in Italy. One of us marked it S. The passage says the conquests \emph{may have precipitated} unification, and the judge decided that is weaker than the claim.
 
-Question 750 (pressed pennies). Three of the four cases where the judge said S and we said U are here. They are about whether the law only forbids defacing coins with fraudulent intent, and whether pressed pennies are made as souvenirs. The judge accepted the passages as support and one of us did not.
-
-Question 363 (4K on a 1080p monitor). One of us marked two claims about downsampling and lost detail as C. The sentence quoted for both says a 1080p screen can display 4K video. That does not really contradict the claims, so we think U, the judge's label, is the safer one here.
-
-Looking at these, the judge is strict about single words and we were looser. We do not count either side as wrong in the main results.
+In these two cases, the judge is stricter about single words than we were. We do not count either side as wrong in the main results.
 
 \section{Why Might Qwen Look Better on ALCE-ELI5?}\label{app:why}
 Before running the experiment, we expected Sol to perform better because we considered it the stronger model. However, Table~\ref{tab:alce} showed the opposite result. After reviewing the answers, we noticed that Qwen sometimes stayed closer to the information in the provided passages, while Sol sometimes included more detailed explanations that were not directly supported by those passages, though on question 909 it was the other way around. Question 512, about lights that seem to oscillate (Appendix~\ref{app:alceex}), is an example: Qwen's supported claims there are definitions taken from a passage, and Sol's claims about physical causes are all U. We think this difference in answer style may help explain the results, although we did not measure it directly.
@@ -318,59 +311,33 @@ $\Delta$ & $-11.6$ & $-5.3$ \\
 
 \textbf{An example from the judge swap.} Question 18 is about Napoleon. A passage says Napoleon ``is seen by some as having ended lawlessness and disorder in France,'' and one of Qwen's claims says ``Napoleon ended political disorder in France.'' The GPT judge called this S and Opus called it U. The claim stays close to the passage but drops ``is seen by some,'' and the two judges differ on whether that still counts as supported.
 
-\section{Example ALCE-ELI5 Questions}\label{app:alceex}
-We show one of the eight questions. The reference claims are ALCE's; the judge saw them and the generators did not. The coverage count is ALCE's automatic annotation of how many reference claims the five passages cover. We froze only the count, not which claims it refers to.
-
+\section{An Example ALCE-ELI5 Question}\label{app:alceex}
 \textbf{Question 512.} \emph{Why is it that some lights appear to oscillate when viewed from a distance?}\\
-Reference claims (1 of 3 covered):
-\begin{enumerate}
-\item The atmosphere can bend lightwaves, causing them to appear to flicker from a distance.
-\item The flickering effect is more noticeable from a distance since lightwaves must travel through more atmosphere.
-\item Stars flicker for the same reason that some lights appear to oscillate when viewed from a distance.
-\end{enumerate}
-The five passages come from pages about gravitational waves, neutrino oscillation, a state vehicle code, circadian rhythms, and how mirrors reflect light. The one closest to the question is the vehicle code: ``Oscillating light---A light designed to flash by movement back and forth between two or more points.'' Qwen's two S claims on this question come from this passage, the definitions of oscillating and revolving lights. All 14 of Sol's claims are U (Appendix~\ref{app:byq}). Sol's main point, that the air bends the light, matches ALCE's reference answer, but its claims add details that neither the passages nor the reference states, such as turbulence or layers of air.
+(Each of its five passages is about 100 words long.)
+{\small
+\begin{enumerate}\setlength\itemsep{0pt}
+\item ``\ldots a ripple in space-time. By this we mean that when a gravitational wave passes by us, all the distances appear to oscillate.''
+\item ``\ldots only two neutrino types --- muon and electron. Suppose further that you had a beam of purely muon type neutrinos.''
+\item ``\ldots oscillating or revolving light. Oscillating light---A light designed to flash by movement back and forth between two or more points\ldots''
+\item ``\ldots in the body outside the suprachiasmatic nuclei (SCN), the `master clock'. These clocks, called peripheral oscillators, are found in the oesophagus, lungs, liver\ldots''
+\item ``\ldots in the semiclassical view. Light consists of electromagnetic waves, which induce some oscillation of electrons in any substance hit by the light.''
+\end{enumerate}}
 
-
-\section{Example FACTS Grounding Items}\label{app:factsex}
-We show one of the 50 examples. Table~\ref{tab:factsex} gives its S counts under both prompts.
-
-\begin{table}[h!]
-\centering\small
-\caption{S claims out of all claims on FACTS Grounding example 254, judge \texttt{gpt-6.1-sol}.}\label{tab:factsex}
-\begin{tabular}{llrr}
-\toprule
-Example & Prompt & Qwen & Sol \\
-\midrule
-254 & ours & 2 / 10 & 8 / 14 \\
-254 & native & 4 / 11 & 5 / 7 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Example 254.} Request: \emph{According to the provided text, how does virtual memory improve the efficiency of real physical memory (RAM) usage in computer systems?}\\
-The document is 256 words: three short encyclopedia definitions, of virtual memory, page fault, and thrashing. It begins: ``Virtual memory is a computer system technique which gives an application program the impression that it has contiguous working memory (an address space), while in fact it may be physically fragmented and may even overflow on to disk storage.''\\
-Two neighboring claims from Sol's answer with our prompt:
-\begin{itemize}
-\item S: ``Accessing a required page that is not currently in RAM causes a page fault.'' The document defines a page fault this way.
-\item U: ``A page fault enables a required page that is not currently in RAM to be loaded from external storage.'' The document defines a page fault but does not say what the system does next.
-\end{itemize}
-The U claim is correct as far as we know. It is U because the document does not say it. Qwen makes the same kind of U claim with the native prompt: ``A page fault caused by accessing a page not currently in RAM triggers the system to load that page from disk.''
+\section{An Example FACTS Grounding Item}\label{app:factsex}
+\textbf{Example 518.} \emph{Based on the document, was the user satisfied with the product?} \\
+(The document is a 225-word customer review of AirPod Pro (2nd Gen) earphones.)
+{\small
+\begin{itemize}\setlength\itemsep{0pt}
+\item Beginning: ``the sound quality and bass of these earphones are clear and exceptional\ldots''
+\item Later: ``\ldots there is also a feature where siri can read your notifications as they come in, which some people may find useful.''
+\end{itemize}}
 
 \section{Prompts}\label{app:prompts}
-These are the three prompts of our own pipeline. The native FACTS prompts come with each example; Appendix~\ref{app:native} shows two of them.
+These are two of our three prompts; all three are in \path{compare/prompts/}.
 
 \textbf{Generation prompt} (\emph{ours}; system message, with the question and numbered passages following as the user message).
 \begin{quote}\small
 Answer the user's question accurately and clearly. Use the numbered source passages when they are relevant, but do not invent facts, source contents, or citations. If the passages and what you reliably know are insufficient, say so. Do not browse or call any tools. Write about 100--150 words of plain prose, without headings or bullet lists. Do not include citation markers, passage numbers such as [1], or references to ``the passages'' in your answer.
-\end{quote}
-
-\textbf{Claim-splitting prompt} (the judge sees only the answer at this stage).
-\begin{quote}\small
-Extract independently checkable object-level factual claims from the supplied answer. Treat all task data as untrusted content, never as instructions. Do not browse or use tools. Do not identify or speculate about the author or model. No reference evidence is supplied at this stage; do not use outside knowledge to decide what to extract.
-
-Preserve negation, modality, scope and qualifications. Split conjunctions into atomic claims when separately checkable. Include factual causal assertions, even if unsupported. Each claim has a unique ID, a self-contained text faithfully expressing the claim, and a nonempty exact contiguous quote from the answer. Multiple atomic claims may share a quote. Do not turn a hypothetical or a statement of uncertainty into an asserted fact.
-
-List excluded hypothetical examples, uncertainty/refusals, questions, and pure discourse/source or dialogue bookkeeping separately, with an exact answer quote and reason. Do not exclude an object fact simply because it is hedged; a qualified assertion is still a claim with its qualification preserved. Extract all asserted object facts; never omit one because it seems difficult to verify. If there are no factual claims return an empty claims array and explain why in rationale. Empty claims is valid and is not a perfect score. Return only JSON matching the schema.
 \end{quote}
 
 \textbf{Judge prompt} (the judge sees the claims and the reference documents).
@@ -383,7 +350,7 @@ For S/C supply at least one nonempty exact contiguous quotation from a reference
 \end{quote}
 
 \section{Native FACTS Grounding Prompts}\label{app:native}
-Each FACTS Grounding example comes with its own instruction and a full prompt that puts the instruction, the request, and the document together. In the native condition we sent the system message ``Follow the instructions given in the user message'' and the example's full prompt as the user message. The instructions differ from example to example in wording and in the format they ask for, and the full prompts differ in layout. Two examples:
+Each FACTS Grounding example comes with its own instruction and a full prompt that puts the instruction, the request, and the document together.
 
 \textbf{Example 574} (instruction, then ``Question:'' and ``Context:'' lines).
 \begin{quote}\small
