@@ -24,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-When a model answers from documents we give it, its statements should stay within what those documents say. People often assume that a stronger model does this better. We test that assumption on a small scale with Qwen (\texttt{qwen-flash}) and GPT (\texttt{gpt-5.6-sol}, Sol). A \texttt{gpt-6.1-sol} judge splits each answer into atomic claims and labels each one supported (S), contradicted (C), or unsupported (U) by the documents, and we hand-check a sample of its labels. With a general prompt that does not forbid the model's own knowledge, Qwen has more S claims than Sol on eight ALCE-ELI5 questions (36.4\% against 25.5\%), whose passages cover only 12 of the 24 reference claims. On 50 FACTS Grounding examples, where the document is enough to answer, the order reverses (80.8\% for Sol against 65.4\% for Qwen), and Sol stays ahead with the prompts that come with the dataset. Evidence sufficiency is the most likely reason, but we did not test it directly. A second judge, Claude Opus 5.5, shrinks Qwen's ALCE-ELI5 lead from 10.9 to 3.2 points. S means supported by the documents, not true today and not a better answer.
+In a small study, we compare how closely Qwen (\texttt{qwen-flash}) and the stronger GPT model Sol (\texttt{gpt-5.6-sol}) stay within the documents we give them. A \texttt{gpt-6.1-sol} judge splits each answer into atomic claims and labels each one supported (S), contradicted (C), or unsupported (U) by the documents, and we hand-check a sample of its labels. With a general prompt that does not forbid the model's own knowledge, Qwen has more S claims than Sol on eight ALCE-ELI5 questions (36.4\% against 25.5\%), whose passages cover only 12 of the 24 reference claims. On 50 FACTS Grounding examples, where the document is enough to answer, the order reverses (80.8\% for Sol against 65.4\% for Qwen), and Sol stays ahead with the prompts that come with the dataset. Evidence sufficiency is the most likely reason, but we did not test it directly. A second judge, Claude Opus 5.5, shrinks Qwen's ALCE-ELI5 lead from 10.9 to 3.2 points. S means supported by the documents, not true today and not a better answer.
 \end{abstract}
 
 % ======================================================================
@@ -57,7 +57,7 @@ These methods, including ours, share one limitation: the evidence is fixed in ti
 
 % ======================================================================
 \section{Our Approach}
-We reuse existing methods. Splitting an answer into claims, labeling the claims against evidence with a model, and hand-checking some of the labels are all established steps, and our labels match those of FACTS Grounding. What we add is combining them into a paired comparison of two models.
+We use an existing claim-level evaluation method. What we add is a paired comparison of Qwen and Sol on the same questions and evidence, a hand check of the judge's labels, and ablations that vary the judge and the prompt.
 
 \subsection{Design choices}
 \textbf{Paired comparison on fixed evidence.} Both models get the same question, the same evidence, and the same instruction.
@@ -81,9 +81,12 @@ We reuse existing methods. Splitting an answer into claims, labeling the claims 
 
 \subsection{Main comparison and ablations}
 The main comparison uses our general prompt, the same two generators, and the same judge on eight ALCE-ELI5 questions and 50 FACTS Grounding examples. Three ablations each change one part of the setup.
-(a) \emph{Judge model.} We relabeled the 284 ALCE-ELI5 claims with Claude Opus 5.5, keeping the claims, the judge prompt, and the evidence fixed.
-(b) \emph{Generation prompt.} On FACTS Grounding we replaced our general prompt with the native prompt of each example.
-(c) \emph{Human-labeled data.} We ran the unchanged judge on a sample from Factcheck-GPT.
+
+\textbf{(a) Judge model.} We relabeled the 284 ALCE-ELI5 claims with Claude Opus 5.5, keeping the claims, the judge prompt, and the evidence fixed.
+
+\textbf{(b) Generation prompt.} On FACTS Grounding we replaced our general prompt with the native prompt of each example.
+
+\textbf{(c) Human-labeled data.} We ran the unchanged judge on a sample from Factcheck-GPT.
 
 \subsection{Scores}
 Let $A_{m,q}$ be the claims the judge extracts from model $m$'s answer to question $q$, and $Q$ the set of questions. The S rate on one question and over all questions is
@@ -224,7 +227,7 @@ We hand-checked about 20\% of the ALCE-ELI5 claims, with only one of us labeling
 \section*{Contributions}
 \textbf{Yuqing Zhang} co-wrote the proposal; ran the ALCE-ELI5 pilot, the paired trial run, and the main eight-question run; hand-labeled the sampled claims of questions 611 and 777 and compared our hand labels with the judge's; and wrote the first draft and the final revision of the paper.
 
-\textbf{Qiqian Fu} co-wrote the proposal; chose the models, froze the questions, passages, and prompt, and wrote the generation code and the hand-labeling tool; ran the Opus, FACTS Grounding, and Factcheck-GPT experiments; hand-labeled the sampled claims of questions 18 and 512; and rewrote Sections~3 and~4.
+\textbf{Qiqian Fu} co-wrote the proposal; chose the models, froze the questions, passages, and prompt, and wrote the generation code and the hand-labeling tool; ran the Opus, FACTS Grounding, and Factcheck-GPT experiments; hand-labeled the sampled claims of questions 18 and 512; wrote the draft of the final paper; and rewrote Sections~3 and~4.
 
 \textbf{Zhe Tan} improved the evaluation design and implemented the claim-splitting, labeling, and summary pipeline; prepared and tested the offline checks for the main run; hand-labeled the sampled claims of questions 750 and 909; and rewrote the abstract and Sections~1 and~2.
 
